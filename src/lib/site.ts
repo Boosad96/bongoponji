@@ -4,9 +4,8 @@ export const gregorianSlugs = ['january','february','march','april','may','june'
 export const years = [2026, 2027, 2028, 2029, 2030];
 export const bdYears = [1433, 1434, 1435];
 export const unavailable = 'এই তথ্যের যাচাই চলছে। যাচাই সম্পূর্ণ হলে এখানে প্রকাশ করা হবে।';
-const configuredEmail = import.meta.env.PUBLIC_CORRECTION_EMAIL;
-export const correctionEmail = typeof configuredEmail === 'string' &&
-  /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(configuredEmail) ? configuredEmail : undefined;
+export const publicEmail = 'hello@bongoponji.com';
+export const correctionEmail = publicEmail;
 export const festivals = [
   ['durga-puja','দুর্গাপূজা','বোধন, সন্ধিপূজা ও বিসর্জনের সময় দেখার আগে সংশ্লিষ্ট দিনের তিথি এবং স্থানীয় পঞ্জিকা মিলিয়ে নিন।'],
   ['kali-puja','কালীপূজা','দীপান্বিতা কালীপূজার আচার সাধারণত অমাবস্যার রাতে পালিত হয়। নিশীথের সময় স্থানভেদে বদলায়।'],

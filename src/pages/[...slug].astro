@@ -4,28 +4,24 @@ import Month from '../components/Month.astro';
 import Converter from '../components/Converter.astro';
 import Birthday from '../components/Birthday.astro';
 import FestivalActions from '../components/FestivalActions.astro';
+import CalendarNotes from '../components/CalendarNotes.astro';
+import DurgaPuja2026 from '../components/DurgaPuja2026.astro';
+import AboutPage from '../components/AboutPage.astro';
+import MethodologyPage from '../components/MethodologyPage.astro';
+import SourcesPage from '../components/SourcesPage.astro';
 import { festivalChecked, verifiedFestivals } from '../lib/verified-festivals';
 import { pages } from '../lib/routes';
-import { sources } from '../data/evidence';
 import { methods, months, toGregorian } from '../lib/bengali';
 import { bn, gregorianLabel } from '../lib/dates';
-import { correctionEmail, gregorianSlugs, unavailable, years } from '../lib/site';
+import { methodologyFaq } from '../data/faq';
+import { gregorianSlugs, publicEmail, unavailable, years } from '../lib/site';
 export function getStaticPaths() {
   return pages.map(page => ({params:{slug:page.slug},props:{page}}));
 }
 const { page } = Astro.props;
-const publicEmail = correctionEmail ?? 'boosad.96.abhi@gmail.com';
 const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
-const festivalIndex = page.slug === 'festivals' || page.slug === 'festivals/2027';
-const sourceLabels = {
-  pacSolar:'রাষ্ট্রীয় পঞ্চাঙ্গ · আঞ্চলিক সৌর বর্ষপঞ্জি',
-  pacHorizon:'রাষ্ট্রীয় পঞ্চাঙ্গ · উদয় ও অস্তের সারণি',
-  rkm:'রামকৃষ্ণ মিশন · পঞ্জিকা পাঠ',
-  bdRules:'শিক্ষক বাতায়ন · বাংলাদেশের সংশোধিত বর্ষপঞ্জি',
-  bdReport:'বাংলাদেশের বর্ষপঞ্জি সংস্কারের সমকালীন প্রতিবেদন',
-};
 ---
-<Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
+<Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
   <h1>{page.title}</h1>
   <p class="muted">{page.description}</p>
   {page.festival && <section class="section card">
@@ -41,7 +37,23 @@ const sourceLabels = {
     <p><a class="pill source-link" href={page.festival.source}>উৎস দেখুন</a></p>
     <FestivalActions date={page.festival.date} />
   </section>}
-  {festivalIndex && <section class="section card">
+  {page.slug === 'festivals/durga-puja/2026' && <DurgaPuja2026 />}
+  {page.slug === 'festivals' && <section class="section card">
+    <h2>২০২৬</h2>
+    <p>২০২৬ সালের পূজার দিনক্ষণ এখনও প্রকাশিত হয়নি। <a href="/festivals/durga-puja/2026/">দুর্গাপূজা ২০২৬</a> যাচাইয়ের অপেক্ষায়।</p>
+    <h2>২০২৭ · পশ্চিমবঙ্গের যাচাইকৃত উৎসব</h2>
+    <ul class="festival-list">{verifiedFestivals.map(festival => <li>
+      <a href={`/festivals/${festival.slug}/2027/`}>{festival.title}</a>
+      <time datetime={festival.date}>{gregorianLabel(festival.date)}</time>
+    </li>)}</ul>
+    <p class="muted">যে উৎসবের দিন এখনও মেলানো হয়নি, তার তারিখ এখানে নেই।</p>
+  </section>}
+  {page.slug === 'festivals/2026' && <section class="section card">
+    <h2>দুর্গাপূজা</h2>
+    <p>দিনক্ষণ এখনও প্রকাশিত হয়নি। অক্টোবর ২০২৬ কলকাতার যাচাইকৃত দৈনিক পঞ্জিকার আওতায় পড়ে না। <a href="/festivals/durga-puja/2026/">যাচাইয়ের অবস্থা</a></p>
+    <p class="muted">মাসিক ক্যালেন্ডারের তালিকা সরকারি অফিস বন্ধের। সেটি পূজার দিনক্ষণ নয়।</p>
+  </section>}
+  {page.slug === 'festivals/2027' && <section class="section card">
     <h2>২০২৭ সালের যাচাইকৃত উৎসব · পশ্চিমবঙ্গ</h2>
     <ul class="festival-list">{verifiedFestivals.map(festival => <li>
       <a href={`/festivals/${festival.slug}/2027/`}>{festival.title}</a>
@@ -49,12 +61,17 @@ const sourceLabels = {
     </li>)}</ul>
     <p class="muted">অন্য উৎসবের তারিখ যাচাই হলে এই তালিকায় যোগ করা হবে।</p>
   </section>}
-  {!festivalIndex && page.kind === 'pending' && <p class="notice">{unavailable}</p>}
+  {page.kind === 'pending' && <p class="notice">{unavailable}</p>}
+  {page.slug === 'calendar' && <section class="section card">
+    <h2>কীভাবে পড়বেন</h2>
+    <p>ইংরেজি বছরের পাতায় বাংলাদেশের নাগরিক তারিখসহ মাস আছে। বাংলা সনের পাতায় সেই নাগরিক বর্ষপঞ্জির মাস আছে। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জির প্রকাশ অপেক্ষমাণ। দুই নিয়মের তফাত <a href="/methodology/#pashchim-bangladesh">গণনাপদ্ধতিতে</a> লেখা আছে।</p>
+  </section>}
   {page.kind === 'gregorian' && <nav class="pills section" aria-label="ক্যালেন্ডারের বছর বেছে নিন">
     {years.map(year => <a class="pill" aria-current={year === page.year ? 'page' : undefined}
       href={`/calendar/${year}/${page.month ? gregorianSlugs[page.month - 1] + '/' : ''}`}>{bn(year)}</a>)}
   </nav>}
-  {page.links && (!festivalIndex || page.slug === 'festivals') && <nav class="pills section" aria-label="সংশ্লিষ্ট পাতা">{page.links.map(({href,label}) => <a class="pill" href={href}>{label}</a>)}</nav>}
+  {page.links && page.slug !== 'festivals/2027' && <nav class="pills section" aria-label="সংশ্লিষ্ট পাতা">{page.links.map(({href,label}) => <a class="pill" href={href}>{label}</a>)}</nav>}
+  {(page.kind === 'gregorian' || page.kind === 'bengali') && <CalendarNotes mode={page.kind} year={page.year!} month={page.month} />}
   {page.kind === 'gregorian' && <section class:list={["section grid", {"annual-calendar-print annual-calendar": !page.month}]}>{period.map(month => <div class="card"><Month year={page.year!} {month} region="bangladesh" /></div>)}</section>}
   {page.kind === 'bengali' && <section class="section"><p>{methods.bangladesh}</p><div class="grid">{period.map(month => {
     const days = Array.from({length:31}, (_,i) => toGregorian({year:page.year!,month,day:i+1})).filter((date): date is string => Boolean(date));
@@ -66,8 +83,10 @@ const sourceLabels = {
   {page.kind === 'converter' && <><div class="converter-grid"><Converter /></div><p class="actions"><a href="/tools/bengali-birthday/">বাংলা জন্মদিন</a><a href="/tools/age-calculator/">বয়স গণনা</a></p></>}
   {(page.kind === 'birthday' || page.kind === 'age') && <div class="birthday-tool"><Birthday /></div>}
   {page.slug === 'calendar/2027' && <p class="actions"><a href="/downloads/bangladesh-calendar-2027.pdf" download>ক্যালেন্ডারের পিডিএফ ডাউনলোড করুন</a></p>}
-  {page.slug === 'sources' && <ul class="section">{Object.entries(sources).map(([key,source]) => <li><a href={source}>{sourceLabels[key as keyof typeof sourceLabels]}</a></li>)}</ul>}
-  {page.slug === 'corrections' && <section class="section card"><h2>প্রকাশিত সংশোধন</h2><p>এখনও কোনো সংশোধন নথিভুক্ত হয়নি।</p>{correctionEmail ? <a href={`mailto:${correctionEmail}`}>সংশোধন জানান</a> : <p>সংশোধন পাঠানোর ঠিকানা এখনও চালু হয়নি।</p>}</section>}
+  {page.slug === 'about' && <AboutPage />}
+  {page.slug === 'methodology' && <MethodologyPage />}
+  {page.slug === 'sources' && <SourcesPage />}
+  {page.slug === 'corrections' && <section class="section card"><h2>প্রকাশিত সংশোধন</h2><p>এখনও কোনো সংশোধন নথিভুক্ত হয়নি।</p><a href={`mailto:${publicEmail}`}>সংশোধন জানান</a></section>}
   {page.slug === 'privacy' && <section class="section card" aria-label="গোপনীয়তা নীতি">
     <h2>সাইট ব্যবহার ও যোগাযোগ</h2>
     <p>বঙ্গপঞ্জি দেখতে কোনো অ্যাকাউন্ট বা নিবন্ধন লাগে না। তারিখ রূপান্তর ও জন্মদিনের হিসাব আপনার ব্রাউজারেই হয়। এই সরঞ্জামগুলিতে দেওয়া তথ্য বঙ্গপঞ্জি নিজের ডেটাবেসে জমা রাখে না। আমরা ব্যক্তিগত তথ্য বিক্রি করি না। ইমেলে যোগাযোগ করলে আপনার ঠিকানা ও বার্তা উত্তর দেওয়ার জন্য ব্যবহার করা হয়।</p>

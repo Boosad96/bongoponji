@@ -46,6 +46,8 @@ export default {
     check(website?.inLanguage === 'bn' && URL.canParse(website.url), 'homepage should serve valid WebSite markup');
     const publisher = schema.find(block => block['@type'] === 'Organization');
     check(publisher?.['@id'] === website.publisher['@id'], 'homepage schema should resolve its publisher');
+    check(publisher?.email === 'hello@bongoponji.com' && publisher?.contactPoint?.email === 'hello@bongoponji.com', 'public contact should be the domain mailbox');
+    check(!homeHtml.includes('gmail.com'), 'homepage should not publish the old mailbox');
     const dated = await request('/panjika/today/?city=kolkata&date=2026-12-02');
     const datedHtml = await dated.text();
     check(datedHtml.includes('পূর্বফাল্গুনী'), 'expanded element data must appear on the checked date');
@@ -61,6 +63,14 @@ export default {
     check(widget.status === 200 && widget.headers.get('X-Robots-Tag') === 'noindex', 'widget must be noindexed');
     check(!widget.headers.has('X-Frame-Options'), 'widget must be embeddable');
     check((await widget.text()).includes('পয়লা বৈশাখ'), 'widget must show verified observance');
+    const cleanToday = await request('/panjika/today/');
+    const cleanTodayHtml = await cleanToday.text();
+    check(cleanTodayHtml.includes('content="index,follow"'), 'clean today page should be indexable');
+    check(cleanTodayHtml.includes('property="og:image"') && cleanTodayHtml.includes('name="twitter:image"'), 'clean today page should share an image');
+    check(cleanTodayHtml.includes('hello@bongoponji.com') && !cleanTodayHtml.includes('gmail.com'), 'today page should show the domain mailbox');
+    check(todayHtml.includes('content="noindex,follow"'), 'query variants of today stay noindexed');
+    const cleanTomorrow = await request('/panjika/tomorrow/');
+    check((await cleanTomorrow.text()).includes('content="index,follow"'), 'clean tomorrow page should be indexable');
     const unavailableWidget = await request('/widgets/embed/?mode=festival&festival=kali-puja');
     check((await unavailableWidget.text()).includes('যাচাইকৃত তারিখ পাওয়া যায়নি'), 'widget must withhold unverified observances');
     globalThis.Date = RealDate;

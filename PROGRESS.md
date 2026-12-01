@@ -126,6 +126,10 @@ Astro now logs the validated public SITE_URL or that it is unset during builds. 
 
 Next for v5.1: in Cloudflare Pages → bongoponji → Settings → Variables and Secrets, select Production and check that SITE_URL is a Text variable with value `https://bongoponji.com`. Keep it unset in Preview. On the next fresh build, check the `[bongoponji] SITE_URL:` log line, then fetch the new deployment's sitemap and robots files directly. Acceptance requires exactly 115 apex URLs and the two production robots directives recorded above.
 
+## Trust and indexing
+
+Opened `/panjika/today/`, `/panjika/tomorrow/`, `/festivals/`, `/festivals/2026/`, and `/festivals/2027/` to indexing and the sitemap. Muhurat, corrections, widget routes, and `/festivals/durga-puja/2026/` stay noindexed. Added favicon files, a 1200×630 share image, sitemap lastmod, breadcrumb names, Event markup only for festivals that already passed the daily gate, and a visible methodology FAQ. Month and year pages now include a dated introduction, 2026 civil office closures, and a West Bengal versus Bangladesh note. Ritual dates from the holiday notification are not published. About, methodology, and sources describe only the published rules. The public mailbox is hello@bongoponji.com. The 1 December 2026 solar date and the three conflict holds are unchanged.
+
 ## v5.2 Pages variable delivery
 
 The owner confirmed that Production has a plaintext SITE_URL with the correct apex value and Preview has no SITE_URL. The supplied build log for d341a5ca shows Astro received no SITE_URL and that Pages reported no build variables while reading wrangler.toml. The fallback log wording describes the resolved build settings. The deployment itself was marked Production.

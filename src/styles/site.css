@@ -33,7 +33,11 @@ main{min-height:65vh;padding-block:1.6rem 3.5rem}
 .card h2,.card h3{margin-top:0}
 .section{margin-top:2rem}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
 h1,h2,h3{font-weight:780;line-height:1.25}h1{font-size:clamp(1.8rem,4vw,2.65rem);margin:.6rem 0 .65rem}h2{font-size:1.35rem;margin:.5rem 0}h3{font-size:1.12rem;margin:.45rem 0}
-p{margin:.45rem 0 .7rem}.muted,.crumb{color:var(--muted)}.crumb{font-size:.92rem;margin-bottom:1.2rem}
+p{margin:.45rem 0 .7rem}.muted,.crumb{color:var(--muted)}.crumb{font-size:.92rem}
+.crumb ol{display:flex;flex-wrap:wrap;gap:.15rem .35rem;list-style:none;margin:0 0 1.2rem;padding:0}
+.crumb li+li::before{content:"/ ";color:var(--muted)}
+.brand img{width:2rem;height:2rem;display:block}
+.holiday-detail{display:block;color:var(--muted);font-size:.92rem;font-weight:450}
 .notice{padding:.7rem .95rem;border-radius:.6rem;background:var(--soft);color:var(--ink)}
 label{display:grid;gap:.2rem;font-weight:600}input,select{color:var(--ink);background:var(--card);border:1px solid var(--line);padding:.55rem;border-radius:.55rem;max-width:100%;min-height:2.75rem}
 output{display:block;margin-top:1rem;font-weight:700;color:var(--brand)}
