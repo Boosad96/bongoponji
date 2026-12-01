@@ -1,0 +1,13 @@
+---
+import { festivalChecked, verifiedFestivals } from '../lib/verified-festivals';
+import { gregorianLabel } from '../lib/dates';
+---
+<section class="section card">
+  <p>এটি পশ্চিমবঙ্গ সরকারের পূর্ণ ছুটির তালিকা নয়। কলকাতার দৈনিক পঞ্জিকায় যাচাই হয়ে যে উৎসব প্রকাশিত হয়েছে, শুধু সেগুলি এখানে। বাকি পূজা ও সরকারি ছুটি এখনও এই তালিকায় নেই।</p>
+  {verifiedFestivals.length ? <ul class="festival-list">{verifiedFestivals.map(festival => <li>
+    <span><a href={`/festivals/${festival.slug}/2027/`}>{festival.title}</a> · {festival.bengaliDate}</span>
+    <time datetime={festival.date}>{gregorianLabel(festival.date)}</time>
+  </li>)}</ul> : <p class="notice">এখনও কোনো উৎসবের তারিখ প্রকাশিত হয়নি।</p>}
+  <p>শেষ যাচাই {gregorianLabel(festivalChecked)}। তিথির শেষ সময় বা পূজার মুহূর্ত এই তালিকায় নেই।</p>
+  <p class="actions"><a href="/holidays/west-bengal.ics">ক্যালেন্ডার ফাইলে যোগ করুন</a><a href="/feed.xml">আপডেটের ফিড</a></p>
+</section>

@@ -33,17 +33,22 @@ const requestedMonth = Astro.url.searchParams.get('month') ?? '';
 const displayMonth = /^20(?:2[6-9]|[3-9][0-9])-(?:0[1-9]|1[0-2])$/.test(requestedMonth) ? requestedMonth : date.slice(0,7);
 const [year, month] = displayMonth.split('-').map(Number);
 const shiftMonth = (amount: number) => new Date(Date.UTC(year, month - 1 + amount, 1)).toISOString().slice(0,7);
-const title = home ? 'বাংলা ক্যালেন্ডার ও পঞ্জিকা' : civilOnly ? 'আজকের বাংলা তারিখ' : fixedCity ? `${city.name}র পঞ্জিকা` : date !== defaultDate ? 'দিনের পঞ্জিকা' : tomorrow ? 'আগামীকালের পঞ্জিকা' : 'আজকের পঞ্জিকা';
+const title = home ? 'আজকের পঞ্জিকা ও বাংলা ক্যালেন্ডার' : civilOnly ? 'আজকের বাংলা তারিখ' : fixedCity ? `${city.name}র পঞ্জিকা` : date !== defaultDate ? 'দিনের পঞ্জিকা' : tomorrow ? 'আগামীকালের পঞ্জিকা' : 'আজকের পঞ্জিকা';
 const query = new URLSearchParams({ city: city.id, region });
 const dateLink = (offset: number) => `/panjika/today/?${query}&date=${isoDay(dayNumber(date) + offset)}`;
-const description = home ? 'বাংলা তারিখ, মাসিক ক্যালেন্ডার ও তারিখ রূপান্তর। অঞ্চলভেদে পঞ্জিকার পদ্ধতি ও তথ্যসূত্র দেখুন।'
-  : `${title}। শহরের স্থানীয় সময়, গণনাপদ্ধতি ও তথ্যের যাচাইয়ের অবস্থা দেখুন।`;
+const description = home
+  ? 'কলকাতার আজকের পঞ্জিকা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়। পশ্চিমবঙ্গের সৌর বাংলা তারিখ এখনও প্রকাশিত হয়নি।'
+  : tomorrow
+    ? 'আগামীকালের পঞ্জিকা, কলকাতা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়।'
+    : date === defaultDate && !civilOnly && !fixedCity
+      ? 'আজকের পঞ্জিকা, কলকাতা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়। পশ্চিমবঙ্গের সৌর বাংলা তারিখ এখনও প্রকাশিত হয়নি।'
+      : `${title}। শহরের স্থানীয় সময়, গণনাপদ্ধতি ও তথ্যের যাচাইয়ের অবস্থা দেখুন।`;
 ---
-<Layout {title} {description} noindex={Boolean(civilOnly || fixedCity)} home={home}>
+<Layout {title} {description} noindex={Boolean(civilOnly || fixedCity)} home={home} preloadBengali={Boolean(home)}>
   <section class="hero daily-hero">
     <div>
       <p class="muted">{home ? 'বাংলার প্রতিদিন, বাংলার সময়।' : city.name}</p>
-      <h1>{home && result ? bengaliLabel(result) : home ? 'আজকের বাংলা তারিখ' : title}</h1>
+      <h1>{home && result ? bengaliLabel(result) : home ? 'আজকের পঞ্জিকা' : title}</h1>
       <p><time datetime={date}>{gregorianLabel(date)}</time></p>
       {!home && result && <h2>{bengaliLabel(result)}</h2>}
       {!result && <p class="muted">{region === 'west-bengal' ? 'পশ্চিমবঙ্গের বাংলা তারিখ প্রকাশের অনুমোদন অপেক্ষমাণ।' : 'এই দিনের বাংলা তারিখ উপলব্ধ নেই।'}</p>}
@@ -108,6 +113,7 @@ const description = home ? 'বাংলা তারিখ, মাসিক ক
         {upcoming.length ? <ul class="festival-list">{upcoming.map(festival => <li><a href={`/festivals/${festival.slug}/2027/`}>{festival.title}</a><time datetime={festival.date}>{gregorianLabel(festival.date)}</time></li>)}</ul>
           : <p>সামনের কোনো উৎসবের তারিখ এখনও যাচাই করা হয়নি।</p>}
         <a href="/festivals/2027/">২০২৭-এর উৎসব</a>
+        <a href="/holidays/2027/">২০২৭-এর যাচাইকৃত তালিকা</a>
       </div>
       <div class="card"><h2>বিয়ের শুভ দিন</h2><p>শুভ সময় নির্ধারণ একটি প্রথাগত বিশ্বাস। কলকাতার জন্য বিয়ের কোনো দিনক্ষণ এখনও যাচাই করা হয়নি।</p><a href="/muhurat/marriage/2027/">যাচাইয়ের অবস্থা</a></div>
       <div class="card"><h2>ক্যালেন্ডার বর্ষ</h2><nav class="year-links">{years.map(year => <a href={`/calendar/${year}/`}>{bn(year)}</a>)}<a href="/calendar/bengali-year/1433/">১৪৩৩</a><a href="/calendar/bengali-year/1434/">১৪৩৪</a></nav></div>

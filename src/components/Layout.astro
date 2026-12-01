@@ -8,8 +8,9 @@ import { breadcrumbs } from '../lib/breadcrumbs';
 import { publicEmail } from '../lib/site';
 interface EventInfo { name: string; startDate: string; endDate: string; description: string }
 interface FaqItem { question: string; answer: string }
-interface Props { title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; event?: EventInfo; faq?: readonly FaqItem[] }
-const { title, description, noindex = false, noCanonical = false, home = false, preloadBengali = false, stableFont = false, festival, event, faq } = Astro.props;
+interface ListItem { name: string; path: string }
+interface Props { title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; event?: EventInfo; faq?: readonly FaqItem[]; listItems?: readonly ListItem[] }
+const { title, description, noindex = false, noCanonical = false, home = false, preloadBengali = false, stableFont = false, festival, event, faq, listItems } = Astro.props;
 const canonical = !noCanonical && Astro.site && new URL(Astro.url.pathname, Astro.site);
 const indexable = canonical && !noindex && !Astro.url.search;
 const fullTitle = `${title} | বঙ্গপঞ্জি`;
@@ -71,8 +72,15 @@ const faqSchema = faq && faq.length > 0 && {
     acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 };
+const itemList = listItems && listItems.length > 0 && {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: title,
+  itemListElement: listItems.map((item, index) => ({
+    '@type': 'ListItem', position: index + 1, name: item.name,
+    url: new URL(item.path, schemaOrigin).href,
+  })),
+};
 const jsonLd = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
-const blocks = [schema, publisher, festivalPage, eventSchema, faqSchema, webApplication].filter(Boolean);
+const blocks = [schema, publisher, festivalPage, eventSchema, faqSchema, webApplication, itemList].filter(Boolean);
 const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জিকা'],['/calendar/','ক্যালেন্ডার'],['/festivals/','উৎসব'],['/tools/date-converter/','তারিখ রূপান্তর']];
 ---
 <!doctype html>
@@ -90,6 +98,9 @@ const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জি
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {canonical && <link rel="canonical" href={canonical} />}
+  {indexable && canonical && <link rel="alternate" hreflang="bn" href={canonical} />}
+  {indexable && canonical && <link rel="alternate" hreflang="x-default" href={canonical} />}
+  {indexable && canonical && <link rel="alternate" type="application/atom+xml" title="বঙ্গপঞ্জি" href={new URL('/feed.xml', canonical)} />}
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="bn_IN" />
   <meta property="og:title" content={fullTitle} />
@@ -126,7 +137,7 @@ const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জি
   </main>
   <footer><div class="wrap footer-inner">
     <div><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" /><span>বঙ্গপঞ্জি</span></a><p>বাংলার প্রতিদিন, বাংলার সময়।</p></div>
-    <nav aria-label="সাইটের তথ্য"><a href="/widgets/">উইজেট</a><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন</a><a href="/about/">পরিচয়</a><a href="/contact/">যোগাযোগ</a><a href="/privacy/">গোপনীয়তা</a><a href="/terms/">ব্যবহারের শর্ত</a></nav>
+    <nav aria-label="সাইটের তথ্য"><a href="/holidays/2027/">২০২৭-এর তালিকা</a><a href="/widgets/">উইজেট</a><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন</a><a href="/about/">পরিচয়</a><a href="/contact/">যোগাযোগ</a><a href="/disclaimer/">দাবিত্যাগ</a><a href="/privacy/">গোপনীয়তা</a><a href="/terms/">ব্যবহারের শর্ত</a></nav>
     <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
   </div></footer>
   <script>
