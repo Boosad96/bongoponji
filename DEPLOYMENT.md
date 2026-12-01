@@ -21,7 +21,7 @@ Obtain owner authorization for the GitHub repository, Cloudflare account and any
    | Node version | Set `NODE_VERSION` to `24.22.3` or a tested newer version |
    | Astro telemetry | Set `ASTRO_TELEMETRY_DISABLED` to `1` |
    | Site origin | Leave `SITE_URL` unset in both Pages environments for the initial review deployment |
-   | Corrections | Set `PUBLIC_CORRECTION_EMAIL` to an owner-managed public address |
+   | Corrections | The public address is `hello@bongoponji.com` in the site. Pages no longer read `PUBLIC_CORRECTION_EMAIL`. |
 
 4. Deploy the review build and use the assigned Pages link. Confirm the annual calendars, conversion in both directions, source-rendered daily HTML, no-store response headers and real 404. The build packages an Astro Worker under `_worker.js` and uses `_routes.json` to limit Worker invocations to daily routes. Static assets use Pages directly. Inspect Cloudflare deployment logs for packaging and compatibility errors.
 5. Once publication is approved, set `SITE_URL=https://bongoponji.com` in the production environment only and redeploy. Confirm canonical URLs and sitemap entries point to it. Verify Search Console using its supported ownership flow and submit `/sitemap.xml` through the Sitemaps interface. Keep preview SITE_URL unset. Cloudflare deployment and Search Console still require account access.

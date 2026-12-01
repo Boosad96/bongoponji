@@ -39,7 +39,7 @@ const dateLink = (offset: number) => `/panjika/today/?${query}&date=${isoDay(day
 const description = home ? 'বাংলা তারিখ, মাসিক ক্যালেন্ডার ও তারিখ রূপান্তর। অঞ্চলভেদে পঞ্জিকার পদ্ধতি ও তথ্যসূত্র দেখুন।'
   : `${title}। শহরের স্থানীয় সময়, গণনাপদ্ধতি ও তথ্যের যাচাইয়ের অবস্থা দেখুন।`;
 ---
-<Layout {title} {description} noindex={!home} home={home}>
+<Layout {title} {description} noindex={Boolean(civilOnly || fixedCity)} home={home}>
   <section class="hero daily-hero">
     <div>
       <p class="muted">{home ? 'বাংলার প্রতিদিন, বাংলার সময়।' : city.name}</p>

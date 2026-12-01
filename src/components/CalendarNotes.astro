@@ -1,0 +1,26 @@
+---
+import { bengaliNote, differenceNote, gregorianNote, holidaySource } from '../lib/calendar-copy';
+import { gregorianLabel } from '../lib/dates';
+interface Props { mode: 'gregorian' | 'bengali'; year: number; month?: number }
+const { mode, year, month } = Astro.props;
+const note = mode === 'gregorian' ? gregorianNote(year, month) : bengaliNote(year, month);
+---
+<section class="section card">
+  <h2>{note.heading}</h2>
+  <p>{note.intro}</p>
+  <h2>ছুটি ও উৎসব</h2>
+  {note.holidays.length > 0 ? <ul class="festival-list">{note.holidays.map(item => <li>
+    <span><time datetime={item.date}>{gregorianLabel(item.date)}</time> · {item.href ? <a href={item.href}>{item.label}</a> : item.label}</span>
+    {item.detail && <small class="holiday-detail">{item.detail}</small>}
+  </li>)}</ul> : <p>{note.emptyHolidays}</p>}
+  {note.showHolidaySource && <p class="muted">সূত্র: <a href={holidaySource.url}>পশ্চিমবঙ্গ সরকারের বিজ্ঞপ্তি {holidaySource.notification}</a>, {gregorianLabel(holidaySource.issued)}। এই সাইটে যাচাই করা হয়েছে {gregorianLabel(holidaySource.checked)}।</p>}
+  {note.observances.length > 0 && <>
+    <h3>পশ্চিমবঙ্গের যাচাইকৃত উৎসব</h3>
+    <ul class="festival-list">{note.observances.map(item => <li>
+      <a href={item.href}>{item.label}</a>
+      <time datetime={item.date}>{gregorianLabel(item.date)}</time>
+    </li>)}</ul>
+  </>}
+  <h2>পশ্চিমবঙ্গ ও বাংলাদেশ</h2>
+  <p>{differenceNote} <a href="/methodology/#pashchim-bangladesh">গণনাপদ্ধতি দেখুন</a>।</p>
+</section>

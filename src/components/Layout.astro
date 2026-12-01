@@ -4,12 +4,17 @@ import GoogleAnalytics from './GoogleAnalytics.astro';
 import latinFont from '@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-latin-wght-normal.woff2?url';
 import bengaliFont from '@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2?url';
 import type { verifiedFestivals } from '../lib/verified-festivals';
-import { correctionEmail } from '../lib/site';
-interface Props { title: string; description: string; noindex?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number] }
-const { title, description, noindex = false, home = false, preloadBengali = false, stableFont = false, festival } = Astro.props;
-const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+import { breadcrumbs } from '../lib/breadcrumbs';
+import { publicEmail } from '../lib/site';
+interface EventInfo { name: string; startDate: string; endDate: string; description: string }
+interface FaqItem { question: string; answer: string }
+interface Props { title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; event?: EventInfo; faq?: readonly FaqItem[] }
+const { title, description, noindex = false, noCanonical = false, home = false, preloadBengali = false, stableFont = false, festival, event, faq } = Astro.props;
+const canonical = !noCanonical && Astro.site && new URL(Astro.url.pathname, Astro.site);
 const indexable = canonical && !noindex && !Astro.url.search;
 const fullTitle = `${title} | বঙ্গপঞ্জি`;
+const image = canonical && new URL('/og-default.png', canonical);
+const imageAlt = 'বঙ্গপঞ্জি — bongoponji.com';
 const webApplication = canonical && Astro.url.pathname === '/tools/date-converter/' && {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: title, url: canonical.href,
   inLanguage: 'bn', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
@@ -17,9 +22,14 @@ const webApplication = canonical && Astro.url.pathname === '/tools/date-converte
 };
 const schemaOrigin = Astro.site?.origin ?? 'https://bongoponji.pages.dev';
 const schemaUrl = new URL(Astro.url.pathname, schemaOrigin).href;
+const crumbs = home ? [] : breadcrumbs(Astro.url.pathname, title).filter(crumb => crumb.name.trim());
 const publisher = home && {
   '@context': 'https://schema.org', '@type': 'Organization',
   '@id': `${schemaOrigin}/#publisher`, name: 'বঙ্গপঞ্জি', url: schemaOrigin,
+  email: publicEmail,
+  contactPoint: {
+    '@type': 'ContactPoint', email: publicEmail, contactType: 'customer support', availableLanguage: 'bn',
+  },
 };
 const schema = home
   ? {
@@ -27,17 +37,42 @@ const schema = home
       '@id': `${schemaOrigin}/#website`, name: 'বঙ্গপঞ্জি', url: schemaUrl,
       inLanguage: 'bn', publisher: { '@id': `${schemaOrigin}/#publisher` },
     }
-  : (canonical || festival) && {
-      '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'প্রচ্ছদ', item: schemaOrigin + '/' },
-        { '@type': 'ListItem', position: 2, name: title, item: schemaUrl },
-      ],
+  : crumbs.length > 0 && {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((crumb, index) => {
+        const url = new URL(crumb.href ?? Astro.url.pathname, schemaOrigin).href;
+        return {
+          '@type': 'ListItem', position: index + 1, name: crumb.name,
+          item: { '@type': 'WebPage', '@id': url, name: crumb.name, url },
+        };
+      }),
     };
 const festivalPage = festival && {
   '@context': 'https://schema.org', '@type': 'WebPage', url: schemaUrl, name: title,
   description: festival.note, inLanguage: 'bn', temporalCoverage: festival.date, citation: festival.source,
   spatialCoverage: { '@type': 'Place', name: 'পশ্চিমবঙ্গ' },
 };
+const eventInfo = event ?? (festival && { name: title, startDate: festival.date, endDate: festival.date, description: festival.note });
+const eventSchema = eventInfo && {
+  '@context': 'https://schema.org', '@type': 'Event', name: eventInfo.name,
+  startDate: eventInfo.startDate, endDate: eventInfo.endDate, description: eventInfo.description,
+  inLanguage: 'bn', eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place', name: 'পশ্চিমবঙ্গ',
+    address: { '@type': 'PostalAddress', addressRegion: 'West Bengal', addressCountry: 'IN' },
+  },
+  ...(image ? { image: image.href } : {}),
+};
+const faqSchema = faq && faq.length > 0 && {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map(item => ({
+    '@type': 'Question', name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+const jsonLd = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
+const blocks = [schema, publisher, festivalPage, eventSchema, faqSchema, webApplication].filter(Boolean);
 const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জিকা'],['/calendar/','ক্যালেন্ডার'],['/festivals/','উৎসব'],['/tools/date-converter/','তারিখ রূপান্তর']];
 ---
 <!doctype html>
@@ -49,21 +84,29 @@ const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জি
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="robots" content={indexable ? 'index,follow' : 'noindex,follow'} />
+  <meta name="theme-color" content="#8d342a" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1d1715" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {canonical && <link rel="canonical" href={canonical} />}
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="bn_IN" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   {canonical && <meta property="og:url" content={canonical} />}
-  <meta name="twitter:card" content="summary" />
+  {image && <meta property="og:image" content={image.href} />}
+  {image && <meta property="og:image:width" content="1200" />}
+  {image && <meta property="og:image:height" content="630" />}
+  {image && <meta property="og:image:alt" content={imageAlt} />}
+  <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
+  {image && <meta name="twitter:image" content={image.href} />}
+  {image && <meta name="twitter:image:alt" content={imageAlt} />}
   <title>{fullTitle}</title>
   <GoogleAnalytics />
-  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<','\\u003c')} />}
-  {publisher && <script type="application/ld+json" set:html={JSON.stringify(publisher)} />}
-  {festivalPage && <script type="application/ld+json" set:html={JSON.stringify(festivalPage).replaceAll('<','\\u003c')} />}
-  {webApplication && <script type="application/ld+json" set:html={JSON.stringify(webApplication)} />}
+  {blocks.map(block => <script type="application/ld+json" set:html={jsonLd(block)} />)}
   <script is:inline>
     try { document.documentElement.dataset.theme = localStorage.getItem('bongoponji-theme') || ''; } catch {}
   </script>
@@ -71,18 +114,20 @@ const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জি
 <body>
   <a class="skip" href="#main">মূল অংশে যান</a>
   <header class="top"><div class="wrap header-inner">
-    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">◉</span><span>বঙ্গপঞ্জি</span></a>
+    <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" /><span>বঙ্গপঞ্জি</span></a>
     <nav aria-label="প্রধান মেনু">{links.map(([href,label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}</nav>
     <button class="theme" id="theme" type="button" aria-label="আলো বা অন্ধকার রং বদলান">রং বদলান</button>
   </div></header>
   <main id="main" class="wrap">
-    {!home && <nav class="crumb" aria-label="আপনি এখানে"><a href="/">প্রচ্ছদ</a><span aria-hidden="true">/</span><span>{title}</span></nav>}
+    {crumbs.length > 0 && <nav class="crumb" aria-label="আপনি এখানে"><ol>{crumbs.map((crumb, index) => <li>
+      {crumb.href && index < crumbs.length - 1 ? <a href={crumb.href}>{crumb.name}</a> : <span aria-current="page">{crumb.name}</span>}
+    </li>)}</ol></nav>}
     <slot />
   </main>
   <footer><div class="wrap footer-inner">
-    <div><a class="brand" href="/">বঙ্গপঞ্জি</a><p>বাংলার প্রতিদিন, বাংলার সময়।</p></div>
+    <div><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" /><span>বঙ্গপঞ্জি</span></a><p>বাংলার প্রতিদিন, বাংলার সময়।</p></div>
     <nav aria-label="সাইটের তথ্য"><a href="/widgets/">উইজেট</a><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন</a><a href="/about/">পরিচয়</a><a href="/contact/">যোগাযোগ</a><a href="/privacy/">গোপনীয়তা</a><a href="/terms/">ব্যবহারের শর্ত</a></nav>
-    {correctionEmail && <a href={`mailto:${correctionEmail}`}>সংশোধনের জন্য লিখুন</a>}
+    <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
   </div></footer>
   <script>
     document.getElementById('theme')?.addEventListener('click', () => {

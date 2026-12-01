@@ -114,5 +114,5 @@ test('highlights today in a month table and fits key pages at 390px', async ({ p
   await page.goto('/calendar/2026/november/');
   await expect(page.locator('td[aria-current=date] time')).toHaveAttribute('datetime', '2026-11-27');
   await page.goto('/calendar/2027/april/');
-  await expect(page.getByRole('link', { name: 'পয়লা বৈশাখ', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'পয়লা বৈশাখ', exact: true }).first()).toBeVisible();
 });
