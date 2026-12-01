@@ -79,5 +79,5 @@ export function verifiedFeed(origin?: string) {
     const list = new URL('/holidays/2027/', origin).href;
     entries.unshift(`<entry><title>২০২৭ সালের যাচাইকৃত উৎসব</title><link href="${escapeXml(list)}"/><id>${escapeXml(list)}</id><updated>2026-12-01T00:00:00Z</updated><summary>যে উৎসব কলকাতার দৈনিক যাচাই পেরিয়েছে, শুধু সেগুলি।</summary></entry>`);
   }
-  return `<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>বঙ্গপঞ্জি</title>${self ? `<link rel="self" href="${escapeXml(self)}"/>` : ''}${origin ? `<link href="${escapeXml(origin)}"/>` : ''}<updated>${origin ? '2026-12-01T00:00:00Z' : updated}</updated><id>${escapeXml(self || 'urn:bongoponji:feed')}</id>${entries.join('')}</feed>`;
+  return `<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>বঙ্গপঞ্জি</title><author><name>বঙ্গপঞ্জি</name></author>${self ? `<link rel="self" href="${escapeXml(self)}"/>` : ''}${origin ? `<link href="${escapeXml(origin)}"/>` : ''}<updated>${origin ? '2026-12-01T00:00:00Z' : updated}</updated><id>${escapeXml(self || 'urn:bongoponji:feed')}</id>${entries.join('')}</feed>`;
 }

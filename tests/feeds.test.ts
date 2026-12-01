@@ -17,6 +17,8 @@ it('publishes only the verified observances in the calendar file', () => {
 it('keeps ritual dates that failed the gate out of the feed', () => {
   const feed = verifiedFeed('https://bongoponji.example/');
   expect(feed).toContain('<feed xmlns="http://www.w3.org/2005/Atom">');
+  expect(feed).toContain('<author><name>বঙ্গপঞ্জি</name></author>');
+  expect(feed.match(/<author>/g)?.length).toBe(1);
   expect(feed).toContain('https://bongoponji.example/holidays/2027/');
   expect(feed.match(/<entry>/g)?.length).toBe(verifiedFestivals.length + 1);
   expect(feed).not.toContain('durga-puja');
