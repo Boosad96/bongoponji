@@ -124,4 +124,19 @@ for (const asset of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-d
 }
 const contact = await readFile(join(root, 'contact/index.html'), 'utf8');
 assert.ok(contact.includes('hello@bongoponji.com'));
+const ics = await readFile(join(root, 'holidays/west-bengal.ics'), 'utf8');
+for (const date of ['20270211', '20270306', '20270415']) assert.ok(ics.includes(`DTSTART;VALUE=DATE:${date}`), date);
+assert.equal(ics.split('BEGIN:VEVENT').length - 1, 3);
+assert.ok(!ics.includes('20261017') && !/DTSTART:\d{8}T/.test(ics));
+assert.ok(!sitemap.includes('west-bengal.ics') && !sitemap.includes('feed.xml'));
+const feed = await readFile(join(root, 'feed.xml'), 'utf8');
+assert.ok(feed.includes('<feed xmlns="http://www.w3.org/2005/Atom">'));
+assert.ok(feed.includes('সরস্বতী পূজা') && feed.includes('মহাশিবরাত্রি') && feed.includes('পয়লা বৈশাখ'));
+assert.ok(!feed.includes('durga-puja'));
+const holidayPage = await readFile(join(root, 'holidays/2027/index.html'), 'utf8');
+assert.ok(holidayPage.includes('পূর্ণ ছুটির তালিকা নয়'));
+if (!preview) assert.ok(holidayPage.includes('hreflang="bn"'));
+assert.ok(!holidayPage.includes('2026-10-17'));
+const disclaimer = await readFile(join(root, 'disclaimer/index.html'), 'utf8');
+assert.ok(disclaimer.includes('দাবিত্যাগ') && disclaimer.includes('content="index,follow"') !== preview);
 console.log(`Checked ${locs.length} sitemap entries and ${titles.size} static HTML pages.`);

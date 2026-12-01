@@ -10,7 +10,7 @@ it('publishes the domain mailbox', () => {
 });
 
 it('opens the daily and festival hubs and keeps empty rites closed', () => {
-  for (const path of ['/panjika/today/', '/panjika/tomorrow/', '/festivals/', '/festivals/2026/', '/festivals/2027/']) {
+  for (const path of ['/panjika/today/', '/panjika/tomorrow/', '/festivals/', '/festivals/2026/', '/festivals/2027/', '/holidays/2027/', '/disclaimer/']) {
     expect(indexablePaths).toContain(path);
   }
   for (const path of ['/muhurat/marriage/2027/', '/widgets/', '/corrections/', '/today/', '/festivals/durga-puja/2026/']) {

@@ -9,6 +9,8 @@ import DurgaPuja2026 from '../components/DurgaPuja2026.astro';
 import AboutPage from '../components/AboutPage.astro';
 import MethodologyPage from '../components/MethodologyPage.astro';
 import SourcesPage from '../components/SourcesPage.astro';
+import HolidayList from '../components/HolidayList.astro';
+import DisclaimerPage from '../components/DisclaimerPage.astro';
 import { festivalChecked, verifiedFestivals } from '../lib/verified-festivals';
 import { pages } from '../lib/routes';
 import { methods, months, toGregorian } from '../lib/bengali';
@@ -20,8 +22,11 @@ export function getStaticPaths() {
 }
 const { page } = Astro.props;
 const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
+const listItems = page.slug === 'holidays/2027'
+  ? verifiedFestivals.map(festival => ({ name: `${festival.title} ২০২৭`, path: `/festivals/${festival.slug}/2027/` }))
+  : undefined;
 ---
-<Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
+<Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
   <h1>{page.title}</h1>
   <p class="muted">{page.description}</p>
   {page.festival && <section class="section card">
@@ -59,7 +64,7 @@ const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
       <a href={`/festivals/${festival.slug}/2027/`}>{festival.title}</a>
       <time datetime={festival.date}>{gregorianLabel(festival.date)}</time>
     </li>)}</ul>
-    <p class="muted">অন্য উৎসবের তারিখ যাচাই হলে এই তালিকায় যোগ করা হবে।</p>
+    <p class="muted">অন্য উৎসবের তারিখ যাচাই হলে এই তালিকায় যোগ করা হবে। ডাউনলোডের তালিকা <a href="/holidays/2027/">২০২৭ সালের যাচাইকৃত উৎসব</a> পাতায়।</p>
   </section>}
   {page.kind === 'pending' && <p class="notice">{unavailable}</p>}
   {page.slug === 'calendar' && <section class="section card">
@@ -83,6 +88,8 @@ const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
   {page.kind === 'converter' && <><div class="converter-grid"><Converter /></div><p class="actions"><a href="/tools/bengali-birthday/">বাংলা জন্মদিন</a><a href="/tools/age-calculator/">বয়স গণনা</a></p></>}
   {(page.kind === 'birthday' || page.kind === 'age') && <div class="birthday-tool"><Birthday /></div>}
   {page.slug === 'calendar/2027' && <p class="actions"><a href="/downloads/bangladesh-calendar-2027.pdf" download>ক্যালেন্ডারের পিডিএফ ডাউনলোড করুন</a></p>}
+  {page.slug === 'holidays/2027' && <HolidayList />}
+  {page.slug === 'disclaimer' && <DisclaimerPage />}
   {page.slug === 'about' && <AboutPage />}
   {page.slug === 'methodology' && <MethodologyPage />}
   {page.slug === 'sources' && <SourcesPage />}
@@ -104,6 +111,6 @@ const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
   {page.slug === 'terms' && <section class="section card" aria-label="ব্যবহারের শর্ত">
     <p>বঙ্গপঞ্জির পঞ্জিকা ও বর্ষপঞ্জি সাধারণ তথ্যের জন্য দেওয়া হয়। পঞ্জিকার তারিখ উল্লেখিত তথ্যসূত্রের সঙ্গে মিলিয়ে যাচাই হলে প্রকাশ করা হয়। যাচাই না হওয়া তারিখ প্রকাশ করা হয় না।</p>
     <p>প্রকাশিত তথ্যের নির্ভুলতা, সম্পূর্ণতা বা সব সময় পাওয়া যাওয়ার কোনো নিশ্চয়তা দেওয়া হয় না। ধর্মীয় আচারের দিন ঠিক করার সময় আপনার পরিবার বা সম্প্রদায়ের অনুসৃত পঞ্জিকা ও রীতি মিলিয়ে দেখুন।</p>
-    <p>উৎস হিসেবে বঙ্গপঞ্জির নাম এবং মূল পাতার লিংক দিয়ে বঙ্গপঞ্জির নিজস্ব লেখা ও তথ্য ভাগ করতে পারেন। অন্য উৎসের উপকরণে সংশ্লিষ্ট উৎসের শর্ত প্রযোজ্য।</p>
+    <p>উৎস হিসেবে বঙ্গপঞ্জির নাম এবং মূল পাতার লিংক দিয়ে বঙ্গপঞ্জির নিজস্ব লেখা ও তথ্য ভাগ করতে পারেন। অন্য উৎসের উপকরণে সংশ্লিষ্ট উৎসের শর্ত প্রযোজ্য। তারিখ কতদূর পর্যন্ত ধরবেন, তা <a href="/disclaimer/">দাবিত্যাগে</a> আলাদা করে লেখা আছে।</p>
   </section>}
 </Layout>

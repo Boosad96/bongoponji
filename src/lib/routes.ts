@@ -16,13 +16,13 @@ const text = (slug: string, title: string, description: string, kind: Page['kind
 const gregorian: Page[] = years.flatMap(year => {
   const slug = `calendar/${year}`;
   const monthsList = gregorianSlugs.map((month, i): Page => ({
-    ...text(`${slug}/${month}`, `${gregorianMonths[i]} ${bn(year)} ক্যালেন্ডার`,
-      `${gregorianMonths[i]} ${bn(year)} মাসের গ্রেগরিয়ান দিন ও বাংলাদেশের নাগরিক বাংলা তারিখ।`, 'gregorian'),
+    ...text(`${slug}/${month}`, `${bn(year)} সালের ${gregorianMonths[i]} মাসের ক্যালেন্ডার`,
+      `${bn(year)} সালের ${gregorianMonths[i]} মাস। গ্রেগরিয়ান দিন ও বাংলাদেশের নাগরিক বাংলা তারিখ।`, 'gregorian'),
     year, month: i+1, bd: true, updated: refreshed, links: [link(slug, `${bn(year)} সালের সব মাস`),
       ...[i-1,i+1].filter(n => gregorianSlugs[n]).map(n => link(`${slug}/${gregorianSlugs[n]}`, gregorianMonths[n]))],
   }));
   return [{
-    ...text(slug, `ক্যালেন্ডার ${bn(year)}`, `${bn(year)} সালের বারো মাসের গ্রেগরিয়ান ক্যালেন্ডার ও বাংলাদেশের নাগরিক বাংলা তারিখ।`, 'gregorian'),
+    ...text(slug, `বাংলা ক্যালেন্ডার ${bn(year)}`, `${bn(year)} সালের বাংলা ক্যালেন্ডার। বারো মাস ও বাংলাদেশের নাগরিক বাংলা তারিখ। যাচাই না হওয়া উৎসব এখানে নেই।`, 'gregorian'),
     year, bd: true, updated: refreshed, links: monthsList.map(page => link(page.slug, gregorianMonths[page.month!-1])),
   }, ...monthsList];
 });
@@ -38,7 +38,7 @@ const bengali: Page[] = bdYears.flatMap(year => {
 const festivalPages = festivals.map(([slug,title,description]): Page => {
   const festival = verifiedFestivals.find(record => record.slug === slug);
   return festival
-    ? { ...text(`festivals/${slug}/2027`, `${festival.title} ২০২৭`, festival.note), festival }
+    ? { ...text(`festivals/${slug}/2027`, `${festival.title} ২০২৭ তারিখ`, festival.note), festival }
     : text(`festivals/${slug}/2027`, `${title} ২০২৭`, description, 'pending', true);
 });
 const muhuratPages = muhurats.map(([slug,title]) => text(`muhurat/${slug}/2027`, `${title} ২০২৭`, 'শুভ সময় নির্ধারণ একটি প্রথাগত বিশ্বাস। অঞ্চল ও পরিবারভেদে আচারের নিয়ম বদলাতে পারে। কলকাতার জন্য প্রযোজ্য রীতির নিয়ম ও সময় যাচাই হলে এখানে প্রকাশ করা হবে।', 'pending', true));
@@ -63,6 +63,8 @@ export const pages: Page[] = [
   {...text('contact','যোগাযোগ','তারিখ বা তিথির সংশোধন, মতামত ও সাধারণ প্রশ্ন ইমেলে জানান।'), updated: refreshed},
   {...text('privacy','গোপনীয়তা নীতি','বঙ্গপঞ্জিতে ব্যবহার-পরিসংখ্যান, কুকি ও ইমেল যোগাযোগের তথ্য কীভাবে ব্যবহৃত হয়।'), updated: refreshed},
   text('terms','ব্যবহারের শর্ত','বঙ্গপঞ্জির পঞ্জিকা ও বর্ষপঞ্জির তথ্য ব্যবহার ও ভাগ করার শর্ত।'),
+  {...text('disclaimer','দাবিত্যাগ','তারিখ কতদূর পর্যন্ত ধরবেন, ধর্মীয় ব্যবহারে কী মিলিয়ে দেখবেন, এবং বিজ্ঞাপন তারিখের যাচাই বদলায় না।'), updated: refreshed},
+  {...text('holidays/2027','২০২৭ সালের যাচাইকৃত উৎসব','২০২৭ সালে কলকাতার দৈনিক যাচাই পেরোনো উৎসব। এটি পশ্চিমবঙ্গের পূর্ণ সরকারি ছুটির তালিকা নয়।'), updated: refreshed, links:[link('festivals/2027','২০২৭-এর উৎসব পাতা'), link('sources','তথ্যসূত্র')]},
   text('corrections','সংশোধন নথি','তথ্যে গরমিল দেখলে সংশ্লিষ্ট পাতার ঠিকানা, শহর, তারিখ ও প্রামাণ্য সূত্র উল্লেখ করুন।','text',true),
 ];
 export const dynamicIndexablePaths = ['/panjika/today/', '/panjika/tomorrow/'];

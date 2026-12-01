@@ -13,6 +13,8 @@ The scheduled verifier can regenerate candidates and check the reproducibility o
 
 The first five sankranti samples missed by four minutes under Lahiri. All five passed with the PAC monthly variable ayanamsa pilot. The site has no ingress field, and ritual windows remain withheld. The v4 search found candidate timing lists for marriage, Annaprashan, Griha Pravesh and Upanayan, with no verified pairing of a complete Kolkata selection rule and independent time reference for any rite. No ritual timing is released.
 
+The verified calendar file and the 2027 list contain only the three observances that already passed the daily gate. They are not a complete West Bengal government holiday list. No ritual clock time is included.
+
 `/panjika/today/` and `/panjika/tomorrow/` are indexable. The West Bengal solar date on those pages stays unpublished, including 1 December 2026. Query variants stay noindexed. `/corrections/` and `/widgets/` stay noindexed. The 9 December 2026, 31 January 2027, and 5 August 2027 conflict holds are unchanged.
 
 The 2028–2030 calendar routes carry civil dates only. The 1,096 generated Kolkata Panchang candidates for those years are pending individually reviewed reference rows and remain outside the release.
