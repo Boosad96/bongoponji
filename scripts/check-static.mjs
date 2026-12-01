@@ -9,7 +9,7 @@ const verifiedFestivalDates = new Map([
   ['/festivals/shivaratri/2027/', '2027-03-06'],
 ]);
 const openFestivals = new Set([
-  '/festivals/', '/festivals/2026/', '/festivals/2027/', '/festivals/durga-puja/2026/',
+  '/festivals/', '/festivals/2026/', '/festivals/2027/',
   ...verifiedFestivalDates.keys(),
 ]);
 const dynamicPaths = new Set(['/panjika/today/', '/panjika/tomorrow/']);
@@ -73,13 +73,9 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
     assert.equal(pageSchema?.url, new URL(path, preview ? 'https://bongoponji.pages.dev' : locs[0].origin).href);
     assert.ok(html.includes(`datetime="${date}"`));
   } else if (path === '/festivals/durga-puja/2026/') {
-    const event = structuredData.find(block => block['@type'] === 'Event');
-    assert.equal(event?.startDate, '2026-10-17');
-    assert.equal(event?.endDate, '2026-10-21');
-    assert.equal(event?.location?.address?.addressCountry, 'IN');
-    assert.ok(html.includes('অনুমোদন অপেক্ষমাণ'));
-    assert.ok(html.includes('https://wb.gov.in/pdf/Holiday-2026.pdf'));
-    assert.ok(structuredData.every(block => !('temporalCoverage' in block)));
+    assert.ok(html.includes('content="noindex,follow"'));
+    assert.ok(!html.includes('2026-10-17') && !html.includes('2026-10-21'));
+    assert.ok(structuredData.every(block => block['@type'] !== 'Event' && !('temporalCoverage' in block)));
   } else {
     assert.ok(structuredData.every(block => !('temporalCoverage' in block) && block['@type'] !== 'Event'));
   }

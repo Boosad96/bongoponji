@@ -13,7 +13,6 @@ import { festivalChecked, verifiedFestivals } from '../lib/verified-festivals';
 import { pages } from '../lib/routes';
 import { methods, months, toGregorian } from '../lib/bengali';
 import { bn, gregorianLabel } from '../lib/dates';
-import { durgaDescription } from '../data/wb-holidays-2026';
 import { methodologyFaq } from '../data/faq';
 import { gregorianSlugs, publicEmail, unavailable, years } from '../lib/site';
 export function getStaticPaths() {
@@ -21,11 +20,8 @@ export function getStaticPaths() {
 }
 const { page } = Astro.props;
 const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
-const event = page.slug === 'festivals/durga-puja/2026'
-  ? { name: page.title, startDate: '2026-10-17', endDate: '2026-10-21', description: durgaDescription }
-  : undefined;
 ---
-<Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {event} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
+<Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
   <h1>{page.title}</h1>
   <p class="muted">{page.description}</p>
   {page.festival && <section class="section card">
@@ -44,7 +40,7 @@ const event = page.slug === 'festivals/durga-puja/2026'
   {page.slug === 'festivals/durga-puja/2026' && <DurgaPuja2026 />}
   {page.slug === 'festivals' && <section class="section card">
     <h2>২০২৬</h2>
-    <p>দুর্গাপূজার দিন পশ্চিমবঙ্গ সরকারের ছুটির বিজ্ঞপ্তি থেকে দেওয়া হয়েছে। <a href="/festivals/durga-puja/2026/">দুর্গাপূজা ২০২৬</a></p>
+    <p>২০২৬ সালের পূজার দিনক্ষণ এখনও প্রকাশিত হয়নি। <a href="/festivals/durga-puja/2026/">দুর্গাপূজা ২০২৬</a> যাচাইয়ের অপেক্ষায়।</p>
     <h2>২০২৭ · পশ্চিমবঙ্গের যাচাইকৃত উৎসব</h2>
     <ul class="festival-list">{verifiedFestivals.map(festival => <li>
       <a href={`/festivals/${festival.slug}/2027/`}>{festival.title}</a>
@@ -54,8 +50,8 @@ const event = page.slug === 'festivals/durga-puja/2026'
   </section>}
   {page.slug === 'festivals/2026' && <section class="section card">
     <h2>দুর্গাপূজা</h2>
-    <p>মহাষষ্ঠী থেকে বিজয়া দশমী, ১৭ থেকে ২১ অক্টোবর ২০২৬। <a href="/festivals/durga-puja/2026/">দিনগুলি ও সূত্র দেখুন</a></p>
-    <p class="muted">অন্য ২০২৬ উৎসবের আলাদা পাতা এখনও নেই। অক্টোবর ২০২৬ কলকাতার যাচাইকৃত দৈনিক পঞ্জিকার আওতায় পড়ে না। সরকারি ছুটি ইংরেজি মাসের পাতায় আছে।</p>
+    <p>দিনক্ষণ এখনও প্রকাশিত হয়নি। অক্টোবর ২০২৬ কলকাতার যাচাইকৃত দৈনিক পঞ্জিকার আওতায় পড়ে না। <a href="/festivals/durga-puja/2026/">যাচাইয়ের অবস্থা</a></p>
+    <p class="muted">মাসিক ক্যালেন্ডারের তালিকা সরকারি অফিস বন্ধের। সেটি পূজার দিনক্ষণ নয়।</p>
   </section>}
   {page.slug === 'festivals/2027' && <section class="section card">
     <h2>২০২৭ সালের যাচাইকৃত উৎসব · পশ্চিমবঙ্গ</h2>

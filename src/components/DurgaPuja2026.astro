@@ -1,49 +1,9 @@
 ---
-import { bengaliLabel, toBengali } from '../lib/bengali';
-import { gregorianLabel } from '../lib/dates';
-import { durgaPujaDates, wbHolidaySource, wbHolidays2026 } from '../data/wb-holidays-2026';
-const weekdays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
-const weekday = (iso: string) => weekdays[new Date(`${iso}T00:00:00Z`).getUTCDay()];
-const rows = (dates: readonly string[]) => dates.map(date => {
-  const named = wbHolidays2026.find(item => item.date === date);
-  return { date, name: named?.name ?? '', weekday: weekday(date) };
-});
-const ritual = rows(durgaPujaDates.ritual);
-const office = rows(durgaPujaDates.office);
-const related = rows(durgaPujaDates.related);
+import { unavailable } from '../lib/site';
 ---
 <section class="section card">
-  <dl>
-    <dt>পালনের দিন</dt><dd>মহাষষ্ঠী থেকে বিজয়া দশমী</dd>
-    <dt>স্থান</dt><dd>পশ্চিমবঙ্গ</dd>
-    <dt>সূত্র</dt><dd><a href={wbHolidaySource.url}>বিজ্ঞপ্তি {wbHolidaySource.notification}</a>, {gregorianLabel(wbHolidaySource.issued)}</dd>
-    <dt>যাচাইয়ের তারিখ</dt><dd><time datetime={wbHolidaySource.checked}>{gregorianLabel(wbHolidaySource.checked)}</time></dd>
-  </dl>
-  <h2>কোন দিন কী</h2>
-  <ul class="festival-list">{ritual.map(day => {
-    const civil = toBengali(day.date);
-    return <li>
-      <span>{day.name} · {day.weekday}</span>
-      <span><time datetime={day.date}>{gregorianLabel(day.date)}</time>{civil && ` · বাংলাদেশ ${bengaliLabel(civil)}`}</span>
-    </li>;
-  })}</ul>
-  <h2>বাংলা তারিখ</h2>
+  <p class="notice">{unavailable}</p>
+  <p>অক্টোবর ২০২৬ কলকাতার যাচাইকৃত দৈনিক পঞ্জিকার আওতায় নেই। তাই মহাষষ্ঠী, মহাসপ্তমী, মহাঅষ্টমী, মহানবমী বা বিজয়া দশমীর তারিখ এখানে দেওয়া হয়নি।</p>
   <p>পশ্চিমবঙ্গের বাংলা তারিখ প্রকাশের অনুমোদন অপেক্ষমাণ।</p>
-  <p>উপরের বাংলা তারিখ বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জির। পশ্চিমবঙ্গের সৌর তারিখ এর সঙ্গে এক দিন বা তার বেশি তফাত হতে পারে।</p>
-  <h2>দিনগুলি কীভাবে যাচাই করা হয়েছে</h2>
-  <p>১ ডিসেম্বর ২০২৬-এ পশ্চিমবঙ্গ সরকারের অর্থ (অডিট) বিভাগের বিজ্ঞপ্তি নম্বর ৪১৮৮-এফ(পি২), তারিখ ২৭ নভেম্বর ২০২৫, পড়া হয়েছে। বিজ্ঞপ্তিতে মহালয়া ১০ অক্টোবর শনিবার, মহাপঞ্চমী ১৬ অক্টোবর শুক্রবার, মহাসপ্তমী ১৮ অক্টোবর রবিবার, মহাঅষ্টমী ১৯ অক্টোবর সোমবার, মহানবমী ২০ অক্টোবর মঙ্গলবার এবং দশমী ২১ অক্টোবর বুধবার লেখা আছে। মহাচতুর্থী মহাপঞ্চমীর আগের দিন, তাই ১৫ অক্টোবর। মহাষষ্ঠী মহাসপ্তমীর আগের দিন, তাই ১৭ অক্টোবর। প্রতিটি দিনের বার গ্রেগরিয়ান ক্যালেন্ডারের সঙ্গে মিলিয়ে দেখা হয়েছে।</p>
-  <p>অক্টোবর ২০২৬ কলকাতার যাচাইকৃত দৈনিক পঞ্জিকার আওতায় নেই। তাই সূর্যোদয়, তিথির শেষ সময় এবং পশ্চিমবঙ্গের সৌর বাংলা তারিখ এই পাতায় নেই। অন্য পঞ্জিকায় কোনো তিথি পাশের দিনে পড়তে পারে। আচারের জন্য পরিবারের পঞ্জিকা দেখে নিন।</p>
-  <h2>সরকারি অফিসের বাড়তি দিন</h2>
-  <ul class="festival-list">{office.map(day => <li>
-    <span>{day.name}</span>
-    <time datetime={day.date}>{gregorianLabel(day.date)}</time>
-  </li>)}</ul>
-  <p>এই তিন দিন পূজার তিথি নয়। বিজ্ঞপ্তিতে এগুলিকে দুর্গাপূজার অতিরিক্ত ছুটি বলা হয়েছে।</p>
-  <h2>কাছের আরেকটি দিন</h2>
-  <ul class="festival-list">{related.map(day => <li>
-    <span>{day.name}</span>
-    <time datetime={day.date}>{gregorianLabel(day.date)}</time>
-  </li>)}</ul>
-  <p>কোজাগরী লক্ষ্মীপূজা বিজ্ঞপ্তির নোটে একটি রবিবার। ২৬ অক্টোবর সোমবার লক্ষ্মীপূজার অতিরিক্ত ছুটি, তাই লক্ষ্মীপূজা ২৫ অক্টোবর।</p>
-  <p><a class="pill source-link" href={wbHolidaySource.url}>উৎস দেখুন</a></p>
+  <p>মাসিক ক্যালেন্ডারে যে তালিকা আছে, তা সরকারি অফিস বন্ধের তালিকা। সেটি পূজার দিনক্ষণ নয়।</p>
 </section>

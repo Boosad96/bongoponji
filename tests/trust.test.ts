@@ -3,21 +3,22 @@ import { breadcrumbs } from '../src/lib/breadcrumbs';
 import { bengaliBounds, gregorianBounds } from '../src/lib/calendar-copy';
 import { publicEmail } from '../src/lib/site';
 import { indexablePaths, pages } from '../src/lib/routes';
-import { durgaPujaDates, wbHolidays2026 } from '../src/data/wb-holidays-2026';
+import { wbHolidays2026 } from '../src/data/wb-holidays-2026';
 
 it('publishes the domain mailbox', () => {
   expect(publicEmail).toBe('hello@bongoponji.com');
 });
 
 it('opens the daily and festival hubs and keeps empty rites closed', () => {
-  for (const path of ['/panjika/today/', '/panjika/tomorrow/', '/festivals/', '/festivals/2026/', '/festivals/2027/', '/festivals/durga-puja/2026/']) {
+  for (const path of ['/panjika/today/', '/panjika/tomorrow/', '/festivals/', '/festivals/2026/', '/festivals/2027/']) {
     expect(indexablePaths).toContain(path);
   }
-  for (const path of ['/muhurat/marriage/2027/', '/widgets/', '/corrections/', '/today/']) {
+  for (const path of ['/muhurat/marriage/2027/', '/widgets/', '/corrections/', '/today/', '/festivals/durga-puja/2026/']) {
     expect(indexablePaths).not.toContain(path);
   }
   expect(pages.find(page => page.slug === 'muhurat/marriage/2027')?.noindex).toBe(true);
   expect(pages.find(page => page.slug === 'festivals/durga-puja/2027')?.noindex).toBe(true);
+  expect(pages.find(page => page.slug === 'festivals/durga-puja/2026')?.noindex).toBe(true);
 });
 
 it('gives every breadcrumb a name', () => {
@@ -39,9 +40,9 @@ it('checks cited 2026 holiday weekdays and withholds 1 December', () => {
     const weekday = new Date(`${holiday.date}T00:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' });
     expect(weekday, holiday.date).toBe(holiday.weekday);
   }
-  expect(durgaPujaDates.eventStart).toBe('2026-10-17');
-  expect(durgaPujaDates.eventEnd).toBe('2026-10-21');
   expect(wbHolidays2026.some(holiday => holiday.date === '2026-12-01')).toBe(false);
+  const ritual = /মহাষষ্ঠী|মহাসপ্তমী|মহাঅষ্টমী|মহানবমী|বিজয়া|মহালয়া|কালীপূজা|লক্ষ্মী|সরস্বতী পূজা|জন্মাষ্টমী|দোল|রথযাত্রা|ভাইফোঁটা|ছট|গুড ফ্রাইডে|বড়দিন|গুরু নানক|মহাবীর|ইস্টার|হোলি|চতুর্থী|পঞ্চমী/;
+  for (const holiday of wbHolidays2026) expect(holiday.name).not.toMatch(ritual);
 });
 
 it('uses the real length of a leap February and the civil Bengali year', () => {

@@ -8,7 +8,7 @@ const note = mode === 'gregorian' ? gregorianNote(year, month) : bengaliNote(yea
 <section class="section card">
   <h2>{note.heading}</h2>
   <p>{note.intro}</p>
-  <h2>ছুটি ও উৎসব</h2>
+  <h2>সরকারি অফিস বন্ধ</h2>
   {note.holidays.length > 0 ? <ul class="festival-list">{note.holidays.map(item => <li>
     <span><time datetime={item.date}>{gregorianLabel(item.date)}</time> · {item.href ? <a href={item.href}>{item.label}</a> : item.label}</span>
     {item.detail && <small class="holiday-detail">{item.detail}</small>}

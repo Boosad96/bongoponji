@@ -21,9 +21,8 @@ const season = [
   'ডিসেম্বরে হেমন্তের শেষে শীত আসে।',
 ];
 
-const durgaDates = new Set(['2026-10-10', '2026-10-15', '2026-10-16', '2026-10-17', '2026-10-18', '2026-10-19', '2026-10-20', '2026-10-21']);
-const noList = 'এই পরিসরে পশ্চিমবঙ্গ সরকারের ছুটির তালিকা এখনও যোগ করা হয়নি।';
-const onMonthPages = '২০২৬ সালের পশ্চিমবঙ্গ সরকারের ছুটি সংশ্লিষ্ট ইংরেজি মাসের পাতায় আছে।';
+const noList = 'এই পরিসরে পশ্চিমবঙ্গ সরকারের অফিস-বন্ধের তালিকা এখনও যোগ করা হয়নি।';
+const onMonthPages = '২০২৬ সালের সরকারি অফিস-বন্ধ সংশ্লিষ্ট ইংরেজি মাসের পাতায় আছে। পূজার দিনক্ষণ সেই তালিকায় নেই।';
 
 export type DatedLine = { date: string; label: string; href?: string; detail?: string };
 export type CalendarNote = {
@@ -71,12 +70,7 @@ function note(intro: string, listHolidays: boolean, start: string, end: string, 
 }
 
 function line(holiday: WbHoliday): DatedLine {
-  return {
-    date: holiday.date,
-    label: holiday.name,
-    detail: holiday.detail,
-    href: durgaDates.has(holiday.date) ? '/festivals/durga-puja/2026/' : undefined,
-  };
+  return { date: holiday.date, label: holiday.name, detail: holiday.detail };
 }
 
 export function gregorianBounds(year: number, month?: number) {
