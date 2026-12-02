@@ -43,6 +43,8 @@ jobs:
       - run: npm test
       - run: npm run check
       - run: npm run build
+        env:
+          SITE_URL: https://bongoponji.com
       - run: node scripts/check-static.mjs --preview
       - run: node scripts/test-worker.mjs
       - run: npx playwright install --with-deps chromium

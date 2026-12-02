@@ -191,6 +191,10 @@ Commit `472b7de` added the two requested host rules while preserving the legacy 
 
 Launch checklist step 4 remains open. Cloudflare Pages documents domain-level sources as unsupported in `_redirects`. The requested three lines were preserved. Completing host redirects would require an approved alternative such as the Cloudflare redirect rules already described in the launch checklist. [Cloudflare Pages redirect support](https://developers.cloudflare.com/pages/configuration/redirects/#advanced-redirects)
 
+## Scheduled verifier build origin
+
+The 1 December 2026 scheduled run [46744591152](https://github.com/Boosad96/bongoponji/actions/runs/46744591152) on `782d5e3` failed `node scripts/test-worker.mjs` at `clean today page should be indexable`. That build had no `SITE_URL`, so `Astro.site` was unset and the clean today page rendered `noindex,follow`. The calendar workflow build step now sets `SITE_URL` to `https://bongoponji.com`. Calendar data, dates, tests, and the workflow's other steps are unchanged. The 9 December 2026, 31 January 2027, and 5 August 2027 conflict holds remain. The following `check-static.mjs --preview` step still expects an empty sitemap and `Disallow: /`.
+
 ## Resume here
 
 1. Continue April 21 onward and the eleven 1434 boundaries when their published references become available. Use the unchanged exact-minute horizon and one-minute end-time gates. Keep the three sunrise-tithi conflicts held.
