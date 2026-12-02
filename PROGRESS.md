@@ -191,6 +191,10 @@ Commit `472b7de` added the two requested host rules while preserving the legacy 
 
 Launch checklist step 4 remains open. Cloudflare Pages documents domain-level sources as unsupported in `_redirects`. The requested three lines were preserved. Completing host redirects would require an approved alternative such as the Cloudflare redirect rules already described in the launch checklist. [Cloudflare Pages redirect support](https://developers.cloudflare.com/pages/configuration/redirects/#advanced-redirects)
 
+## Scheduled verifier build origin
+
+The 1 December 2026 scheduled run [46744591152](https://github.com/Boosad96/bongoponji/actions/runs/46744591152) on `782d5e3` failed `node scripts/test-worker.mjs` at `clean today page should be indexable`. That single build had no `SITE_URL`, so `Astro.site` was unset and the clean today page rendered `noindex,follow`. The preview audit still requires that no-origin build: an empty sitemap and `Disallow: /`. The workflow now keeps `npm run build` and `node scripts/check-static.mjs --preview` unchanged, then runs a second `npm run build` with `SITE_URL=https://bongoponji.com` immediately before `node scripts/test-worker.mjs`. Playwright starts its own dev server and does not read `dist`. Calendar data, dates, tests, and the later workflow steps are unchanged. The 9 December 2026, 31 January 2027, and 5 August 2027 conflict holds remain. A local pass of the 2026 candidate check published nothing. All 33 unit tests, Astro diagnostics, the no-origin build, the preview audit (0 sitemap entries and 142 pages), the production-origin build, the packaged worker test, and 11 Playwright tests passed. `src/data/daily.v1.json` was unchanged, so the commit step would record no new records.
+
 ## Resume here
 
 1. Continue April 21 onward and the eleven 1434 boundaries when their published references become available. Use the unchanged exact-minute horizon and one-minute end-time gates. Keep the three sunrise-tithi conflicts held.
