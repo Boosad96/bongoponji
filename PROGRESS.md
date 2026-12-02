@@ -193,7 +193,7 @@ Launch checklist step 4 remains open. Cloudflare Pages documents domain-level so
 
 ## Scheduled verifier build origin
 
-The 1 December 2026 scheduled run [46744591152](https://github.com/Boosad96/bongoponji/actions/runs/46744591152) on `782d5e3` failed `node scripts/test-worker.mjs` at `clean today page should be indexable`. That build had no `SITE_URL`, so `Astro.site` was unset and the clean today page rendered `noindex,follow`. The calendar workflow build step now sets `SITE_URL` to `https://bongoponji.com`. Calendar data, dates, tests, and the workflow's other steps are unchanged. The 9 December 2026, 31 January 2027, and 5 August 2027 conflict holds remain. The following `check-static.mjs --preview` step still expects an empty sitemap and `Disallow: /`.
+The 1 December 2026 scheduled run [46744591152](https://github.com/Boosad96/bongoponji/actions/runs/46744591152) on `782d5e3` failed `node scripts/test-worker.mjs` at `clean today page should be indexable`. That build had no `SITE_URL`, so `Astro.site` was unset and the clean today page rendered `noindex,follow`. The calendar workflow build step now sets `SITE_URL` to `https://bongoponji.com`. Calendar data, dates, tests, and the workflow's other steps are unchanged. The 9 December 2026, 31 January 2027, and 5 August 2027 conflict holds remain. A local build with that origin logged the production `SITE_URL`. `node scripts/check-static.mjs --preview` then failed because the sitemap had 125 URLs instead of none. `node scripts/test-worker.mjs` passed, including the clean today page. All 33 unit tests and Astro diagnostics passed. The verify job still runs only on `main`, and this session's token cannot create a workflow dispatch (HTTP 403), so the full job has no branch run.
 
 ## Resume here
 
