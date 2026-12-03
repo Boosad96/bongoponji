@@ -2,7 +2,9 @@
 import Layout from './Layout.astro';
 import Month from './Month.astro';
 import { dayNumber, localDate, isoDay, gregorianLabel, bn, bengaliTimeLabel } from '../lib/dates';
+import { homeAnswer } from '../lib/answer-copy';
 import { bengaliLabel, calendarEvidence, methods, toBengali } from '../lib/bengali';
+import { pakshaName, tithiName } from '../lib/verified-day';
 import { verifiedDaily } from '../lib/daily';
 import { verifiedFestivals } from '../lib/verified-festivals';
 import { verifiedElements } from '../lib/verified-elements';
@@ -20,13 +22,13 @@ if (!home && !civilOnly && requestedDate && requestedDate >= '2019-10-16' && req
   try { date = isoDay(dayNumber(requestedDate)); } catch { /* Use the local default. */ }
 }
 const result = region === 'bangladesh' ? toBengali(date) : null;
+const civilToday = toBengali(date);
+const civilLabel = civilToday ? bengaliLabel(civilToday) : '';
 const daily = verifiedDaily(date, city.id, region);
 const tithi = daily?.value.tithi;
 const elements = daily && verifiedElements(date, city.id, region);
 const upcoming = verifiedFestivals.filter(festival => festival.date >= localToday);
-const tithiNames = ['প্রতিপদ','দ্বিতীয়া','তৃতীয়া','চতুর্থী','পঞ্চমী','ষষ্ঠী','সপ্তমী','অষ্টমী',
-  'নবমী','দশমী','একাদশী','দ্বাদশী','ত্রয়োদশী','চতুর্দশী'];
-const tithiName = tithi ? tithiNames[tithi.number - 1] ?? (tithi.paksha === 'shukla' ? 'পূর্ণিমা' : 'অমাবস্যা') : '';
+const tithiLabel = tithi ? tithiName(tithi) : '';
 const tithiEnd = tithi && new Date(tithi.endsAt);
 const tithiEndLabel = tithiEnd && bengaliTimeLabel(tithiEnd, city.timezone);
 const requestedMonth = Astro.url.searchParams.get('month') ?? '';
@@ -49,6 +51,7 @@ const description = home
     <div>
       <p class="muted">{home ? 'বাংলার প্রতিদিন, বাংলার সময়।' : city.name}</p>
       <h1>{home && result ? bengaliLabel(result) : home ? 'আজকের পঞ্জিকা' : title}</h1>
+      {home && civilLabel && <p>{homeAnswer(city.name, civilLabel)}</p>}
       <p><time datetime={date}>{gregorianLabel(date)}</time></p>
       {!home && result && <h2>{bengaliLabel(result)}</h2>}
       {!result && <p class="muted">{region === 'west-bengal' ? 'পশ্চিমবঙ্গের বাংলা তারিখ প্রকাশের অনুমোদন অপেক্ষমাণ।' : 'এই দিনের বাংলা তারিখ উপলব্ধ নেই।'}</p>}
@@ -63,7 +66,7 @@ const description = home
       <h2>{tomorrow && date === defaultDate ? 'আগামীকালের পঞ্জিকা' : 'দৈনিক পঞ্জিকা'}</h2>
       <p class="muted">তিথি, নক্ষত্র, সূর্যোদয় ও সূর্যাস্ত</p>
       {daily ? <dl><dt>সূর্যোদয়</dt><dd>{bn(daily.value.sunrise)}</dd><dt>সূর্যাস্ত</dt><dd>{bn(daily.value.sunset)}</dd>
-        {tithi && <><dt>সূর্যোদয়ের তিথি</dt><dd>{tithi.paksha === 'shukla' ? 'শুক্লপক্ষ' : 'কৃষ্ণপক্ষ'} · {tithiName}</dd>
+        {tithi && <><dt>সূর্যোদয়ের তিথি</dt><dd>{pakshaName(tithi.paksha)} · {tithiLabel}</dd>
         <dt>তিথির শেষ</dt><dd><time datetime={tithi.endsAt}>{tithiEndLabel}</time></dd></>}
       </dl> : <p>এই দিনের পঞ্জিকার তথ্য যাচাই করা হচ্ছে।</p>}
       {elements ? <section aria-label="সূর্যোদয়ের নক্ষত্র, যোগ ও করণ">

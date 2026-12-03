@@ -5,6 +5,7 @@ import latinFont from '@fontsource-variable/noto-sans-bengali/files/noto-sans-be
 import bengaliFont from '@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2?url';
 import type { verifiedFestivals } from '../lib/verified-festivals';
 import { breadcrumbs } from '../lib/breadcrumbs';
+import { organizationLd } from '../lib/organization';
 import { publicEmail } from '../lib/site';
 interface EventInfo { name: string; startDate: string; endDate: string; description: string }
 interface FaqItem { question: string; answer: string }
@@ -24,19 +25,12 @@ const webApplication = canonical && Astro.url.pathname === '/tools/date-converte
 const schemaOrigin = Astro.site?.origin ?? 'https://bongoponji.pages.dev';
 const schemaUrl = new URL(Astro.url.pathname, schemaOrigin).href;
 const crumbs = home ? [] : breadcrumbs(Astro.url.pathname, title).filter(crumb => crumb.name.trim());
-const publisher = home && {
-  '@context': 'https://schema.org', '@type': 'Organization',
-  '@id': `${schemaOrigin}/#publisher`, name: 'বঙ্গপঞ্জি', url: schemaOrigin,
-  email: publicEmail,
-  contactPoint: {
-    '@type': 'ContactPoint', email: publicEmail, contactType: 'customer support', availableLanguage: 'bn',
-  },
-};
+const publisher = home && organizationLd(schemaOrigin);
 const schema = home
   ? {
       '@context': 'https://schema.org', '@type': 'WebSite',
       '@id': `${schemaOrigin}/#website`, name: 'বঙ্গপঞ্জি', url: schemaUrl,
-      inLanguage: 'bn', publisher: { '@id': `${schemaOrigin}/#publisher` },
+      inLanguage: 'bn', publisher: { '@id': `${schemaOrigin}/#organization` },
     }
   : crumbs.length > 0 && {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',

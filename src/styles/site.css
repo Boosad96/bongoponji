@@ -100,6 +100,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .calendar th { white-space: nowrap; }
 .calendar td[aria-current=date] { outline: 3px solid var(--brand); outline-offset: -3px; }
 .calendar-festival { display: block; font-size: .7rem; }
+.calendar td { overflow-wrap: anywhere; vertical-align: top; }
+.day-verified { margin: .28rem 0 0; font-size: .68rem; line-height: 1.35; font-weight: 500; text-align: left; overflow-wrap: anywhere; }
+.day-verified span { display: block; }
+.annual-calendar .day-verified { font-size: .62rem; }
 .calendar-observances { margin-top: .65rem; }
 .annual-calendar {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
