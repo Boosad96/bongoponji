@@ -11,7 +11,9 @@ import MethodologyPage from '../components/MethodologyPage.astro';
 import SourcesPage from '../components/SourcesPage.astro';
 import HolidayList from '../components/HolidayList.astro';
 import DisclaimerPage from '../components/DisclaimerPage.astro';
+import { converterAnswer, festivalAnswer } from '../lib/answer-copy';
 import { festivalChecked, verifiedFestivals } from '../lib/verified-festivals';
+import { verifiedMonths } from '../lib/verified-day';
 import { pages } from '../lib/routes';
 import { methods, months, toGregorian } from '../lib/bengali';
 import { bn, gregorianLabel } from '../lib/dates';
@@ -21,6 +23,8 @@ export function getStaticPaths() {
   return pages.map(page => ({params:{slug:page.slug},props:{page}}));
 }
 const { page } = Astro.props;
+const answer = page.festival ? festivalAnswer(page.festival) : page.kind === 'converter' ? converterAnswer() : '';
+const kolkataMonths = page.slug === 'calendar' ? verifiedMonths() : [];
 const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
 const listItems = page.slug === 'holidays/2027'
   ? verifiedFestivals.map(festival => ({ name: `${festival.title} ২০২৭`, path: `/festivals/${festival.slug}/2027/` }))
@@ -28,6 +32,7 @@ const listItems = page.slug === 'holidays/2027'
 ---
 <Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
   <h1>{page.title}</h1>
+  {answer && <p>{answer}</p>}
   <p class="muted">{page.description}</p>
   {page.festival && <section class="section card">
     <dl>
@@ -70,6 +75,11 @@ const listItems = page.slug === 'holidays/2027'
   {page.slug === 'calendar' && <section class="section card">
     <h2>কীভাবে পড়বেন</h2>
     <p>ইংরেজি বছরের পাতায় বাংলাদেশের নাগরিক তারিখসহ মাস আছে। বাংলা সনের পাতায় সেই নাগরিক বর্ষপঞ্জির মাস আছে। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জির প্রকাশ অপেক্ষমাণ। দুই নিয়মের তফাত <a href="/methodology/#pashchim-bangladesh">গণনাপদ্ধতিতে</a> লেখা আছে।</p>
+  </section>}
+  {kolkataMonths.length > 0 && <section class="section">
+    <h2>কলকাতার যাচাইকৃত দিন</h2>
+    <p>যে দিন রাষ্ট্রীয় পঞ্চাঙ্গের সঙ্গে মিলেছে, সেই ঘরে নাগরিক বাংলা তারিখ, তিথি, নক্ষত্র, যোগ ও করণ লেখা আছে। অন্য ঘরে এই চারটি তথ্য নেই।</p>
+    <div class="grid">{kolkataMonths.map(({ year, month }) => <div class="card"><Month {year} {month} region="bangladesh" /></div>)}</div>
   </section>}
   {page.kind === 'gregorian' && <nav class="pills section" aria-label="ক্যালেন্ডারের বছর বেছে নিন">
     {years.map(year => <a class="pill" aria-current={year === page.year ? 'page' : undefined}

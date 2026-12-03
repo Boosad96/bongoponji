@@ -40,6 +40,9 @@ export default {
     const home = await request('/?city=dhaka&month=2027-01');
     const homeHtml = await home.text();
     check(homeHtml.includes('জানুয়ারি ২০২৭'), 'homepage month navigation should work without JavaScript');
+    const kolkataHomeHtml = await (await request('/')).text();
+    check(kolkataHomeHtml.includes('পশ্চিমবঙ্গের বাংলা তারিখ প্রকাশের অনুমোদন অপেক্ষমাণ'), 'West Bengal date notice stays on the Kolkata homepage');
+    check(kolkataHomeHtml.includes('কলকাতার তিথি') && kolkataHomeHtml.includes('নক্ষত্র'), 'Kolkata homepage should include verified panchang text');
     const schema = [...homeHtml.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
       .map(([, block]) => JSON.parse(block));
     const website = schema.find(block => block['@type'] === 'WebSite');
@@ -47,6 +50,10 @@ export default {
     const publisher = schema.find(block => block['@type'] === 'Organization');
     check(publisher?.['@id'] === website.publisher['@id'], 'homepage schema should resolve its publisher');
     check(publisher?.email === 'hello@bongoponji.com' && publisher?.contactPoint?.email === 'hello@bongoponji.com', 'public contact should be the domain mailbox');
+    check(publisher?.name === 'Bongoponji' && publisher?.alternateName === 'বঙ্গপঞ্জি', 'organization should keep both names');
+    check(publisher?.sameAs?.length === 3 && !publisher.sameAs.some(url => /x\.com|twitter\.com/.test(url)), 'organization should not add an X profile');
+    check(!Object.hasOwn(publisher, 'logo'), 'organization should omit logo until logo.png exists');
+    check(homeHtml.includes('বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি অনুসরণ করে'), 'homepage should answer with the published civil tradition');
     check(!homeHtml.includes('gmail.com'), 'homepage should not publish the old mailbox');
     const dated = await request('/panjika/today/?city=kolkata&date=2026-12-02');
     const datedHtml = await dated.text();

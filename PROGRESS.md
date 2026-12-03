@@ -203,6 +203,14 @@ The root `overrides` entry pins every transitive `ws` to 8.23.1, the current pat
 
 Local checks used `SITE_URL=https://bongoponji.example`. `npm ci`, `npm run check` (0 errors), `npm test` (33 passed), `npm run build`, `node scripts/check-static.mjs` (125 sitemap entries and 142 static HTML pages), `node scripts/test-worker.mjs`, the production audit above, and `npm run test:e2e` (11 passed) all succeeded. GitHub Actions validate runs [46824637570](https://github.com/Boosad96/bongoponji/actions/runs/46824637570) and [46824660792](https://github.com/Boosad96/bongoponji/actions/runs/46824660792) passed on `8315c95`. Calendar data, dates, content, and SEO files were left as they were.
 
+## Static HTML for the verified panchang
+
+Month grids now include each gated Kolkata record as visible text: the Bangladesh civil date, tithi, nakshatra, yoga and karana. Astro writes that text into the page at build time. The 88 records appear on `/calendar/`, on the 2026 and 2027 year pages, and on the month pages that contain them. September 2026 has no gated Kolkata record, so that page still has none of those words. Withheld dates, including 9 December 2026, 31 January 2027 and 5 August 2027, stay blank. `/panjika/today/` and `/panjika/tomorrow/` remain request-rendered, so the civil day can change. Their tithi and nakshatra come from the worker response, not from client script.
+
+Added `public/llms.txt` and `public/llms-full.txt`. The full file lists the same paths as the sitemap. The curated file points at `/tools/bengali-birthday/`, `/festivals/shivaratri/2027/` and `/festivals/pohela-boishakh/2027/`. Homepage Organization markup now carries the requested names, founder, topics and profile links. There is no `logo.png`, so the logo property is omitted. The existing 1200×630 `/og-default.png` remains the shared `og:image` and `twitter:image`. The sitemap already emitted `<lastmod>` for every URL; the production build still has 125 of each. `public/_headers` sets `Strict-Transport-Security` on all paths. The homepage, date converter and three verified festival pages each gained one Bengali answer paragraph.
+
+With `SITE_URL=https://bongoponji.com`, 37 Vitest tests, Astro diagnostics, the production build, the static audit (125 sitemap URLs and 142 HTML pages), the packaged worker test and 11 Playwright tests passed.
+
 ## Resume here
 
 1. Continue April 21 onward and the eleven 1434 boundaries when their published references become available. Use the unchanged exact-minute horizon and one-minute end-time gates. Keep the three sunrise-tithi conflicts held.

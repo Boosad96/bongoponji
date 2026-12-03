@@ -1,0 +1,29 @@
+# Bongoponji (বঙ্গপঞ্জি)
+> Bengali-first panchang: verified Bengali dates, tithi, nakshatra and festivals for Kolkata, in Bengali script.
+## Tools
+- [Bengali Date Converter](https://bongoponji.com/tools/date-converter/): Convert Gregorian and Bengali dates under the Bangladesh revised civil calendar rules, 16 October 2019 to 31 December 2099.
+- [Bengali Birthday and Age Calculator](https://bongoponji.com/tools/bengali-birthday/): Find your Bengali birthday and age in the Bangladesh revised civil calendar and the Gregorian calendar, 16 October 2019 to 31 December 2099.
+- [Bengali Calendar 2027](https://bongoponji.com/calendar/2027/): Yearly Bengali calendar with Bangladesh civil dates and the verified Kolkata festival dates.
+## Calendars
+- [Monthly Calendar](https://bongoponji.com/calendar/): Gregorian year or Bengali san with Bangladesh civil dates and month views.
+- [Calendar 2027](https://bongoponji.com/calendar/2027/): Full-year 2027 calendar with Bangladesh civil dates and verified festival dates.
+- [September 2026 Calendar](https://bongoponji.com/calendar/2026/september/): September 2026 month view with Gregorian days and Bengali civil dates. No Kolkata panchang is published for this month.
+## Festivals
+- [Saraswati Puja 2027](https://bongoponji.com/festivals/saraswati-puja/2027/): Saraswati Puja on 11 February 2027 (28 Magh 1433), verified against the Rashtriya Panchang.
+- [Maha Shivaratri 2027](https://bongoponji.com/festivals/shivaratri/2027/): Maha Shivaratri on 6 March 2027 (21 Falgun 1433), verified festival date.
+- [Poila Boishakh 2027](https://bongoponji.com/festivals/pohela-boishakh/2027/): Bengali New Year on 15 April 2027, first day of Boishakh 1434 in the West Bengal solar calendar cited on that page.
+## About
+- [About Bongoponji](https://bongoponji.com/about/): What Bongoponji is, how dates are calculated and verified, and which traditions are shown.
+- [Contact](https://bongoponji.com/contact/): Report a date or tithi correction by email.
+- [Privacy Policy](https://bongoponji.com/privacy/): How usage statistics, cookies and email contact are handled.
+- [Terms](https://bongoponji.com/terms/): Terms of use for the site.
+## Key Facts
+- Bengali-first panchang; entire UI in Bengali script.
+- Published Kolkata panchang dates are verified against the IMD Rashtriya Panchang. Bangladesh civil dates follow the revised rules of 16 October 2019. Unverified dates are not published.
+- West Bengal solar and Bangladesh civil rules are described separately. The West Bengal solar date stays unpublished pending approval.
+- 88 verified Kolkata records covering 27 November 2026 to 20 April 2027.
+- Site calculates dates; it does not republish almanac pages.
+- Domain: bongoponji.com, live since 28 November 2026.
+## Contact
+- Website: https://bongoponji.com
+- Email: see https://bongoponji.com/contact/

@@ -139,4 +139,48 @@ if (!preview) assert.ok(holidayPage.includes('hreflang="bn"'));
 assert.ok(!holidayPage.includes('2026-10-17'));
 const disclaimer = await readFile(join(root, 'disclaimer/index.html'), 'utf8');
 assert.ok(disclaimer.includes('দাবিত্যাগ') && disclaimer.includes('content="index,follow"') !== preview);
+function dayCell(html, iso) {
+  const match = html.match(new RegExp(`<td>\\s*<time datetime="${iso}">[\\s\\S]*?</td>`));
+  return match?.[0] ?? '';
+}
+const count = (html, word) => html.split(word).length - 1;
+const november = await readFile(join(root, 'calendar/2026/november/index.html'), 'utf8');
+const december = await readFile(join(root, 'calendar/2026/december/index.html'), 'utf8');
+const september = await readFile(join(root, 'calendar/2026/september/index.html'), 'utf8');
+const year2027 = await readFile(join(root, 'calendar/2027/index.html'), 'utf8');
+const hub = await readFile(join(root, 'calendar/index.html'), 'utf8');
+const april = await readFile(join(root, 'calendar/2027/april/index.html'), 'utf8');
+assert.ok(dayCell(november, '2026-11-29').includes('তিথি') && dayCell(november, '2026-11-29').includes('নক্ষত্র') && dayCell(november, '2026-11-29').includes('পুষ্যা') && dayCell(november, '2026-11-29').includes('ষষ্ঠী'), '29 November must render its verified panchang');
+assert.ok(!dayCell(november, '2026-11-26').includes('তিথি'), '26 November stays outside the gate');
+assert.ok(dayCell(december, '2026-12-02').includes('পূর্বফাল্গুনী') && dayCell(december, '2026-12-02').includes('তিথি'));
+assert.ok(!dayCell(december, '2026-12-09').includes('নক্ষত্র') && !dayCell(december, '2026-12-04').includes('তিথি'), 'withheld December dates stay blank');
+assert.equal(count(september, 'তিথি'), 0);
+assert.equal(count(september, 'নক্ষত্র'), 0);
+assert.ok(!september.includes('class="day-verified"'));
+assert.ok(count(year2027, 'তিথি') > 0 && count(year2027, 'নক্ষত্র') > 0 && year2027.includes('পুষ্যা'));
+assert.ok(count(hub, 'তিথি') > 0 && count(hub, 'নক্ষত্র') > 0);
+assert.ok(dayCell(april, '2027-04-15').includes('পুষ্যা') && !dayCell(april, '2027-04-21').includes('তিথি'));
+const saraswati = await readFile(join(root, 'festivals/saraswati-puja/2027/index.html'), 'utf8');
+const shivaratri = await readFile(join(root, 'festivals/shivaratri/2027/index.html'), 'utf8');
+const pohela = await readFile(join(root, 'festivals/pohela-boishakh/2027/index.html'), 'utf8');
+assert.ok(saraswati.includes('২৮ মাঘ ১৪৩৩') && saraswati.includes('পূজার মুহূর্ত বা শুভ ঘড়ি নেই'));
+assert.ok(shivaratri.includes('২১ ফাল্গুন ১৪৩৩') && shivaratri.includes('রাতজাগরণের ঘড়ি বা মুহূর্ত দেওয়া হয়নি'));
+assert.ok(pohela.includes('১ বৈশাখ ১৪৩৪') && pohela.includes('অনুষ্ঠানের ঘড়ি নেই'));
+const converterPage = await readFile(join(root, 'tools/date-converter/index.html'), 'utf8');
+assert.ok(converterPage.includes('গ্রেগরিয়ান তারিখকে বাংলা তারিখে'));
+const headers = await readFile(join(root, '_headers'), 'utf8');
+assert.match(headers, /Strict-Transport-Security:\s*max-age=31536000;\s*includeSubDomains/);
+const llms = await readFile(join(root, 'llms.txt'), 'utf8');
+assert.ok(llms.includes('https://bongoponji.com/tools/bengali-birthday/'));
+assert.ok(llms.includes('https://bongoponji.com/festivals/shivaratri/2027/'));
+assert.ok(llms.includes('https://bongoponji.com/festivals/pohela-boishakh/2027/'));
+assert.ok(!llms.includes('/tools/birthday/') && !llms.includes('maha-shivaratri') && !llms.includes('poila-boishakh'));
+if (!preview) {
+  const full = await readFile(join(root, 'llms-full.txt'), 'utf8');
+  const llmsPaths = [...full.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(match => new URL(match[1]).pathname).sort();
+  assert.deepEqual(llmsPaths, locs.map(url => url.pathname).sort());
+  const calendarPage = await readFile(join(root, 'calendar/2027/january/index.html'), 'utf8');
+  assert.ok(calendarPage.includes('property="og:image"') && calendarPage.includes('/og-default.png'));
+  assert.ok(calendarPage.includes('name="twitter:image"'));
+}
 console.log(`Checked ${locs.length} sitemap entries and ${titles.size} static HTML pages.`);
