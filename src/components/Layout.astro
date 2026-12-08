@@ -7,11 +7,10 @@ import type { verifiedFestivals } from '../lib/verified-festivals';
 import { breadcrumbs } from '../lib/breadcrumbs';
 import { organizationLd } from '../lib/organization';
 import { publicEmail } from '../lib/site';
-interface EventInfo { name: string; startDate: string; endDate: string; description: string }
 interface FaqItem { question: string; answer: string }
 interface ListItem { name: string; path: string }
-interface Props { title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; event?: EventInfo; faq?: readonly FaqItem[]; listItems?: readonly ListItem[] }
-const { title, description, noindex = false, noCanonical = false, home = false, preloadBengali = false, stableFont = false, festival, event, faq, listItems } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; faq?: readonly FaqItem[]; listItems?: readonly ListItem[] }
+const { title, description, noindex = false, noCanonical = false, home = false, preloadBengali = false, stableFont = false, festival, faq, listItems } = Astro.props;
 const canonical = !noCanonical && Astro.site && new URL(Astro.url.pathname, Astro.site);
 const indexable = canonical && !noindex && !Astro.url.search;
 const fullTitle = `${title} | বঙ্গপঞ্জি`;
@@ -47,18 +46,6 @@ const festivalPage = festival && {
   description: festival.note, inLanguage: 'bn', temporalCoverage: festival.date, citation: festival.source,
   spatialCoverage: { '@type': 'Place', name: 'পশ্চিমবঙ্গ' },
 };
-const eventInfo = event ?? (festival && { name: title, startDate: festival.date, endDate: festival.date, description: festival.note });
-const eventSchema = eventInfo && {
-  '@context': 'https://schema.org', '@type': 'Event', name: eventInfo.name,
-  startDate: eventInfo.startDate, endDate: eventInfo.endDate, description: eventInfo.description,
-  inLanguage: 'bn', eventStatus: 'https://schema.org/EventScheduled',
-  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: {
-    '@type': 'Place', name: 'পশ্চিমবঙ্গ',
-    address: { '@type': 'PostalAddress', addressRegion: 'West Bengal', addressCountry: 'IN' },
-  },
-  ...(image ? { image: image.href } : {}),
-};
 const faqSchema = faq && faq.length > 0 && {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: faq.map(item => ({
@@ -74,7 +61,7 @@ const itemList = listItems && listItems.length > 0 && {
   })),
 };
 const jsonLd = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
-const blocks = [schema, publisher, festivalPage, eventSchema, faqSchema, webApplication, itemList].filter(Boolean);
+const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, itemList].filter(Boolean);
 const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জিকা'],['/calendar/','ক্যালেন্ডার'],['/festivals/','উৎসব'],['/tools/date-converter/','তারিখ রূপান্তর']];
 ---
 <!doctype html>

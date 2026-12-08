@@ -211,6 +211,14 @@ Added `public/llms.txt` and `public/llms-full.txt`. The full file lists the same
 
 With `SITE_URL=https://bongoponji.com`, 37 Vitest tests, Astro diagnostics, the production build, the static audit (125 sitemap URLs and 142 HTML pages), the packaged worker test and 11 Playwright tests passed.
 
+## Festival Event markup removed (8 December 2026)
+
+Search Console reported non-critical Events structured data issues (missing `performer`, `offers` and `organizer`) on the verified festival pages. The shared layout added a schema.org `Event` JSON-LD block whenever a page passed a verified festival record, so `/festivals/saraswati-puja/2027/`, `/festivals/shivaratri/2027/` and `/festivals/pohela-boishakh/2027/` each emitted one. Google's Event rich result is for attendable events with a venue, organizer and tickets, and a calendar date has none of those. Filling the fields would have meant publishing unverified data.
+
+The `Event` block and the unused `event` layout prop are removed. The three festival pages keep their existing `BreadcrumbList` and `WebPage` markup, and the `WebPage` block still carries the verified date in `temporalCoverage`, the source in `citation`, and `spatialCoverage`. No performer, offer or organizer was added. Visible page content, verified dates, robots directives, canonical URLs and the sitemap are unchanged: a production build with `SITE_URL=https://bongoponji.com` differs from `main` only in those three HTML files, each of which lost exactly the `Event` script block. The sitemap and all other static files are byte-identical; in the packaged worker bundle, the shared layout chunk lost the same `Event` code and the other chunks differ only in the chunk file names they import.
+
+`scripts/check-static.mjs` now fails if any built HTML page contains a JSON-LD block typed as `Event` or an Event subtype, including nested blocks. With `SITE_URL=https://bongoponji.com`, `npm run check` (0 errors), `npm test` (37 passed), `npm run build`, `node scripts/check-static.mjs` (125 sitemap entries and 142 static HTML pages) and `node scripts/test-worker.mjs` passed. All 149 built JSON-LD blocks parse as valid JSON, and none is typed `Event`. Search Console will clear the issue only after Google recrawls the pages; the owner can click "Validate fix" in the Events report.
+
 ## Resume here
 
 1. Continue April 21 onward and the eleven 1434 boundaries when their published references become available. Use the unchanged exact-minute horizon and one-minute end-time gates. Keep the three sunrise-tithi conflicts held.
