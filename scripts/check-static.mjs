@@ -13,6 +13,15 @@ const openFestivals = new Set([
   ...verifiedFestivalDates.keys(),
 ]);
 const dynamicPaths = new Set(['/panjika/today/', '/panjika/tomorrow/']);
+// Festival dates are calendar dates, not attendable events. No page may emit schema.org Event or an Event subtype.
+const eventTypeNames = new Set(['Event','BusinessEvent','ChildrensEvent','ComedyEvent','CourseInstance','DanceEvent','DeliveryEvent','EducationEvent','EventSeries','ExhibitionEvent','Festival','FoodEvent','Hackathon','LiteraryEvent','MusicEvent','PublicationEvent','SaleEvent','ScreeningEvent','SocialEvent','SportsEvent','TheaterEvent','VisualArtsEvent']);
+const hasEventType = value => {
+  if (Array.isArray(value)) return value.some(hasEventType);
+  if (!value || typeof value !== 'object') return false;
+  const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
+  if (types.some(type => eventTypeNames.has(type))) return true;
+  return Object.values(value).some(hasEventType);
+};
 const schemaBlocks = html => [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
   .map(([, contents]) => JSON.parse(contents));
 const preview = process.argv.includes('--preview');
@@ -65,6 +74,7 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   titles.add(title);
   const path = `/${file.slice(0,-10)}`;
   const structuredData = schemaBlocks(html);
+  assert.ok(!structuredData.some(hasEventType), `${file} must not emit Event markup`);
   assert.ok(structuredData.every(block => block['@context'] === 'https://schema.org'));
   const date = verifiedFestivalDates.get(path);
   if (date) {
