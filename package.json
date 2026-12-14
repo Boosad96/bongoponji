@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "prebuild": "node scripts/validate-kolkata-scheduled.mjs --check-release",
+    "prebuild:workers": "npm run prebuild",
     "build": "astro build && node scripts/package-pages.mjs",
     "preview": "astro preview",
     "check": "astro check",

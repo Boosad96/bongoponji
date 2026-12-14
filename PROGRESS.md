@@ -232,3 +232,7 @@ Recorded the [local baseline](docs/v2/BASELINE_AUDIT.md), [URL map](docs/v2/ROUT
 ## Bongoponji 2.0 Phase B · 14 December 2026
 
 Implemented §3 in the shared Astro components, page templates, stylesheet and public brand assets. The [component inventory and comparison](docs/v2/DESIGN_SYSTEM.md) covers the daily hero, mobile and keyboard navigation, calendar dialog and readable HTML list, tool results, festival actions and accessibility fixes. Updated static and logo assertions and added eight browser tests. Both builds, both static audits, the Worker, 37 unit tests, Astro checks and 19 browser tests passed. All 187 baseline responses retained URL and canonical behavior. [Status and next task](docs/v2/STATUS.md). No release or gate changes.
+
+## Bongoponji 2.0 Phase C · 14 December 2026
+
+Completed §4 C1–C3 for the supported scope. Updated the runtime readers, evidence and coverage model, scheduled verifier, build checks, Bengali trust surfaces and regression tests. [Evidence report](docs/v2/CALENDAR_EVIDENCE.md) and [monthly coverage](docs/v2/COVERAGE.csv) record 88 unchanged Kolkata days, 88 element sets, three festival dates and no new approvals. Source expansion remains blocked. All 43 unit tests, 21 browser tests, Astro checks and both build modes with static and Worker audits passed. See [status](docs/v2/STATUS.md) for the next task. No deployment or merge.

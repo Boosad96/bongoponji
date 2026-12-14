@@ -1,0 +1,38 @@
+---
+import { calendarCoverage } from '../lib/coverage';
+import { bn, gregorianLabel } from '../lib/dates';
+import { gregorianMonths, gregorianSlugs, festivals } from '../lib/site';
+import { conflictDates } from '../lib/kolkata-policy.mjs';
+import { verifiedFestivals } from '../lib/verified-festivals';
+import { verifiedKolkataDays } from '../lib/verified-day';
+import { verifiedDaily } from '../lib/daily';
+import { calendarEvidence } from '../lib/bengali';
+
+const months = calendarCoverage();
+const visible = months.filter(row => row.daily.VERIFIED || row.daily.CONFLICT);
+const days = verifiedKolkataDays();
+const checked = days.map(day => verifiedDaily(day.date, 'kolkata', 'west-bengal')!.evidence.checked).sort().at(-1);
+const civil = calendarEvidence.bangladesh;
+---
+<section class="section card" id="coverage">
+  <h2>কোন তথ্য কত দিনের জন্য আছে</h2>
+  <p>কলকাতার স্থানীয় সময়ে সূর্যোদয়, সূর্যাস্ত ও সূর্যোদয়ের তিথি যাচাই হয়েছে <strong>{bn(days.length)} দিন</strong>।
+    {checked && <> প্রকাশিত দৈনিক তথ্যের সর্বশেষ যাচাই {gregorianLabel(checked)}।</>}</p>
+  <p>প্রথম সংখ্যাটি যাচাইকৃত দিনের সংখ্যা, পরেরটি মাসের মোট দিন। নক্ষত্র, যোগ ও করণ আলাদা করে মেলানো হয়।</p>
+  <table class="coverage">
+    <caption>কলকাতা · পশ্চিমবঙ্গ · Asia/Kolkata</caption>
+    <thead><tr><th scope="col">মাস</th><th scope="col">উদয়, অস্ত ও তিথি</th><th scope="col">নক্ষত্র, যোগ ও করণ</th><th scope="col">অমিল</th></tr></thead>
+    <tbody>{visible.map(row => <tr>
+      <th scope="row"><a href={`/calendar/${row.year}/${gregorianSlugs[row.month - 1]}/`}>{gregorianMonths[row.month - 1]} {bn(row.year)}</a></th>
+      <td>{bn(row.daily.VERIFIED)}/{bn(row.days)}</td><td>{bn(row.elements.VERIFIED)}/{bn(row.days)}</td>
+      <td>{bn(row.daily.CONFLICT)}</td>
+    </tr>)}</tbody>
+  </table>
+  <p>অমিল থাকায় প্রকাশ বন্ধ আছে {conflictDates.map(gregorianLabel).join(' · ')}। বাকি অপ্রকাশিত দিনের যাচাই অসম্পূর্ণ। ২০২৬–২০৩০-এর অন্য মাসে কলকাতার যাচাইকৃত দিন নেই।</p>
+  <p>অন্য শহরে স্থানীয় ধর্মীয় সময় দেওয়া হয় না। <a href="/panjika/today/?city=kolkata&region=west-bengal">কলকাতার পঞ্জিকা</a> ও <a href="/tools/date-converter/">নাগরিক তারিখ রূপান্তর</a> আলাদা করে দেখুন।</p>
+  <h3>নিয়মভিত্তিক নাগরিক তারিখ · বাংলাদেশ</h3>
+  <p>{gregorianLabel(civil.from)} থেকে {gregorianLabel(civil.to)}। <a href={civil.source}>মাসের নিয়ম</a> দেখা হয়েছে {gregorianLabel(civil.checked)}। পশ্চিমবঙ্গের দৈনিক সৌর বাংলা তারিখের অনুমোদন অপেক্ষমাণ।</p>
+  <h3>পশ্চিমবঙ্গের উৎসব ও আচার</h3>
+  <p>২০২৭ সালের <a href="/festivals/2027/">{bn(festivals.length)}টি উৎসবের মধ্যে {bn(verifiedFestivals.length)}টির দিন</a> যাচাই হয়েছে। পূজার সময় ও শুভ লগ্ন প্রকাশিত হয়নি। সরকারি অফিস বন্ধের তালিকা আলাদা।</p>
+  <nav><a href="/methodology/">যাচাইয়ের নিয়ম</a><a href="/corrections/">সংশোধন নথি</a></nav>
+</section>

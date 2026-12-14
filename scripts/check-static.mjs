@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { conflictDates } from '../src/lib/kolkata-policy.mjs';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -34,6 +36,7 @@ if (preview) {
 } else {
   assert.ok(locs.length > 70);
   const origin = locs[0].origin;
+  if (process.env.SITE_URL) assert.equal(origin, process.env.SITE_URL, 'Wrong static build origin');
   assert.equal(robots,`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
   const today = new Date().toISOString().slice(0, 10);
   const mods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
@@ -61,6 +64,19 @@ for (const url of locs) {
   }
 }
 const files = await readdir(root,{recursive:true});
+// These reviewed brand-only and civil-only binaries cannot be parsed as HTML.
+for (const [asset, checksum] of [
+  ['og-default.png', 'cffdfc41d23fd89332040b62d76efc02280f8b0959e871bac9cd1b32b75f1eb0'],
+  ['downloads/bangladesh-calendar-2027.pdf', '3187430af96d6c5919a6fcc609f1425293db48f7bc74a39857f74fae434d666f'],
+]) {
+  const hash = createHash('sha256').update(await readFile(join(root,asset))).digest('hex');
+  assert.equal(hash, checksum, `Review changed ${asset} for unapproved data before updating its fingerprint`);
+}
+for (const file of files) {
+  assert.doesNotMatch(file, /approved-kolkata-references|daily\.v1\.json|verified-elements\.json/);
+  if (!file.startsWith('_astro/') || !file.endsWith('.js')) continue;
+  assert.doesNotMatch(await readFile(join(root,file),'utf8'), /PENDING_VERIFICATION|REFERENCE_REVIEWED|research-sidereal|drik-sunrise-tithi/);
+}
 const paths = new Set(files.filter(file=>file.endsWith('/index.html')).map(file=>`/${file.slice(0,-10)}`));
 for (const path of ['/','/today/','/panjika/today/','/panjika/tomorrow/','/panchang/kolkata/','/widgets/']) paths.add(path);
 const titles = new Set();
@@ -76,7 +92,17 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   const structuredData = schemaBlocks(html);
   assert.ok(!structuredData.some(hasEventType), `${file} must not emit Event markup`);
   assert.ok(structuredData.every(block => block['@context'] === 'https://schema.org'));
+  for (const [,image] of html.matchAll(/(?:property="og:image"|name="twitter:image") content="([^"]+)"/g)) {
+    assert.equal(image, new URL('/og-default.png', locs[0]?.origin).href);
+  }
+  for (const held of conflictDates) {
+    assert.ok(!html.includes(`data-date="${held}"`) && !html.includes(`datetime="${held}T`), file);
+    assert.ok(!JSON.stringify(structuredData).includes(held), file);
+  }
   const date = verifiedFestivalDates.get(path);
+  if (!openFestivals.has(path) && /^(festivals|muhurat)\//.test(file)) {
+    assert.doesNotMatch(html, /id="share-festival"|data-festival-countdown|<time datetime=/, path);
+  }
   if (date) {
     const pageSchema = structuredData.find(block => block['@type'] === 'WebPage');
     assert.equal(pageSchema?.temporalCoverage, date);
@@ -143,6 +169,12 @@ const feed = await readFile(join(root, 'feed.xml'), 'utf8');
 assert.ok(feed.includes('<feed xmlns="http://www.w3.org/2005/Atom">'));
 assert.ok(feed.includes('সরস্বতী পূজা') && feed.includes('মহাশিবরাত্রি') && feed.includes('পয়লা বৈশাখ'));
 assert.ok(!feed.includes('durga-puja'));
+const feedLinks = [...feed.matchAll(/<entry>.*?<link href="([^"]+)"/g)]
+  .map(([,link]) => new URL(link, 'https://bongoponji.com').pathname);
+assert.deepEqual(feedLinks.sort(), [...verifiedFestivalDates.keys(), ...(preview ? [] : ['/holidays/2027/'])].sort());
+for (const date of conflictDates) {
+  assert.ok(!feed.includes(date) && !ics.includes(date) && !ics.includes(date.replaceAll('-', '')));
+}
 const holidayPage = await readFile(join(root, 'holidays/2027/index.html'), 'utf8');
 assert.ok(holidayPage.includes('পূর্ণ ছুটির তালিকা নয়'));
 if (!preview) assert.ok(holidayPage.includes('hreflang="bn"'));
@@ -150,7 +182,7 @@ assert.ok(!holidayPage.includes('2026-10-17'));
 const disclaimer = await readFile(join(root, 'disclaimer/index.html'), 'utf8');
 assert.ok(disclaimer.includes('দাবিত্যাগ') && disclaimer.includes('content="index,follow"') !== preview);
 function dayCell(html, iso) {
-  const match = html.match(new RegExp(`<td>\\s*<time datetime="${iso}">[\\s\\S]*?</td>`));
+  const match = html.match(new RegExp(`<td>\\s*<time datetime="${iso}"[^>]*>[\\s\\S]*?</td>`));
   assert.ok(match, `Missing day cell for ${iso}`);
   // The compact grid and the accessible list share the same civil date.
   const record = html.match(new RegExp(`<li class="day-verified" data-date="${iso}">[\\s\\S]*?</li>`));
@@ -169,7 +201,7 @@ const approvedDays = daily.records.filter(row => row.status === 'VERIFIED' && ro
 const listedDays = html => [...html.matchAll(/<li class="day-verified" data-date="([^"]+)">/g)].map(match => match[1]).sort();
 assert.deepEqual(listedDays(hub), approvedDays);
 assert.deepEqual(listedDays(year2027), approvedDays.filter(date => date.startsWith('2027-')));
-for (const date of ['2026-12-09', '2027-01-31', '2027-08-05']) {
+for (const date of conflictDates) {
   assert.ok(!listedDays(hub).includes(date), `Conflict date ${date} must stay withheld`);
 }
 const april = await readFile(join(root, 'calendar/2027/april/index.html'), 'utf8');

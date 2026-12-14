@@ -1,4 +1,5 @@
 ---
+import { corrections } from '../lib/coverage';
 import Layout from '../components/Layout.astro';
 import Month from '../components/Month.astro';
 import Converter from '../components/Converter.astro';
@@ -48,6 +49,7 @@ const listItems = page.slug === 'holidays/2027'
       <dt>গ্রেগরিয়ান তারিখ</dt><dd><time datetime={page.festival.date}>{gregorianLabel(page.festival.date)}</time></dd>
       <dt>বাংলা তারিখ</dt><dd>{page.festival.bengaliDate} · {page.festival.calendar}</dd>
       <dt>স্থান</dt><dd>পশ্চিমবঙ্গ</dd>
+      <dt>তুলনার সূত্র</dt><dd>{page.festival.referenceId}</dd>
       <dt>যাচাইয়ের তারিখ</dt><dd>{gregorianLabel(festivalChecked)}</dd>
     </dl>
     <h2>দিনটি কীভাবে যাচাই করা হয়েছে</h2>
@@ -124,7 +126,12 @@ const listItems = page.slug === 'holidays/2027'
   {page.slug === 'about' && <AboutPage />}
   {page.slug === 'methodology' && <MethodologyPage />}
   {page.slug === 'sources' && <SourcesPage />}
-  {page.slug === 'corrections' && <section class="section card"><h2>প্রকাশিত সংশোধন</h2><p>এখনও কোনো সংশোধন নথিভুক্ত হয়নি।</p><a href={`mailto:${publicEmail}`}>সংশোধন জানান</a></section>}
+  {page.slug === 'corrections' && <section class="section card"><h2>প্রকাশিত সংশোধন</h2>{corrections.length ? <ul>{corrections.map(item => <li>
+    {gregorianLabel(item.date)} · {item.field} · {item.previous} → {item.replacement} ·
+    <a href={item.source}>{gregorianLabel(item.checked)} · সূত্র</a>
+  </li>)}</ul> : <p>এখনও কোনো সংশোধন নথিভুক্ত হয়নি।</p>}
+  <p>তথ্যে অমিল থাকলে সংশ্লিষ্ট দিনের প্রকাশ বন্ধ থাকে। <a href="/sources/#coverage">অমিলের দিনগুলি দেখুন</a>। স্বতন্ত্র প্রমাণ ও পুনরায় যাচাইয়ের পরে কোনো মান বদলালে আগের মান, নতুন মান, সূত্র ও যাচাইয়ের তারিখ এখানে থাকবে।</p>
+  <p>পাতার ঠিকানা, শহর, বর্ষপঞ্জি, তারিখ, কোন তথ্যে ভুল এবং সূত্রের সংস্করণ ও পৃষ্ঠা বা লিংক পাঠান। ব্যক্তিগত তথ্য পাঠানোর প্রয়োজন নেই।</p><a href={`mailto:${publicEmail}`}>সংশোধন জানান</a></section>}
   {page.slug === 'privacy' && <section class="section card" aria-label="গোপনীয়তা নীতি">
     <h2>সাইট ব্যবহার ও যোগাযোগ</h2>
     <p>বঙ্গপঞ্জি দেখতে কোনো অ্যাকাউন্ট বা নিবন্ধন লাগে না। তারিখ রূপান্তর ও জন্মদিনের হিসাব আপনার ব্রাউজারেই হয়। এই সরঞ্জামগুলিতে দেওয়া তথ্য বঙ্গপঞ্জি নিজের ডেটাবেসে জমা রাখে না। আমরা ব্যক্তিগত তথ্য বিক্রি করি না। ইমেলে যোগাযোগ করলে আপনার ঠিকানা ও বার্তা উত্তর দেওয়ার জন্য ব্যবহার করা হয়।</p>

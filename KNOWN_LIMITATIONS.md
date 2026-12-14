@@ -32,3 +32,7 @@ The [audit](docs/v2/BASELINE_AUDIT.md) supersedes earlier pre-launch assumptions
 ## Bongoponji 2.0 Phase B · 14 December 2026
 
 The [local comparison](docs/v2/DESIGN_SYSTEM.md) resolves the observed grid density, small targets and inline-link findings in the sampled Chromium views. Physical devices, other browser engines, assistive technology and paper output remain unverified. Search, dialogs, interactive calculations and browser print controls require JavaScript. The HTML month table and approved date list remain readable without it. Festival actions use the existing limited ICS collection. No expansion of Kolkata evidence, West Bengal solar coverage or publication eligibility occurred. Phase A's live-access and reporting limitations still apply.
+
+## Bongoponji 2.0 Phase C · 14 December 2026
+
+The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka availability, remaining 1434 boundaries and new reuse permission are unconfirmed. See the [source review](docs/v2/CALENDAR_EVIDENCE.md). Local reproduction cannot renew independent review. There is no local Panchang outside Kolkata, continuous West Bengal solar conversion, approved ritual window or new festival coverage. The three conflict holds remain. The verifier checks recorded review and rights fields. Humans must establish authenticity, independence and permission before any new input enters the public manifest. Only the local workflow commands were exercised.

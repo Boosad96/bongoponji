@@ -1,3 +1,6 @@
+import { verifiedDaily } from './daily';
+import { originalApproval, validMinute } from './kolkata-policy.mjs';
+import { DAY_MS } from './dates';
 import expansion from '../data/verified-elements.json';
 import { published, type RecordEnvelope } from './publication';
 
@@ -41,9 +44,18 @@ const records = [
 ];
 
 export function verifiedElements(date: string, location: string, region: string) {
-  const matches = records.filter(record => record.date === date && record.location === location && record.region === region);
+  // A new solar/tithi approval cannot approve lunar elements as a side effect.
+  if (region !== 'west-bengal' || !originalApproval(date)) return null;
+  const daily = verifiedDaily(date, location, region);
+  if (!daily) return null;
+  const matches = records.filter(record => record.date === date);
   const [record] = matches;
-  return matches.length === 1 && published(record, { date, location, region, method, engine })
-    ? record
-    : null;
+  if (matches.length !== 1 || !published(record, { date, location, region, method, engine })) return null;
+  const sunrise = Date.parse(`${date}T${daily.value.sunrise}:00+05:30`);
+  for (const item of [record.value.nakshatra, record.value.yoga, record.value.karana]) {
+    if (!item?.label?.trim() || !validMinute(item.endsAt)) return null;
+    const elapsed = Date.parse(item.endsAt) - sunrise;
+    if (elapsed <= 0 || elapsed >= 2 * DAY_MS) return null;
+  }
+  return record;
 }

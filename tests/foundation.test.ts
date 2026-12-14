@@ -72,12 +72,10 @@ it('blocks every nonverified state, mismatched dates and missing evidence', () =
 import { dailyEngine, dailyMethod, verifiedDaily } from '../src/lib/daily';
 it('publishes only one correctly keyed, chronological solar record', () => {
   const date = '2026-11-27';
-  const record = {
-    date, location: 'kolkata', region: 'west-bengal', method: dailyMethod, engine: dailyEngine,
-    status: 'VERIFIED', generatedAt: '2026-11-27T00:00:00Z',
-    evidence: { source: 'https://packolkata.imd.gov.in/', checked: date, redistribution: 'cleared' },
-    value: {sunrise: '05:57', sunset: '16:51'},
-  } as const;
+  const record = verifiedDaily(date, 'kolkata', 'west-bengal')!;
+  expect(record.engine).toBe(dailyEngine);
+  expect(verifiedDaily(date, 'kolkata', 'west-bengal', [{...record, evidence:undefined}])).toBeNull();
+  expect(verifiedDaily(date, 'kolkata', 'west-bengal', [{...record, value:{sunrise:'05:57',sunset:'16:51'}}])).toBeNull();
   expect(verifiedDaily(date, 'kolkata', 'west-bengal', [record])).toBe(record);
   expect(verifiedDaily(date, 'kolkata', 'west-bengal', [record,record])).toBeNull();
   expect(verifiedDaily(date, 'kolkata', 'west-bengal', [{...record,value:{sunrise:'06:10',sunset:'06:01'}}])).toBeNull();

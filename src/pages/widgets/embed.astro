@@ -29,6 +29,7 @@ const days = festival ? dayNumber(festival.date) - dayNumber(today) : null;
       mode === 'festival' ? (festival && days !== null ? <>
         <h1>{festival.title}</h1>
         <p>{gregorianLabel(festival.date)} · {days > 0 ? `বাকি ${bn(days)} দিন` : days === 0 ? 'উৎসব আজ' : 'উৎসব হয়ে গেছে'}</p>
+        <p>পশ্চিমবঙ্গ · শুধু যাচাইকৃত দিন · <a href={`/festivals/${festival.slug}/2027/`}>তথ্যসূত্র</a></p>
       </> : <p>এই উৎসবের যাচাইকৃত তারিখ পাওয়া যায়নি।</p>) : <>
         <h1>{date ? bengaliLabel(date) : 'বাংলা তারিখ উপলব্ধ নেই'}</h1>
         <p>{gregorianLabel(today)} · বাংলাদেশের নাগরিক বর্ষপঞ্জি</p>

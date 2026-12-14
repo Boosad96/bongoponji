@@ -3,10 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { acceptedDailyMethods, correctedDailyMethod, legacyDailyMethod } from '../src/lib/daily-methods.mjs';
 
+import { kolkata } from '../src/lib/kolkata-policy.mjs';
+
 const engine = JSON.parse(await readFile(new URL('../package.json',import.meta.url))).dependencies['astronomy-engine'];
-const observer = new Observer(22.5726, 88.3639, 0);
+const observer = new Observer(kolkata.latitude, kolkata.longitude, kolkata.elevation);
 const format = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  timeZone: kolkata.timezone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 });
 const rounded = instant => new Date(Math.round(+instant / 60000) * 60000);
 function horizonEvent(start, direction, method) {

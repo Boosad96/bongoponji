@@ -3,13 +3,14 @@ import { monthWeeks } from '../lib/calendar-view';
 import { type Region, months } from '../lib/bengali';
 import { bn, gregorianLabel } from '../lib/dates';
 import { gregorianMonths } from '../lib/site';
+import { conflictDates } from '../lib/kolkata-policy.mjs';
 import { verifiedKolkataDay } from '../lib/verified-day';
 import { verifiedFestivals } from '../lib/verified-festivals';
 import Icon from './Icon.astro';
 
 interface Props {
   year: number; month: number; region: Region; today?: string;
-  city?: string; timezone?: string;
+  city?: string; timezone?: string; suppressLocal?: boolean;
 }
 const { year, month, region, today, city,
   timezone = region === 'bangladesh' ? 'Asia/Dhaka' : 'Asia/Kolkata' } = Astro.props;
@@ -17,14 +18,16 @@ const weeks = monthWeeks(year, month, region);
 const days = weeks.flat().filter(day => day !== null);
 const monthNames = [...new Set(days.flatMap(day => day.bengali ? [months[day.bengali.month - 1]] : []))];
 const key = `${year}-${String(month).padStart(2,'0')}`;
-const festivals = verifiedFestivals.filter(festival => festival.date.startsWith(key));
-const verified = new Map(days.map(day => [day.iso, verifiedKolkataDay(day.iso)] as const)
+// Static civil tables carry an explicitly labelled Kolkata companion list.
+const showKolkata = !Astro.props.suppressLocal && (!city || (city === 'kolkata' && region === 'west-bengal'));
+const festivals = verifiedFestivals.filter(festival => showKolkata && festival.date.startsWith(key));
+const verified = new Map((showKolkata ? days : []).map(day => [day.iso, verifiedKolkataDay(day.iso)] as const)
   .filter((row): row is readonly [string, NonNullable<typeof row[1]>] => row[1] !== null));
 const title = `${gregorianMonths[month-1]} ${bn(year)}`;
 ---
 <div class="month-view">
   <span class="sr-only enhanced" id={`keys-${key}`}>তীরচিহ্ন দিয়ে দিন বা সপ্তাহ বদলান। এন্টার চাপলে দিনের তথ্য খুলবে।</span>
-  <table class="calendar" aria-describedby={`keys-${key}`} data-calendar-zone={timezone} data-city={city ?? 'kolkata'} data-region={city ? region : 'west-bengal'}>
+  <table class="calendar" aria-describedby={`keys-${key}`} data-calendar-zone={timezone} data-kolkata={String(showKolkata)} data-city={city ?? 'kolkata'} data-region={city ? region : 'west-bengal'}>
     <caption>
       <strong>{title}</strong>
       <small>{region === 'bangladesh' ? 'নিচে বাংলাদেশের নাগরিক তারিখ · ' + monthNames.join(' / ') : 'গ্রেগরিয়ান দিন · পশ্চিমবঙ্গের সৌর তারিখ অপেক্ষমাণ'}</small>
@@ -35,7 +38,7 @@ const title = `${gregorianMonths[month-1]} ${bn(year)}`;
       const festival = festivals.find(entry => entry.date === cell?.iso);
       const checked = cell && verified.has(cell.iso);
       return <td aria-current={cell && cell.iso === today ? 'date' : undefined}>
-        {cell && <time datetime={cell.iso}>
+        {cell && <time datetime={cell.iso} data-conflict={showKolkata && conflictDates.includes(cell.iso) ? "true" : undefined}>
           <span>{bn(cell.number)}</span>
           {cell.bengali && <small data-civil={bn(cell.bengali.day) + ' ' + months[cell.bengali.month - 1] + ' ' + bn(cell.bengali.year)}>{bn(cell.bengali.day)}{cell.bengali.day === 1 && <span class="sr-only"> {months[cell.bengali.month - 1]}</span>}</small>}
           {festival ? <i data-festival={festival.slug} aria-label={festival.title} role="img">✦</i> : checked && <i aria-label="যাচাইকৃত" role="img">•</i>}
@@ -48,7 +51,7 @@ const title = `${gregorianMonths[month-1]} ${bn(year)}`;
   </ul>}
   {verified.size > 0 && <details class="records">
     <summary>• কলকাতার যাচাইকৃত পঞ্জিকা · {bn(verified.size)} দিন</summary>
-    <p class="muted">সূর্যোদয়ের তথ্য · <a href="/sources/">তথ্যসূত্র</a></p>
+    <p class="muted">সূর্যোদয়ের তথ্য · <a href="/sources/#coverage">পরিধি ও তথ্যসূত্র</a></p>
     <ul>{Array.from(verified.values()).map(day => <li class="day-verified" data-date={day.date}>
       <strong>{gregorianLabel(day.date)}</strong>
       {day.bengaliDate && <span>বাংলাদেশের নাগরিক বাংলা তারিখ {day.bengaliDate}</span>}
@@ -109,7 +112,10 @@ const title = `${gregorianMonths[month-1]} ${bn(year)}`;
         dialog.querySelector('h2')!.textContent = title;
         const info = dialog.querySelector('.day-info')!;
         const record = view.querySelector(`[data-date="${date}"]`);
-        info.textContent = record ? 'কলকাতা · সূর্যোদয়ের পঞ্জিকা' : 'এই দিনের কলকাতার পঞ্জিকা প্রকাশিত হয়নি।';
+        info.textContent = table.dataset.kolkata !== 'true'
+          ? 'এই নির্বাচনের জন্য স্থানীয় পঞ্জিকা নেই।'
+          : time.dataset.conflict ? 'তথ্যে অমিল থাকায় এই দিনের কলকাতার পঞ্জিকা প্রকাশিত হয়নি।'
+          : record ? 'কলকাতা · সূর্যোদয়ের পঞ্জিকা' : 'এই দিনের কলকাতার পঞ্জিকা প্রকাশিত হয়নি।';
         if (civil && !record) {
           const label = document.createElement('span');
           label.textContent = 'বাংলাদেশের নাগরিক তারিখ · ' + civil;

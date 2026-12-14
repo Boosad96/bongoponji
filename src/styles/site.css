@@ -305,3 +305,11 @@ dt { font-weight:600 }
   .crumb ol { margin:0 }
   .date-panel .form-row input { width:100% }
 }
+
+.coverage { width:100%; table-layout:fixed; text-align:center; font-variant-numeric:tabular-nums }
+.coverage caption { color:var(--muted); padding-block:.6rem }
+.coverage :is(th,td) { border-block-end:1px solid var(--line); padding:.45rem .15rem }
+.coverage thead { background:var(--sage) }
+.coverage tr>:first-child { width:32%; text-align:left }
+.coverage tr>:last-child { width:17% }
+@media(max-width:420px) { .coverage { font-size:.91rem } }

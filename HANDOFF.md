@@ -77,10 +77,33 @@ Homepage markers use city time, civil tables use Dhaka and West Bengal
 festival countdowns use Kolkata. Physical-device and screen-reader checks
 remain open alongside Phase A's public access and analytics limitations.
 
-**Next session** — Check `git status -sb`, `git log -1` and
-`gh pr view 7 --json headRefOid,headRefName,state` against the pushed
-Phase B checkpoint. Wait for explicit owner instruction before Phase C (§4).
-Preserve all three conflict holds and review evidence before any expansion.
+## Phase C · 2026-12-14
+
+Started from the verified Phase B checkpoint
+`c2f1274ea774e3c185daa206446adba366735ac5` on
+[PR #7](https://github.com/Boosad96/bongoponji/pull/7). Completed §4 C1–C3
+within the existing evidence. See the [evidence record](docs/v2/CALENDAR_EVIDENCE.md),
+[monthly field matrix](docs/v2/COVERAGE.csv) and [status](docs/v2/STATUS.md).
+
+**Expansion BLOCKED.** The proxy denied the PAC/IMD, Math, RKM and search
+requests with CONNECT 403, including on retry. No current 1949 Saka edition,
+complete 1434 boundaries or new reuse permission could be established.
+Keep the manifest empty until independent date-specific review and rights
+are documented. Preserve the 9 December 2026, 31 January 2027 and 5 August
+2027 holds. Do not extrapolate from one observance or engine agreement.
+
+All 88 Kolkata daily approvals reproduced under their own methods. The
+original 88 sets of elements and three festival dates are unchanged.
+No additions, corrections or ritual windows. The five-year check found
+1,735 pending and three held days. The Bangladesh civil range remains
+2019-10-16 through 2099-12-31. Local checks include both origin modes,
+the packaged Worker, Astro, unit and browser suites. No workflow dispatch,
+merge or deployment.
+
+**Next session** — Verify `git status -sb`, `git log -1` and
+`gh pr view 7 --json headRefOid,headRefName,state` against the Phase C
+checkpoint. Wait for a separate owner instruction before Phase D (§5).
+Continue using the same field-specific gates on every new surface.
 
 ## Hard rules from Master Prompt §1
 
