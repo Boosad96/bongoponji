@@ -17,6 +17,7 @@ const model = calendarSheet({year, month, bengali}, verifiedFestivals.map(({titl
   <p>{model.coverage} · {bengali ? 'বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি' : month ? 'গ্রেগরিয়ান ও বাংলাদেশের নাগরিক তারিখ' : 'গ্রেগরিয়ান বর্ষপঞ্জি'}</p>
   <p>ছবিভিত্তিক PDF। লেখায় পড়তে এই পাতার ক্যালেন্ডার দেখুন।</p>
   <label><input type="checkbox" data-ink /> কালি সাশ্রয়ী সাদা-কালো</label>
+  <label hidden data-save-location><input type="checkbox" /> PDF বা ছবি রাখার ফোল্ডার বেছে নিন</label>
   {model.events.length > 0 ? <>
     <label><input type="checkbox" data-overlay /> পশ্চিমবঙ্গের যাচাইকৃত উৎসব চিহ্নিত করুন · আংশিক তালিকা</label>
     <ul>{model.events.map(e => <li>{e.title} · {gregorianLabel(e.date)}</li>)}</ul>
@@ -29,6 +30,7 @@ const model = calendarSheet({year, month, bengali}, verifiedFestivals.map(({titl
   <p role="status"></p>
 </section>
 <script>
+  import { measure } from '../lib/measurement';
   import { calendarCanvas, calendarSheet } from '../lib/studio';
   import { encode, download } from '../lib/canvas';
   import { a4Pdf } from '../lib/pdf';
@@ -46,6 +48,12 @@ const model = calendarSheet({year, month, bengali}, verifiedFestivals.map(({titl
     studio.hidden = !studio.hidden;
     toggle.setAttribute('aria-expanded', String(!studio.hidden));
   });
+  // Only an explicit file-system write can tell us that a save finished.
+  const picker = (window as Window & {
+    showSaveFilePicker?: (options: {suggestedName: string}) => Promise<FileSystemFileHandle>
+  }).showSaveFilePicker;
+  const locationOption = studio.querySelector<HTMLLabelElement>('[data-save-location]')!;
+  locationOption.hidden = !picker || window.top !== window;
   const status = studio.querySelector('[role=status]')!;
   const buttons = studio.querySelectorAll<HTMLButtonElement>('[data-output]');
   for (const button of buttons) button.addEventListener('click', async () => {
@@ -55,6 +63,9 @@ const model = calendarSheet({year, month, bengali}, verifiedFestivals.map(({titl
       const period = JSON.parse(studio.dataset.period!);
       const model = calendarSheet(period, JSON.parse(studio.dataset.events!));
       const output = button.dataset.output;
+      const filename = 'bongoponji-' + period.year + (period.month ? '-' + period.month : '') + '.' + output;
+      const handle = output !== 'print' && picker && locationOption.querySelector('input')!.checked
+        ? await picker.call(window, { suggestedName: filename }) : null;
       const ink = !!studio.querySelector('[data-ink]:checked');
       const overlay = !!studio.querySelector('[data-overlay]:checked');
       const canvas = await calendarCanvas(model, ink, overlay, output === 'png');
@@ -67,11 +78,20 @@ const model = calendarSheet({year, month, bengali}, verifiedFestivals.map(({titl
       } else {
         const file = output === 'png' ? await encode(canvas) :
           a4Pdf(await encode(canvas, 'image/jpeg'), canvas.width, canvas.height);
-        download(file, 'bongoponji-' + period.year + (period.month ? '-' + period.month : '') + '.' + output);
+        if (handle) {
+          const stream = await handle.createWritable();
+          await stream.write(file);
+          await stream.close();
+          measure('download_complete');
+          status.textContent = 'ফাইল সংরক্ষণ হয়েছে।';
+          return;
+        }
+        download(file, filename);
       }
       status.textContent = 'ক্যালেন্ডার তৈরি হয়েছে।';
-    } catch {
-      status.textContent = 'ফাইল তৈরি হয়নি। ব্রাউজার থেকে এই পাতাটি প্রিন্ট করতে পারেন।';
+    } catch (error) {
+      status.textContent = error instanceof DOMException && error.name === 'AbortError'
+        ? 'সংরক্ষণ বাতিল হয়েছে।' : 'ফাইল তৈরি হয়নি। ব্রাউজার থেকে এই পাতাটি প্রিন্ট করতে পারেন।';
     } finally {
       buttons.forEach(item => item.disabled = false);
     }

@@ -1,9 +1,13 @@
-{Astro.site?.origin === 'https://bongoponji.com' && <>
-  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-WYKF4P7K3L"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WYKF4P7K3L');
-  </script>
-</>}
+---
+interface Props { privateTool?: boolean; notFound?: boolean; verifiedFestival?: boolean }
+const { privateTool, notFound, verifiedFestival } = Astro.props;
+const production = import.meta.env.PROD && Astro.site?.origin === 'https://bongoponji.com';
+---
+{production && <meta name="bongoponji-measurement" content={privateTool ? 'local' : 'public'}
+  data-ga4={privateTool ? undefined : 'G-WYKF4P7K3L'}
+  data-page={notFound ? '/404/' : Astro.url.pathname}
+  data-verified-festival={verifiedFestival ? 'true' : undefined} />}
+<script>
+  import { startMeasurement } from '../lib/measurement';
+  startMeasurement();
+</script>

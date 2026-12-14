@@ -1,0 +1,16 @@
+---
+// Layout only. Keep both off until the owner checklist and a separate integration review.
+const placements = { afterFestival: false, afterCalendar: false };
+interface Props { position: keyof typeof placements }
+const { position } = Astro.props;
+const active = import.meta.env.PROD && Astro.site?.origin === 'https://bongoponji.com' && placements[position];
+---
+{active && <aside data-ad-placement={position} aria-label="বিজ্ঞাপন">
+  <small>বিজ্ঞাপন</small>
+  <div class="space"><slot /></div>
+</aside>}
+<style>
+  aside { margin-block: 3rem; padding-block: 1rem; border-block: 1px solid var(--line); text-align: center; color: var(--muted) }
+  .space { min-height: 280px; max-width: 100% }
+  @media print { aside { display: none } }
+</style>

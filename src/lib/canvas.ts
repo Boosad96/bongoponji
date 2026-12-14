@@ -1,3 +1,4 @@
+import { measure } from './measurement';
 // Use the same locally bundled, shaping-capable Bengali font as the page.
 const family = '"Noto Sans Bengali Variable"';
 export async function sheet(width: number, height: number, background: string) {
@@ -31,5 +32,7 @@ export function download(file: Blob, name: string) {
   anchor.download = name;
   anchor.href = URL.createObjectURL(file);
   anchor.click();
+  // A browser-managed download has no observable save-completion signal.
+  if (file.size) measure('download_handoff');
   setTimeout(() => URL.revokeObjectURL(anchor.href), 60000);
 }

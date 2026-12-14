@@ -105,7 +105,11 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   assert.ok(title && !titles.has(title),`Missing or duplicate title in ${file}`);
   titles.add(title);
   const path = `/${file.slice(0,-10)}`;
-  if (['/tools/age-calculator/', '/tools/bengali-birthday/', '/tools/date-converter/'].includes(path)) {
+  const privateTool = ['/tools/age-calculator/', '/tools/bengali-birthday/', '/tools/date-converter/'].includes(path);
+  assert.equal((html.match(/data-ga4="G-WYKF4P7K3L"/g) ?? []).length, preview || privateTool ? 0 : 1, path);
+  assert.equal(html.includes('name="bongoponji-measurement"'), !preview, path);
+  assert.doesNotMatch(html, /googletagmanager\.com|adsbygoogle|doubleclick\.net|data-ad-placement/i, path);
+  if (privateTool) {
     assert.doesNotMatch(html, /googletagmanager|google-analytics|dataLayer|<script[^>]+src="https?:/i, path);
     assert.ok(html.includes('name="referrer" content="no-referrer"'), path);
     assert.doesNotMatch(html, /<form(?![^>]*method="dialog")/i, path);

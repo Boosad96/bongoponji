@@ -260,3 +260,9 @@ All 56 unit and 34 Chromium tests, Astro checks, both builds and both Worker aud
 Audited the existing widgets, verified feeds, app assets and browser storage. Completed the widget guide, embed privacy, feed coverage labels, installable manifest, offline fallback, daily expiry, saved calendar, bookmarks and local reset. The existing evidence gates and conversion rules remain unchanged.
 
 The [checkpoint](docs/v2/STATUS.md) records the changed components, 57 unit and 41 Chromium tests, Astro diagnostics, both local builds, route checks and service worker upgrade test. Physical device installation remains unverified. Check PR #7 before continuing with separately authorized work. No Phase F work, merge or deployment.
+
+## Bongoponji 2.0 Phase F · 14 December 2026
+
+Kept the GA4 property and added runtime host, frame and privacy checks. Implemented fixed-name utility events, optional confirmed file saves, local CSV reporting and a [7/28/90-day measurement plan](docs/v2/MEASUREMENT.md). Updated Bengali privacy and terms and added disabled placement components. The [owner checklist](docs/v2/MONETIZATION.md) records consent, AdSense, affiliate and payment gates.
+
+Passed 59 unit and 41 browser tests, Astro diagnostics, both builds, Worker and route checks, mocked measurement and offline checks. See [the checkpoint](docs/v2/STATUS.md). No live property results or advertising activation. Verify the PR head before further authorized work. No merge or deployment.

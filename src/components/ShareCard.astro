@@ -21,6 +21,7 @@ const { card, festival } = Astro.props;
   <p role="status"></p>
 </dialog>
 <script>
+  import { measure } from '../lib/measurement';
   import { cardCanvas } from '../lib/card-canvas';
   import { encode, download } from '../lib/canvas';
   import type { Card } from '../lib/cards';
@@ -56,6 +57,7 @@ const { card, festival } = Astro.props;
   trigger.addEventListener('click', () => {
     input.value = url;
     dialog.showModal();
+    measure('share_intent');
     render();
   });
   square.addEventListener('click', () => {

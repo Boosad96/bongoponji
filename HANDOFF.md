@@ -182,9 +182,33 @@ Passed 57 unit and 41 browser tests, Astro diagnostics, both local builds,
 static and Worker audits, 187 route probes per build and the Chromium PWA
 test. Physical installations and other browser engines remain untested.
 
-**Next session** — Check `git status -sb`, `git log -1` and
-`gh pr view 7 --json headRefOid,headRefName,state`. Stop here until further
-authorization. No Phase F work, merge or deployment.
+## Phase F · 2026-12-14
+
+Started at the verified PR #7 head `b18d3d0792fcfafe17651817873a908edcdc9776`.
+See the [measurement plan and event definitions](docs/v2/MEASUREMENT.md),
+[owner checklist](docs/v2/MONETIZATION.md) and [test results](docs/v2/STATUS.md).
+
+- Retained the existing GA4 ID and property. Added production build, runtime
+  apex, top-level frame, duplicate and privacy checks. The widget guide can
+  measure successful copy. Embeds and previews have no active tag.
+- Calculators still load no third-party tag. Fixed event names can be
+  forwarded on the next eligible page in the same tab within 30 minutes.
+  No input or local timestamps are forwarded. Confirmed file saves require
+  the optional studio picker and a successful close. Browser handoffs count
+  separately. Keep these limitations in reporting.
+- Added a local CSV summary, export exclusions and 7/28/90-day hypotheses.
+  Updated Bengali privacy and terms. Placement flags are off. No ad scripts,
+  publisher record, application, affiliate links, payments or account changes.
+
+Passed 59 unit and 41 browser tests, Astro checks, both local packages, static
+and Worker audits, 187 route checks per package, mock GA4 and PWA checks.
+No property access, live ingestion confirmation or private exports. Policy
+sources returned proxy CONNECT 403. Owner review of analytics consent, regional
+rules, publisher eligibility and payment setup remains outstanding.
+
+**Next session** — Verify `git status -sb`, `git log -1` and
+`gh pr view 7 --json headRefOid,headRefName,state` against this checkpoint.
+Stop at Phase F until separately authorized. No merge or deployment.
 
 ## Hard rules from Master Prompt §1
 

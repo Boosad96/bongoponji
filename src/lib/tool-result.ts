@@ -1,3 +1,4 @@
+import { measure } from './measurement';
 import { cardCanvas } from './card-canvas';
 import { download, encode } from './canvas';
 import type { Result } from './personal';
@@ -26,7 +27,13 @@ export function connectTool(id: string, calculate: () => Result, remember?: (dat
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    show(calculate());
+    const value = calculate();
+    show(value);
+    if (!value.card) return;
+    if (id === 'to-bengali' || id === 'to-gregorian') measure('converter_success');
+    if (id === 'birthday-calculator' && document.querySelector<HTMLSelectElement>('#occasion')?.value === 'birthday') {
+      measure('birthday_success');
+    }
   });
   copy.addEventListener('click', async () => {
     try {

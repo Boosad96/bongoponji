@@ -1,3 +1,24 @@
+# Phase F checkpoint · 14 December 2026 UTC
+
+Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `b18d3d0792fcfafe17651817873a908edcdc9776`.
+
+| Area | Result |
+| --- | --- |
+| Production scope | Layout, GoogleAnalytics and `src/lib/measurement.ts` retain the existing property and require the exact apex at build and runtime. Frames, aliases, preview, private-page tags and duplicate loaders are excluded. Public configuration uses a clean path and origin-only referrer. |
+| Utility measurement | Fixed names cover successful conversions and birthdays, calendar navigation, verified festival opens, share intent, confirmed studio saves, browser handoffs, guide copies, search selection and observable installs. See [definitions and limitations](MEASUREMENT.md). Private inputs and search terms are excluded. |
+| Local reporting | `scripts/measurement-report.py`, parser tests and ignore rules support authorized exports without account access. The [7/28/90-day plan](MEASUREMENT.md) labels targets as hypotheses. |
+| Owner decisions | Updated Bengali privacy and terms. `AdPlacement.astro` has two disabled end-of-content locations and no network integration. The [readiness and consent checklist](MONETIZATION.md) records the regional review, affiliate conditions and deferred payments. |
+
+## Checks
+
+- `npm test` passed 59 tests. `npm run check` reported zero diagnostics across 120 files. `npm run test:e2e -- --config node_modules/bongoponji-cloud.config.mjs --workers=1` passed all 41 Chromium tests.
+- Both release-guarded `npm run build` packages passed `scripts/check-static.mjs` and `scripts/test-worker.mjs`. Each had 142 static HTML pages. `scripts/audit-search.py` matched 187 inventory rows and 320 distinct internal targets per build. Review and apex sitemap counts remained 0 and 125.
+- Local packaged Chromium checks passed `scripts/test-offline.mjs 8796` and `scripts/test-measurement.mjs 8795 8796` with `CHROMIUM_PATH=/usr/bin/chromium`. The latter intercepts the Google loader with an inert response. No live GA4 ingestion, audience, search performance, consent compliance or ad approval was verified.
+
+No property access or authorized private reports were available. Policy sources returned proxy CONNECT 403. Owner review is required before ad integration. No application, affiliate activation, payment setup, deployment or merge. Verify the PR head before any newly authorized phase.
+
+---
+
 # D6–D8 checkpoint · 14 December 2026 UTC
 
 Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `e7c0b577694e61c46efc9f77c68db76a53ba94dd`.

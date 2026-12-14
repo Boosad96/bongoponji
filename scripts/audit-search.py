@@ -35,6 +35,10 @@ class Page(HTMLParser):
             self.canonical = attrs['href']
         if tag == 'link' and 'hreflang' in attrs:
             self.alternates[attrs['hreflang']] = attrs['href']
+        # The single production loader is inserted only after browser host/frame checks.
+        if tag == 'meta' and attrs.get('name') == 'bongoponji-measurement' and attrs.get('content') == 'public':
+            assert attrs.get('data-ga4') == 'G-WYKF4P7K3L'
+            self.analytics += 1
         if tag == 'script' and 'googletagmanager.com' in attrs.get('src', ''):
             self.analytics += 1
         if tag == 'h1':

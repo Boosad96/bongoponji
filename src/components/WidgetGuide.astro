@@ -28,6 +28,7 @@ const options = [
 </section>)}
 <p>শুধু যাচাইকৃত সারাদিনের উৎসব, পূর্ণ তালিকা বা পূজার সময় নয়। <a href="/holidays/west-bengal.ics">ক্যালেন্ডার (ICS)</a> · <a href="/feed.xml">আপডেট (Atom)</a></p>
 <script>
+  import { measure } from '../lib/measurement';
   const theme = document.querySelector<HTMLSelectElement>('#widget-theme')!;
   for (const section of document.querySelectorAll('[data-widget]')) {
     const link = section.querySelector('a')!;
@@ -43,6 +44,7 @@ const options = [
     section.querySelector('button')!.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(code.value);
+        measure('widget_copy');
         status.textContent = 'কপি হয়েছে।';
       } catch {
         code.focus();

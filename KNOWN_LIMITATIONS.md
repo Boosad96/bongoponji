@@ -61,3 +61,10 @@ The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka
 - Installation depends on browser support and an initial online load. Only the public icon and 2027 Bangladesh civil PDF are cached by the worker. Daily pages, widgets and feeds require connectivity. An open daily page requires a refresh after local midnight or on a clock mismatch. JavaScript must run for in-page expiry.
 - Local preferences and optional reminders are visible to other users of that browser profile. They can disappear when site storage is blocked or cleared. There is no account sync, push service or background delivery. Opening a saved link uses the ordinary public calendar URL.
 - Installation checks used local Chromium. Physical device installation, Safari and other browser engines remain unverified.
+
+## Phase F · 14 December 2026
+
+- GA4 checks cover local configuration and mock calls. Property ingestion, attribution, consent settings, Google Signals, filters, Enhanced Measurement and owner exports remain unverified. The site lacks a consent-management platform. Browser opt-out signals alone cannot establish compliance.
+- Calculator actions are observed only when a subsequent eligible page can relay the fixed event name in the same tab within 30 minutes. Calculator page views remain excluded. Ordinary browser downloads have no reliable completion signal. Confirmed saves cover only the optional file picker. Manual installs can be missed.
+- The local report accepts the [documented CSV schemas](docs/v2/MEASUREMENT.md) and known paths only. Keep source and report files outside the public checkout. Counts and targets are not verified growth or earnings.
+- No publisher or affiliate program was confirmed. Placements remain disabled. The proxy blocked current policy references with CONNECT 403. Review the [regional and publisher checklist](docs/v2/MONETIZATION.md) before any activation.
