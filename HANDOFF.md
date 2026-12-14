@@ -160,9 +160,31 @@ blocked by proxy CONNECT 403. Keep the Pages alias issue open. No Search
 Console measurements, external rich-result validation or independent native
 Bengali review were available. No ranking assumptions.
 
+## D6–D8 audit and implementation · 2026-12-14
+
+Started at PR #7 head `e7c0b577694e61c46efc9f77c68db76a53ba94dd`.
+See [the checkpoint and test commands](docs/v2/STATUS.md).
+
+- D6 was partial. The three embeds and gated calendar feeds existed. Added
+  theme selection, responsive copy controls, privacy and accessibility fixes,
+  explicit partial coverage, feed types and stable preview entry IDs. Only
+  three verified West Bengal all-day dates qualify. No ritual times.
+- D7 was missing. Production-origin builds provide a manifest, maskable icon,
+  service worker and Bengali offline fallback. Only the icon and Bangladesh
+  civil 2027 PDF enter Cache Storage. Relative daily results expire at local
+  midnight. Check the device clock if a fresh page reports a mismatch.
+- D8 was partial. Kept the theme, personal method and optional reminders.
+  Added a saved city and calendar shortcut, dated bookmarks, scoped reset and
+  privacy guidance. Default Kolkata and West Bengal and explicit URLs win.
+  No account, personal-data collection, background alerts or push service.
+
+Passed 57 unit and 41 browser tests, Astro diagnostics, both local builds,
+static and Worker audits, 187 route probes per build and the Chromium PWA
+test. Physical installations and other browser engines remain untested.
+
 **Next session** — Check `git status -sb`, `git log -1` and
-`gh pr view 7 --json headRefOid,headRefName,state` against this checkpoint.
-Stop at Phase E until separately authorized. D6–D8 were outside this request.
+`gh pr view 7 --json headRefOid,headRefName,state`. Stop here until further
+authorization. No Phase F work, merge or deployment.
 
 ## Hard rules from Master Prompt §1
 

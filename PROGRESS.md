@@ -254,3 +254,9 @@ See [status](docs/v2/STATUS.md) for the file map, privacy limits and checks. All
 Completed the local E1–E3 implementation. Shared index eligibility, metadata, sitemap revisions and discovery files now have regression tests. Calendar and daily answers disclose the relevant method and period. The updated keyword map records evidence status and keeps unapproved intents blocked. No changes to public paths, canonicals, indexing, analytics or calendar evidence.
 
 All 56 unit and 34 Chromium tests, Astro checks, both builds and both Worker audits passed. The [Phase E report](docs/v2/SEO_AEO_GEO_REPORT.md) covers all 187 baseline probes, 318 internal targets, the remaining proxy and review limitations and owner checks. Verify the remote checkpoint before proceeding under separate authorization.
+
+## Bongoponji 2.0 D6–D8 · 14 December 2026
+
+Audited the existing widgets, verified feeds, app assets and browser storage. Completed the widget guide, embed privacy, feed coverage labels, installable manifest, offline fallback, daily expiry, saved calendar, bookmarks and local reset. The existing evidence gates and conversion rules remain unchanged.
+
+The [checkpoint](docs/v2/STATUS.md) records the changed components, 57 unit and 41 Chromium tests, Astro diagnostics, both local builds, route checks and service worker upgrade test. Physical device installation remains unverified. Check PR #7 before continuing with separately authorized work. No Phase F work, merge or deployment.

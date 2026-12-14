@@ -6,14 +6,16 @@ const { card } = Astro.props;
 ---
 <p data-festival-countdown={card.date}></p>
 <div class="actions">
-  <a class="button" href="/holidays/west-bengal.ics" download>যাচাইকৃত উৎসব যোগ করুন · ICS</a>
+  <a class="button" href="/holidays/west-bengal.ics" download>নির্বাচিত যাচাইকৃত উৎসব যোগ করুন · ICS</a>
   <ShareCard {card} festival />
 </div>
 <script>
-  import { bn, dayNumber, localDate } from '../lib/dates';
+  import { watchLocalDay } from '../lib/local-day';
+  import { bn, dayNumber } from '../lib/dates';
   const countdown = document.querySelector<HTMLElement>('[data-festival-countdown]');
-  if (countdown?.dataset.festivalCountdown) {
-    const days = dayNumber(countdown.dataset.festivalCountdown) - dayNumber(localDate(new Date(), 'Asia/Kolkata'));
+  const date = countdown?.dataset.festivalCountdown;
+  if (countdown && date) watchLocalDay('Asia/Kolkata', today => {
+    const days = dayNumber(date) - dayNumber(today);
     countdown.textContent = days > 0 ? `আর ${bn(days)} দিন` : days === 0 ? 'উৎসব আজ' : 'এই বছরের উৎসব হয়ে গেছে।';
-  }
+  });
 </script>

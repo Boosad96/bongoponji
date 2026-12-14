@@ -8,3 +8,12 @@
   Cache-Control: public, max-age=31536000, immutable
 /cards/*
   Cache-Control: public, max-age=3600, must-revalidate
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+/holidays/west-bengal.ics
+  Content-Type: text/calendar; charset=utf-8

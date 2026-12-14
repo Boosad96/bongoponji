@@ -24,3 +24,25 @@ it('keeps ritual dates that failed the gate out of the feed', () => {
   expect(feed).not.toContain('durga-puja');
   expect(feed).not.toContain('2026-10-17');
 });
+
+it('labels partial coverage and preserves stable IDs, one-day intervals and UTF-8 folds', () => {
+  const calendar = verifiedCalendar('https://bongoponji.com');
+  expect(calendar.endsWith('END:VCALENDAR\r\n')).toBe(true);
+  for (const line of calendar.split('\r\n')) expect(Buffer.byteLength(line)).toBeLessThanOrEqual(75);
+  const unfolded = calendar.replaceAll('\r\n ', '');
+  expect(unfolded).toContain('পূর্ণ তালিকা বা পূজার সময় নয়');
+  for (const origin of [undefined, 'https://bongoponji.com']) {
+    const feed = verifiedFeed(origin);
+    expect(feed).toContain('পূর্ণ তালিকা বা পূজার সময় নয়');
+    const ids = [...feed.matchAll(/<id>([^<]+)<\/id>/g)].map(match => match[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const {slug, date} of verifiedFestivals) {
+      const end = new Date(Date.parse(date) + 86400000).toISOString().slice(0,10);
+      expect(unfolded).toContain('UID:' + slug + '-' + date + '@bongoponji.com');
+      expect(unfolded).toContain('DTSTART;VALUE=DATE:' + date.replaceAll('-','') +
+        '\r\nDTEND;VALUE=DATE:' + end.replaceAll('-',''));
+      expect(ids).toContain('https://bongoponji.com/festivals/' + slug + '/2027/');
+      expect(feed).toContain(date + ' · সারাদিন');
+    }
+  }
+});

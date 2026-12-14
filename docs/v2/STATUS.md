@@ -1,3 +1,26 @@
+# D6–D8 checkpoint · 14 December 2026 UTC
+
+Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `e7c0b577694e61c46efc9f77c68db76a53ba94dd`.
+
+| Scope | Audit | Changes |
+| --- | --- | --- |
+| D6 | Today and month used Bangladesh civil rules. Festival countdown and feeds used verified records. Embed snippets were fixed width. | WidgetGuide and embed now support automatic, light and dark themes, clipboard fallback, responsive frames and referrer protection. Middleware keeps embeds frameable. Feed outputs and headers identify the partial, all-day selection. Production IDs remain stable. Atom retains its verified list update plus three observances. |
+| D7 | Daily responses already used no-store. Icons existed but installation and offline navigation were missing. | Layout links a manifest and registers the worker on production-origin builds. The opaque maskable icon uses the site's original favicon artwork. The build versions the worker and its two public assets. The fallback labels the build time in Kolkata, offers a retry and downloads the existing civil PDF. Freshness and local-day handle midnight, tab restoration and month markers. |
+| D8 | The theme, personal calculator method and opt-in reminders already used browser storage. | Daily and Preferences add a saved calendar link and removable dated bookmarks. Site-specific reset also removes personal reminders. Birthday refreshes the local list and clears expired results. Privacy copy explains shared-device visibility and ordinary calendar URL parameters. |
+
+No calendar records, verification thresholds, indexing decisions, dependencies, infrastructure or analytics settings changed. Browser storage is optional and may be blocked or evicted. No push or background reminder delivery.
+
+## Local verification
+
+- `npm test` passed 57 tests. `npm run check` reported zero diagnostics across 116 files.
+- `npm run test:e2e -- --config node_modules/bongoponji-cloud.config.mjs --workers=1` passed 41 Chromium tests, including rollover, blocked storage, reset, widget copying and the previous tool regressions.
+- Both no-origin and production-origin `npm run build` packages passed static and Worker audits. Each had 142 static HTML pages. The sitemap contained zero review and 125 apex entries. `scripts/audit-search.py` matched all 187 inventory rows per package.
+- For the installation check, build locally with `SITE_URL=https://bongoponji.com npm run build`, run `node scripts/preview-pages.mjs --ip 127.0.0.1 --port 8798` and execute `node scripts/test-offline.mjs 8798` in another shell. Set `CHROMIUM_PATH=/usr/bin/chromium` when using system Chromium. The test uses a disposable profile and checks manifest and installability diagnostics, controller replacement, obsolete cache cleanup, offline fallback, PDF download and online recovery.
+
+Physical devices, Safari and real installation UI remain untested. Next, verify the PR head before any separately authorized work. No Phase F work, merge or deployment.
+
+---
+
 # Phase E checkpoint · 14 December 2026 UTC
 
 Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `5cb2f5b46a2aeafd1a1f5613b6330ae4f132cce9`.

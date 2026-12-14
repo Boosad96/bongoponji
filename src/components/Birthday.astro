@@ -44,6 +44,7 @@ import ToolResult from './ToolResult.astro';
 <script>
   import { anniversaryResult, weddingResult, distance, parseDate } from '../lib/personal';
   import { localDate, gregorianLabel } from '../lib/dates';
+  import { watchLocalDay } from '../lib/local-day';
   import { connectTool } from '../lib/tool-result';
 
   const today = () => localDate(new Date(), 'Asia/Dhaka');
@@ -93,7 +94,6 @@ import ToolResult from './ToolResult.astro';
       method.value = saved;
       remember.checked = true;
     }
-    reminders();
   } catch { status.textContent = unavailable; }
   function preference() {
     try {
@@ -117,7 +117,20 @@ import ToolResult from './ToolResult.astro';
       updateLabel();
     });
   });
-  connectTool('birthday-calculator', () => anniversaryResult(personal.value, today(),
+  const clearBirthday = connectTool('birthday-calculator', () => anniversaryResult(personal.value, today(),
     method.value === 'civil', occasion.value === 'anniversary'), date => save(occasion.value as Kind, date));
-  connectTool('wedding', () => weddingResult(wedding.value, today()), date => save('wedding', date));
+  const clearWedding = connectTool('wedding', () => weddingResult(wedding.value, today()), date => save('wedding', date));
+  function refreshReminders() {
+    try { reminders(); } catch { status.textContent = unavailable; }
+  }
+  watchLocalDay('Asia/Dhaka', () => {
+    clearBirthday();
+    clearWedding();
+    refreshReminders();
+  });
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key.startsWith(prefix)) refreshReminders();
+    if (!event.key || event.key === prefix + 'method') remember.checked = !!event.newValue;
+  });
+  window.addEventListener('pageshow', refreshReminders);
 </script>

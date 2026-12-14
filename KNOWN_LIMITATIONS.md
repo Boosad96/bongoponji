@@ -4,7 +4,7 @@
 - West Bengal conversion remains internal and range-limited. PAC reuse clearance and full printed 1433–1434 boundary coverage are pending. Two 1433 PAC dates disagree with the RKM printed examples, and the Barrackpore institutional schedule corroborates 1 Baishakh 1434 only. Eleven 1434 boundaries await publication or access to an authoritative reference. The Grahan comparison supplies additional astronomical evidence only. PAC-based batches reach 20 April 2027. The remainder of April and all of May lack an applicable PAC horizon and tithi reference. The consecutive validation stops at May until the 1949 Saka edition or equivalent PAC evidence is accessible. Bishuddha Siddhanta and Gupta Press publication claims require complete rules and comparisons.
 - Bangladesh mode applies rule-level validation to the revised civil calendar. It covers October 2019 to December 2099. Future individual government calendar editions have yet to be cross-checked.
 - Verified sunrise nakshatra, yoga and karana are available on the 88 approved Kolkata dates. Later karanas and other dates are pending. Three festival pages have date-specific approvals. Durga Puja 2026 stays noindexed and has no ritual dates until a verified daily record exists. Festival pages emit no schema.org Event markup, because a calendar date is not an attendable event; the three verified festival pages describe their date with WebPage markup instead. Search Console reported non-critical Events issues (missing performer, offers and organizer) on 8 December 2026, and that report clears only after Google recrawls. The 2026 calendar lists civil office closures from notification 4188-F(P2) only. The other 2027 festival pages and every muhurat page stay noindexed.
-- Remaining P1 work includes ICS, broader verified religious event coverage and an installable PWA. Telegram, admin and monetization are pending.
+- Broader verified religious event coverage remains pending. Telegram, admin and monetization are pending.
 - The correction log is public and still empty. Reports go to hello@bongoponji.com. The site no longer reads PUBLIC_CORRECTION_EMAIL. No private report store is active.
 - Playwright and the isolated Wrangler Pages preview work locally. Lighthouse live review lab results are in VALIDATION_REPORT.md. Production field Core Web Vitals and live rate limits remain unverified.
 - The source repository is public on GitHub. The noindexed Pages review deployment is live. Custom domain, production indexing and Search Console ownership are pending.
@@ -39,7 +39,7 @@ The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka
 
 ## Bongoponji 2.0 Phase D · D1–D3 only · 14 December 2026
 
-- Search and exports work offline after the page, local scripts and fonts load. Opening an uncached destination requires connectivity. No service worker was added.
+- Search and exports work offline after the page, local scripts and fonts load. Opening an uncached destination requires connectivity. See the D7 fallback limits below.
 - Direct A4 PDFs preserve Bengali shaping as an image. Use the adjacent HTML calendar for selectable text and screen readers. Web Share and clipboard support vary by device. Downloads, clean links and manual copying remain available. Physical printers and native share destinations have not been tested.
 - Public dated artwork covers only approved Kolkata days and West Bengal festivals. Gated daily selections can share civil dates only. Optional festival marks are a partial list. All Phase C evidence and redistribution limits remain in force.
 
@@ -54,3 +54,10 @@ The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka
 - The proxy returned CONNECT 403 for current Google Search Central, Bing and OpenAI documentation and the live robots and sitemap files, including on retry. Only local packages were verified. The production Pages alias and live redirect behavior remain unconfirmed.
 - No current Search Console exports, external rich-result checks or independent native Bengali review were available. Search terms remain hypotheses. The existing wildcard robots policy is unchanged. Confirm training-crawler preferences with the owner before changing directives.
 - Retain the documented static query canonical behavior and separate Worker noindex behavior. See the [owner checklist](docs/v2/SEO_AEO_GEO_REPORT.md) before any separately authorized release.
+
+## D6–D8 · 14 December 2026
+
+- The calendar feeds cover three verified all-day West Bengal observances. They omit pending dates, conflict holds, ritual times and unapproved holidays.
+- Installation depends on browser support and an initial online load. Only the public icon and 2027 Bangladesh civil PDF are cached by the worker. Daily pages, widgets and feeds require connectivity. An open daily page requires a refresh after local midnight or on a clock mismatch. JavaScript must run for in-page expiry.
+- Local preferences and optional reminders are visible to other users of that browser profile. They can disappear when site storage is blocked or cleared. There is no account sync, push service or background delivery. Opening a saved link uses the ordinary public calendar URL.
+- Installation checks used local Chromium. Physical device installation, Safari and other browser engines remain unverified.

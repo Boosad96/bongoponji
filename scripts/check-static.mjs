@@ -231,6 +231,18 @@ for (const asset of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-d
 }
 const contact = await readFile(join(root, 'contact/index.html'), 'utf8');
 assert.ok(contact.includes('hello@bongoponji.com'));
+assert.equal(contact.includes('rel="manifest"'), !preview);
+assert.equal(contact.includes('serviceWorker.register'), !preview);
+const manifest = JSON.parse(await readFile(join(root, 'manifest.webmanifest'), 'utf8'));
+assert.deepEqual([manifest.start_url, manifest.scope, manifest.display], ['/', '/', 'standalone']);
+assert.ok(manifest.icons.some(icon => icon.purpose === 'maskable' && icon.sizes === '512x512'));
+for (const icon of manifest.icons) {
+  const {width, height, format, hasAlpha} = await sharp(join(root, icon.src)).metadata();
+  assert.equal(icon.sizes, width + 'x' + height);
+  assert.equal(icon.type, 'image/' + format);
+  if (icon.purpose === 'maskable') assert.equal(hasAlpha, false);
+}
+assert.ok((await readFile(join(root, 'sw.js'), 'utf8')).includes('bongoponji-offline-'));
 const ics = await readFile(join(root, 'holidays/west-bengal.ics'), 'utf8');
 for (const date of ['20270211', '20270306', '20270415']) assert.ok(ics.includes(`DTSTART;VALUE=DATE:${date}`), date);
 assert.equal(ics.split('BEGIN:VEVENT').length - 1, 3);

@@ -1,0 +1,24 @@
+---
+interface Props { zone: string; day: string }
+const { zone, day } = Astro.props;
+---
+<aside data-zone={zone} data-day={day} hidden role="alert" class="notice">
+  দিন বদলেছে বা ডিভাইসের তারিখ মিলছে না। বর্তমান পঞ্জিকা দেখতে ইন্টারনেটে যুক্ত হয়ে পাতাটি আবার খুলুন।
+  <button class="button">আবার চেষ্টা করুন</button>
+</aside>
+<script>
+  import { watchLocalDay } from '../lib/local-day';
+
+  const warning = document.querySelector<HTMLElement>('aside[data-day]')!;
+  watchLocalDay(warning.dataset.zone!, day => {
+    if (day === warning.dataset.day || !warning.hidden) return;
+    const main = warning.closest('main')!;
+    // A specifically selected month is a dated table, independent of the daily result.
+    const month = new URLSearchParams(location.search).has('month') && main.querySelector('#month');
+    document.title = 'পঞ্জিকা আবার খুলুন · বঙ্গপঞ্জি';
+    main.replaceChildren(warning);
+    if (month) main.append(month);
+    warning.hidden = false;
+    warning.querySelector('button')!.onclick = () => location.reload();
+  });
+</script>

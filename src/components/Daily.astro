@@ -1,4 +1,6 @@
 ---
+import Preferences from './Preferences.astro';
+import Freshness from './Freshness.astro';
 import ShareCard from './ShareCard.astro';
 import { dailyCard } from '../lib/cards';
 import Icon from './Icon.astro';
@@ -156,6 +158,7 @@ const dateLink = (offset: number) => `/panjika/today/?${query}&date=${isoDay(day
         <a href="/corrections/">সংশোধন জানান</a></nav>}
     </div>
   </section>
+  {!invalid && <Preferences city={city.id} {region} {date} />}
   {home && <>
     <nav class="quick" aria-label="দরকারি সরঞ্জাম">
       {shortcuts.map(([icon,label,href]) => <a href={href} download={icon === 'download'}><Icon name={icon} />{label}</a>)}
@@ -206,4 +209,5 @@ const dateLink = (offset: number) => `/panjika/today/?${query}&date=${isoDay(day
       <nav><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন জানান</a><a href="/muhurat/marriage/2027/">বিয়ের দিনের যাচাই</a></nav>
     </section>
   </>}
+  {date === defaultDate && <Freshness day={localToday} zone={city.timezone} />}
 </Layout>

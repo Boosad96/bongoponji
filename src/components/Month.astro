@@ -64,10 +64,11 @@ const title = `${gregorianMonths[month-1]} ${bn(year)}`;
   <dialog aria-label="নির্বাচিত দিন" class="day-dialog">
     <div class="section-head"><h2></h2><form method="dialog"><button class="icon-button" aria-label="বন্ধ করুন"><Icon name="close" /></button></form></div>
     <div class="day-info"></div>
-    <a class="button">দৈনিক পঞ্জিকা দেখুন</a>
+    <a class="button" target={Astro.url.pathname === '/widgets/embed/' ? '_blank' : undefined} rel="noopener noreferrer">দৈনিক পঞ্জিকা দেখুন</a>
   </dialog>
 </div>
 <script>
+  import { watchLocalDay } from '../lib/local-day';
   import { localDate, gregorianLabel } from '../lib/dates';
   for (const table of document.querySelectorAll<HTMLTableElement>('.calendar')) {
     const view = table.closest('.month-view')!;
@@ -77,11 +78,11 @@ const title = `${gregorianMonths[month-1]} ${bn(year)}`;
     const days = Array.from(table.querySelectorAll('time'));
     const start = days.find(day => day.dateTime === today) ?? days[0];
     const buttons: HTMLButtonElement[] = [];
+    const markers: ((day: string) => void)[] = [];
     const jumps = new Map([['ArrowRight', 1], ['ArrowLeft', -1], ['ArrowDown', 7], ['ArrowUp', -7]]);
     for (const [index, time] of days.entries()) {
       const date = time.dateTime;
       const cell = time.closest('td')!;
-      if (date === today) cell.setAttribute('aria-current','date');
       const button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('aria-haspopup','dialog');
@@ -90,8 +91,12 @@ const title = `${gregorianMonths[month-1]} ${bn(year)}`;
       const description = document.createElement('span');
       description.className = 'sr-only';
       const civil = time.querySelector('small')?.dataset.civil;
-      description.textContent = ' · ' + [date === today ? 'আজ' : '', title,
-        civil && 'বাংলাদেশের নাগরিক তারিখ ' + civil].filter(Boolean).join(' · ');
+      markers.push(day => {
+        if (date === day) cell.setAttribute('aria-current','date');
+        else cell.removeAttribute('aria-current');
+        description.textContent = ' · ' + [date === day ? 'আজ' : '', title,
+          civil && 'বাংলাদেশের নাগরিক তারিখ ' + civil].filter(Boolean).join(' · ');
+      });
       time.replaceWith(button);
       button.append(time, description);
       // One tab stop per month, with horizontal day and vertical week movement.
@@ -133,5 +138,6 @@ const title = `${gregorianMonths[month-1]} ${bn(year)}`;
         dialog.showModal();
       });
     }
+    watchLocalDay(table.dataset.calendarZone!, day => markers.forEach(mark => mark(day)));
   }
 </script>

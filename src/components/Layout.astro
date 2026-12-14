@@ -15,6 +15,7 @@ import type { Card } from '../lib/cards';
 interface Props { locale?: 'bn_BD' | 'bn_IN'; privateTool?: boolean; card?: Card; title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; faq?: readonly FaqItem[]; listItems?: readonly ListItem[] }
 const { title, description, home = false, preloadBengali = false, stableFont = false, festival, faq, listItems } = Astro.props;
 const { canonical, indexable, image, imageAlt, fullTitle, language } = publicationMeta(Astro.site, Astro.url, Astro.props);
+const installable = import.meta.env.PROD && Astro.site?.origin === 'https://bongoponji.com';
 const webApplication = canonical && Astro.url.pathname === '/tools/date-converter/' && {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: title, url: canonical.href,
   inLanguage: 'bn', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
@@ -76,6 +77,7 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" sizes="192x192" href="/icon-192.png" type="image/png" />
+  {installable && <link rel="manifest" href="/manifest.webmanifest" />}
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {canonical && <link rel="canonical" href={canonical} />}
   {indexable && canonical && <link rel="alternate" hreflang="bn" href={canonical} />}
@@ -100,7 +102,10 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
   {blocks.map(block => <script type="application/ld+json" set:html={jsonLd(block)} />)}
   <script is:inline>
     document.documentElement.classList.add('js');
-    try { document.documentElement.dataset.theme = localStorage.getItem('bongoponji-theme') || ''; } catch {}
+    try {
+      const theme = localStorage.getItem('bongoponji-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
   </script>
 </head>
 <body>
@@ -115,6 +120,11 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
   <footer><div class="wrap footer-inner">
     <div><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span>বঙ্গপঞ্জি</span></a><p>বাংলার প্রতিদিন, বাংলার সময়।</p></div>
     <nav aria-label="সাইটের তথ্য"><a href="/holidays/2027/">২০২৭-এর তালিকা</a><a href="/widgets/">উইজেট</a><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন</a><a href="/about/">পরিচয়</a><a href="/contact/">যোগাযোগ</a><a href="/disclaimer/">দাবিত্যাগ</a><a href="/privacy/">গোপনীয়তা</a><a href="/terms/">ব্যবহারের শর্ত</a></nav>
+    {installable && <details>
+      <summary>অ্যাপ ইনস্টল ও অফলাইন ব্যবহার</summary>
+      <p>সমর্থিত ব্রাউজারের মেনুতে ইনস্টল বেছে নিন। আইফোনে সাফারির শেয়ার মেনু থেকে হোম স্ক্রিনে যোগ করুন। ব্রাউজার ও ডিভাইস অনুযায়ী সুবিধা বদলায়।</p>
+      <p>প্রথমবার অনলাইনে ফাইল সংরক্ষণ হলে অফলাইনে ২০২৭ সালের বাংলাদেশের নাগরিক ক্যালেন্ডার PDF পাবেন। দৈনিক পঞ্জিকা দেখতে সংযোগ লাগে।</p>
+    </details>}
     <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
   </div></footer>
   <script>
@@ -125,5 +135,11 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
       try { localStorage.setItem('bongoponji-theme', root.dataset.theme); } catch {}
     });
   </script>
+  {installable && <script is:inline>
+    if (window.top === window && 'serviceWorker' in navigator &&
+        ['bongoponji.com', 'localhost', '127.0.0.1'].includes(location.hostname)) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>}
 </body>
 </html>

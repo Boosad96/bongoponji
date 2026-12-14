@@ -101,7 +101,11 @@ export default {
     const widget = await request('/widgets/embed/?mode=festival&festival=pohela-boishakh');
     check(widget.status === 200 && widget.headers.get('X-Robots-Tag') === 'noindex', 'widget must be noindexed');
     check(!widget.headers.has('X-Frame-Options'), 'widget must be embeddable');
-    check((await widget.text()).includes('পয়লা বৈশাখ'), 'widget must show verified observance');
+    const embed = await widget.text();
+    check(embed.includes('পয়লা বৈশাখ'), 'widget must show verified observance');
+    check(!/googletagmanager|serviceWorker|localStorage/.test(embed), 'embeds must remain private');
+    check(widget.headers.get('Cache-Control') === 'no-store', 'countdowns must never be cached');
+    check(widget.headers.get('Referrer-Policy') === 'no-referrer', 'embeds must suppress referrers');
     const cleanToday = await request('/panjika/today/');
     const cleanTodayHtml = await cleanToday.text();
     check(!cleanTodayHtml.includes('/cards/'), 'pending dates must have no public day image');

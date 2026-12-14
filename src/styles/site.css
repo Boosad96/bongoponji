@@ -86,6 +86,7 @@ summary { padding-block:.6rem; font-weight:650; color:var(--brand) }
 .icon-button:hover,.month-nav a:hover,#finder a:hover { background:var(--soft) }
 .enhanced { display:none }
 .js .sr-only.enhanced { display:block }
+.js label.enhanced { display:block }
 .js .icon-button.enhanced { display:flex }
 .js .button.enhanced { display:inline-flex }
 .theme svg + svg { display:none }
