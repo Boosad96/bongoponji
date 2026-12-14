@@ -100,10 +100,29 @@ No additions, corrections or ritual windows. The five-year check found
 the packaged Worker, Astro, unit and browser suites. No workflow dispatch,
 merge or deployment.
 
-**Next session** — Verify `git status -sb`, `git log -1` and
-`gh pr view 7 --json headRefOid,headRefName,state` against the Phase C
-checkpoint. Wait for a separate owner instruction before Phase D (§5).
-Continue using the same field-specific gates on every new surface.
+## Phase D · D1–D3 only · 2026-12-14
+
+Started from verified Phase C head `c2495b090a6604d9801956224ac50056f6ac3051`
+on [PR #7](https://github.com/Boosad96/bongoponji/pull/7). Extended the
+existing finder, daily and festival actions and calendar controls. See
+[status and verification](docs/v2/STATUS.md) for the file map and checks.
+
+The finder covers the 125 indexable routes. Page-local PNG, A4 PDF,
+print and mobile wallpaper exports work offline after load. The 88
+verified Kolkata days and three approved West Bengal festivals supply
+the complete public card set. Public daily query variants use generic
+artwork. Civil dates use their own labels. The three conflict holds,
+pending records, reuse restrictions and unsupported locations remain
+unchanged. No new observations, approval changes or ritual times.
+
+All 46 unit and 29 Chromium tests passed. Astro checks, both builds,
+static audits and packaged Worker checks passed. All 187 baseline routes
+retained status, redirects, canonicals and indexing behavior. No merge,
+deployment or account changes.
+
+**Next session** — Check `git status -sb`, `git log -1` and
+`gh pr view 7 --json headRefOid,headRefName,state` before editing.
+Stop at D3 until the owner authorizes more work. D4 onward remains open.
 
 ## Hard rules from Master Prompt §1
 

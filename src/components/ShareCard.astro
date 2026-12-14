@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+import type { Card } from '../lib/cards';
+interface Props { card: Card; festival?: boolean }
+const { card, festival } = Astro.props;
+---
+<button type="button" class="button enhanced" id={festival ? 'share-festival' : 'share-daily'} data-card={JSON.stringify(card)}>শেয়ার করুন</button>
+<dialog id="share-options" aria-labelledby="share-title">
+  <div class="section-head">
+    <h2 id="share-title">{festival ? 'উৎসবের তথ্য' : 'দিনের তথ্য'} শেয়ার করুন</h2>
+    <form method="dialog"><button class="icon-button" aria-label="বন্ধ করুন"><Icon name="close" /></button></form>
+  </div>
+  <div data-preview role="img" aria-label={[card.region, card.title, card.subtitle, card.note].join(' · ')}></div>
+  <div class="actions">
+    <button class="button" data-save disabled>ছবি নিন · PNG</button>
+    <button class="pill" data-square aria-pressed="false">বর্গাকার</button>
+    <button class="pill" data-share hidden>অন্য অ্যাপে পাঠান</button>
+  </div>
+  <label>{festival ? 'পাতার ঠিকানা' : 'মূল পাতার লিংক · বাছাই করা তারিখ বা শহর ছাড়া'}<input readonly /></label>
+  <button class="pill" data-copy-url>লিংক কপি করুন</button>
+  <p role="status"></p>
+</dialog>
+<script>
+  import { sheet, encode, download } from '../lib/canvas';
+  import type { Card } from '../lib/cards';
+  const dialog = document.querySelector<HTMLDialogElement>('#share-options')!;
+  const trigger = document.querySelector<HTMLButtonElement>('[data-card]')!;
+  const card: Card = JSON.parse(trigger.dataset.card!);
+  const input = dialog.querySelector('input')!;
+  const status = dialog.querySelector('[role=status]')!;
+  const preview = dialog.querySelector('[data-preview]')!;
+  const save = dialog.querySelector<HTMLButtonElement>('[data-save]')!;
+  const square = dialog.querySelector<HTMLButtonElement>('[data-square]')!;
+  const share = dialog.querySelector<HTMLButtonElement>('[data-share]')!;
+  const url = new URL(location.pathname, location.origin).href;
+  let file: File | undefined;
+  async function render() {
+    save.disabled = square.disabled = share.disabled = true;
+    status.textContent = '';
+    file = undefined;
+    preview.replaceChildren();
+    try {
+      const portrait = square.getAttribute('aria-pressed') === 'true';
+      const width = portrait ? 1080 : 1200;
+      const height = portrait ? 1080 : 630;
+      const { canvas, ctx, label } = await sheet(width, height, '#56172b');
+      const gold = '#ffcf84', white = '#fff8ed';
+      ctx.save();
+      ctx.translate(width - 80, 74);
+      ctx.strokeStyle = gold;
+      ctx.globalAlpha = .42;
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 24; i++) {
+        ctx.rotate(Math.PI / 12);
+        ctx.beginPath();
+        ctx.ellipse(0, -133, 22, 123, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+      const space = width - 152;
+      label('বঙ্গপঞ্জি', 76, height * .14, 44, gold, space);
+      label(card.region, 76, height * .30, 36, white, space);
+      label(card.title, 76, height * .47, 84, white, space);
+      label(card.subtitle, 76, height * .63, 46, gold, space);
+      ctx.fillStyle = gold;
+      ctx.fillRect(76, height * .75, space, 2);
+      label(card.note, 76, height * .86, 32, white, space);
+      file = new File([await encode(canvas)], 'bongoponji-' + card.date + '.png', { type: 'image/png' });
+      preview.append(canvas);
+      save.disabled = false;
+    } catch {
+      preview.textContent = preview.getAttribute('aria-label');
+      status.textContent = 'ছবি তৈরি হয়নি। লিংক কপি করতে পারেন।';
+    } finally {
+      square.disabled = share.disabled = false;
+    }
+  }
+  trigger.addEventListener('click', () => {
+    input.value = url;
+    dialog.showModal();
+    render();
+  });
+  square.addEventListener('click', () => {
+    square.setAttribute('aria-pressed', String(square.getAttribute('aria-pressed') !== 'true'));
+    render();
+  });
+  save.addEventListener('click', () => file && download(file, file.name));
+  dialog.querySelector('[data-copy-url]')!.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'পাতার ঠিকানা কপি হয়েছে।';
+    } catch {
+      input.select();
+      status.textContent = 'নির্বাচিত ঠিকানা কপি করুন।';
+    }
+  });
+  if (typeof navigator.share === 'function') {
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      try {
+        const text = preview.getAttribute('aria-label')!;
+        await navigator.share(file && navigator.canShare?.({ files: [file] }) ? { files: [file], text } : { text, url });
+        dialog.close();
+      } catch { status.textContent = 'পাঠানো হয়নি। লিংক কপি করুন বা ছবি নিন।'; }
+    });
+  }
+</script>

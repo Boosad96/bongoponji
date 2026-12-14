@@ -236,3 +236,9 @@ Implemented §3 in the shared Astro components, page templates, stylesheet and p
 ## Bongoponji 2.0 Phase C · 14 December 2026
 
 Completed §4 C1–C3 for the supported scope. Updated the runtime readers, evidence and coverage model, scheduled verifier, build checks, Bengali trust surfaces and regression tests. [Evidence report](docs/v2/CALENDAR_EVIDENCE.md) and [monthly coverage](docs/v2/COVERAGE.csv) record 88 unchanged Kolkata days, 88 element sets, three festival dates and no new approvals. Source expansion remains blocked. All 43 unit tests, 21 browser tests, Astro checks and both build modes with static and Worker audits passed. See [status](docs/v2/STATUS.md) for the next task. No deployment or merge.
+
+## Bongoponji 2.0 Phase D · D1–D3 only · 14 December 2026
+
+Extended the existing route finder with Bengali normalization and curated aliases. Added approved static social previews, local PNG sharing, A4 month and year downloads, print layouts and monthly wallpapers. Optional overlays show a labeled subset of verified festivals. No calendar evidence or publication rules changed.
+
+[Phase D status](docs/v2/STATUS.md) records the implementation files and verification. All 46 unit and 29 browser tests, Astro checks, both origin builds and packaged Worker audits passed. All 187 baseline probes retained their URL behavior. Stop at D3 and verify the remote head before the next authorized scope.

@@ -313,3 +313,18 @@ dt { font-weight:600 }
 .coverage tr>:first-child { width:32%; text-align:left }
 .coverage tr>:last-child { width:17% }
 @media(max-width:420px) { .coverage { font-size:.91rem } }
+
+[data-preview] canvas { display:block; width:100%; height:auto; border-radius:.65rem }
+#share-options .actions, .summary > .actions { margin-block:1rem }
+#share-options [aria-pressed=true], #share-options .button { background:var(--brand); color:var(--on-brand) }
+#share-options :focus-visible { outline:var(--focus) }
+#studio label { display:flex; align-items:center; gap:.7rem; min-height:48px; cursor:pointer }
+#studio input { flex:none; width:1.35rem; accent-color:var(--brand) }
+#studio .actions { margin-top:1rem }
+#print-sheet { display:none }
+@page calendar { size:A4 portrait; margin:0 }
+@media print {
+  #studio, .calendar-controls, body:has(> #print-sheet) > :not(#print-sheet) { display:none!important }
+  body:has(> #print-sheet) { margin:0; padding:0; display:block; background:white }
+  #print-sheet { page:calendar; display:block; width:209mm; height:auto; print-color-adjust:exact }
+}

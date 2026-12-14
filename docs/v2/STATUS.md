@@ -1,3 +1,27 @@
+# Phase D checkpoint · D1–D3 only · 14 December 2026 UTC
+
+Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `c2495b090a6604d9801956224ac50056f6ac3051`.
+
+| Scope | Changes and boundaries |
+| --- | --- |
+| D1 | `Navigation.astro` and `lib/search.ts` extend the existing title finder with normalized Bengali, English and curated Romanized queries, ranked links, keyboard controls and spoken result counts. The embedded list matches the 125 indexable paths and measures 12,410 bytes or 1,472 bytes gzipped. No search URL, network query or external index. |
+| D2 | `Daily`, `FestivalActions`, `ShareCard`, `Layout` and the slug template share a gated model from `lib/cards.ts`. `pages/cards/[key].jpg.ts` prerenders 88 Kolkata and three festival images. The date, daily method version or festival slug, and artwork version determine each key. Increment the artwork version for revised content. Static cache lifetime is one hour. Dynamic query pages use generic public artwork. |
+| D2 rendering | `sharp` 0.35.5 was already locked and is now a direct build dependency. Its Pango renderer uses the local OFL Bengali subset in `scripts/fonts` documented in `NOTICE.md`. Local Web Share, copy and 1200×630 or 1080×1080 PNG downloads use the page font. Clean links omit selections. Without canvas the dialog retains text and a copy option. |
+| D3 | `CalendarControls`, `lib/studio.ts`, `lib/canvas.ts`, `lib/pdf.ts` and `site.css` replace whole-page printing from the control. Each annual or monthly page supplies its own period and accessible HTML. Month sheets show both calendars. Annual sheets use the selected convention. A4 print, direct image-based PDF, ink saving and monthly 1080×1920 wallpapers run locally. Optional partial West Bengal overlays come only from in-period approved observances. The existing 2027 PDF is unchanged. |
+
+## Phase D verification
+
+- `npm test` passed 46 tests including `tests/studio.test.ts`. All eight supported years and their 96 months were checked for continuity, alignment and overlay scope. `npm run check` returned zero diagnostics in 99 files.
+- `node scripts/verify-builds.mjs` ran the release guard, both npm builds, `scripts/check-static.mjs` and packaged `tests/runtime/worker.mjs` checks. Each mode checked 142 HTML pages. Sitemap counts were 0 and 125. All 187 packaged route probes matched the Phase A inventory for HTTP status, redirects, canonicals, robots and index eligibility.
+- All 91 public JPEGs passed the filename, 1200×630 geometry and 120,000-byte budget checks. They total 6,351,327 bytes. The largest measured 76,791 bytes. Visually reviewed Bengali conjuncts in the Shivaratri artwork and local daily and festival previews.
+- `npm run test:e2e -- --config node_modules/bongoponji-cloud.config.mjs --workers=1` passed 29 Chromium tests using the existing local adapter. `tests/browser/studio.spec.ts` exercises disconnected searches and exports, held and invalid cases, clipboard and canvas fallback, and a simulated Web Share target.
+- Reviewed downloaded and browser-printed 2027, February 2027 and Baishakh 1434 samples including ink saving. Poppler reported one A4 page in all six PDFs. The direct downloads measured 391,995–638,045 bytes.
+- After dialog animations settled, 30 local packaged axe-core WCAG 2.0/2.1 A and AA scans found no violations or document overflow across the open finder, two share dialogs and two calendar studios at 320, 390 and 1440px in both themes. Native share destinations, physical printers and assistive technology still require device testing.
+
+Offline operation covers the loaded page and its resources. Navigation to uncached pages still needs connectivity. No new data, paid service, PWA, deployment or merge. Verify the remote PR head before the next authorized scope.
+
+---
+
 # Phase C checkpoint · 14 December 2026 UTC
 
 Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `c2f1274ea774e3c185daa206446adba366735ac5`.
@@ -15,8 +39,6 @@ Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7)
 - `node scripts/verify-builds.mjs` passed both static and packaged Worker audits in sequence. The no-origin preview had zero sitemap entries, production-origin had 125, and each static audit checked 142 pages. The 125 paths matched Phase A.
 - The packaged sources, methodology, corrections, held daily and unsupported daily pages had no document overflow or axe-core 4.14.1 WCAG 2.0/2.1 A and AA violations in 30 scans at 320, 390 and 1440px across both themes. Manual device and assistive technology checks remain open.
 - The Phase B data JSON, empty reference manifest, civil PDF, social image and lockfile are unchanged. No merge, production change or deployment.
-
-**Next session** — Verify the remote head with `gh pr view 7 --json headRefOid,headRefName,state`. Wait for explicit authorization before Phase D.
 
 ---
 

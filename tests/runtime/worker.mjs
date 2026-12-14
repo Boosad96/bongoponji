@@ -27,6 +27,11 @@ export default {
     check(todayHtml.includes('Asia/Dhaka') && todayHtml.includes('স্থানীয় তথ্য নেই'), 'daily SSR should render timezone and verification state');
     check(!todayHtml.includes('<dt>সূর্যোদয়</dt>'), 'unreviewed horizon results must remain unavailable');
     const timestamp = html => Date.parse(/<time datetime="([^"]+)">/.exec(html)?.[1]);
+    const publicDay = await (await request('/panjika/today/')).text();
+    if (!mode.preview) {
+      check(publicDay.includes('property="og:image" content="' + mode.origin + '/cards/v1-2026-11-27-v1.jpg"'), 'approved day needs a versioned public image');
+      check(todayHtml.includes('property="og:image" content="' + mode.origin + '/og-default.png"'), 'query variant must use the generic image');
+    }
     const kolkata = await request('/panjika/today/?city=kolkata');
     const kolkataHtml = await kolkata.text();
     check(kolkataHtml.includes('সূর্যোদয়ের তিথি যাচাইকৃত') && kolkataHtml.includes('তৃতীয়া'), 'Kolkata sample should render with its provenance state');
@@ -86,6 +91,7 @@ export default {
     check((await widget.text()).includes('পয়লা বৈশাখ'), 'widget must show verified observance');
     const cleanToday = await request('/panjika/today/');
     const cleanTodayHtml = await cleanToday.text();
+    check(!cleanTodayHtml.includes('/cards/'), 'pending dates must have no public day image');
     const robots = mode.preview ? 'content="noindex,follow"' : 'content="index,follow"';
     check(cleanTodayHtml.includes(robots), 'today robots must match the build mode');
     check(cleanTodayHtml.includes('rel="canonical"') === !mode.preview, 'wrong canonical policy');

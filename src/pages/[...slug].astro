@@ -4,6 +4,7 @@ import Layout from '../components/Layout.astro';
 import Month from '../components/Month.astro';
 import Converter from '../components/Converter.astro';
 import Birthday from '../components/Birthday.astro';
+import { festivalCard } from '../lib/cards';
 import FestivalActions from '../components/FestivalActions.astro';
 import CalendarControls from '../components/CalendarControls.astro';
 import CalendarNotes from '../components/CalendarNotes.astro';
@@ -31,14 +32,15 @@ const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
 const listItems = page.slug === 'holidays/2027'
   ? verifiedFestivals.map(festival => ({ name: `${festival.title} ২০২৭`, path: `/festivals/${festival.slug}/2027/` }))
   : undefined;
+const card = page.festival && festivalCard(page.festival);
 ---
-<Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
+<Layout {card} title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
   {page.festival ? <header class="festival-banner">
     <span class="badge verified">✓ পশ্চিমবঙ্গ · যাচাইকৃত তারিখ</span>
     <h1>{page.title}</h1>
     <time datetime={page.festival.date}>{gregorianLabel(page.festival.date)}</time>
     <p>{page.festival.bengaliDate} · {page.festival.calendar}</p>
-    <FestivalActions date={page.festival.date} />
+    {card && <FestivalActions {card} />}
   </header> : <>
     <h1>{page.title}</h1>
     <p class="muted">{page.description}</p>
@@ -106,7 +108,7 @@ const listItems = page.slug === 'holidays/2027'
     {years.map(year => <a class="pill" aria-current={year === page.year ? 'page' : undefined}
       href={`/calendar/${year}/${page.month ? gregorianSlugs[page.month - 1] + '/' : ''}`}>{bn(year)}</a>)}
   </nav>}
-  {['gregorian','bengali'].includes(page.kind) && <CalendarControls />}
+  {['gregorian','bengali'].includes(page.kind) && <CalendarControls year={page.year!} month={page.month} bengali={page.kind === 'bengali'} />}
   {page.kind === 'gregorian' && <section class:list={["section grid", {"annual-calendar-print annual-calendar": !page.month}]}>{period.map(month => <div class="card"><Month year={page.year!} {month} region="bangladesh" /></div>)}</section>}
   {page.kind === 'bengali' && <section class="section"><p>{methods.bangladesh}</p><div class="grid">{period.map(month => {
     const days = Array.from({length:31}, (_,i) => toGregorian({year:page.year!,month,day:i+1})).filter((date): date is string => Boolean(date));

@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { createHash } from 'node:crypto';
 import { conflictDates } from '../src/lib/kolkata-policy.mjs';
 import assert from 'node:assert/strict';
@@ -10,6 +11,16 @@ const verifiedFestivalDates = new Map([
   ['/festivals/saraswati-puja/2027/', '2027-02-11'],
   ['/festivals/shivaratri/2027/', '2027-03-06'],
 ]);
+const cards = await readdir(join(root, 'cards'));
+const festivalAssets = [...verifiedFestivalDates].map(([path, date]) => `v1-${path.split('/')[2]}-${date}.jpg`);
+
+for (const name of cards) {
+  const day = name.match(/^v1-(\d{4}-\d{2}-\d{2})-v[12]\.jpg$/)?.[1];
+  assert.ok(day ? !conflictDates.includes(day) : festivalAssets.includes(name), name);
+  const { width, height, format } = await sharp(join(root, 'cards', name)).metadata();
+  assert.deepEqual([width, height, format], [1200, 630, 'jpeg']);
+  assert.ok((await readFile(join(root, 'cards', name))).length < 120000);
+}
 const openFestivals = new Set([
   '/festivals/', '/festivals/2026/', '/festivals/2027/',
   ...verifiedFestivalDates.keys(),
@@ -93,7 +104,9 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   assert.ok(!structuredData.some(hasEventType), `${file} must not emit Event markup`);
   assert.ok(structuredData.every(block => block['@context'] === 'https://schema.org'));
   for (const [,image] of html.matchAll(/(?:property="og:image"|name="twitter:image") content="([^"]+)"/g)) {
-    assert.equal(image, new URL('/og-default.png', locs[0]?.origin).href);
+    const date = verifiedFestivalDates.get(path);
+    const expected = date ? `/cards/v1-${path.split('/')[2]}-${date}.jpg` : '/og-default.png';
+    assert.equal(image, new URL(expected, locs[0]?.origin).href);
   }
   for (const held of conflictDates) {
     assert.ok(!html.includes(`data-date="${held}"`) && !html.includes(`datetime="${held}T`), file);
@@ -200,6 +213,9 @@ const approvedDays = daily.records.filter(row => row.status === 'VERIFIED' && ro
   && row.region === 'west-bengal' && row.value?.tithi).map(row => row.date).sort();
 const listedDays = html => [...html.matchAll(/<li class="day-verified" data-date="([^"]+)">/g)].map(match => match[1]).sort();
 assert.deepEqual(listedDays(hub), approvedDays);
+const dayAssets = daily.records.filter(row => approvedDays.includes(row.date) && row.location === 'kolkata')
+  .map(row => `v1-${row.date}-${row.method.split('-').at(-1)}.jpg`);
+assert.deepEqual(cards.sort(), [...dayAssets, ...festivalAssets].sort());
 assert.deepEqual(listedDays(year2027), approvedDays.filter(date => date.startsWith('2027-')));
 for (const date of conflictDates) {
   assert.ok(!listedDays(hub).includes(date), `Conflict date ${date} must stay withheld`);

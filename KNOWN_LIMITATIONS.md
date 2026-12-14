@@ -36,3 +36,9 @@ The [local comparison](docs/v2/DESIGN_SYSTEM.md) resolves the observed grid dens
 ## Bongoponji 2.0 Phase C · 14 December 2026
 
 The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka availability, remaining 1434 boundaries and new reuse permission are unconfirmed. See the [source review](docs/v2/CALENDAR_EVIDENCE.md). Local reproduction cannot renew independent review. There is no local Panchang outside Kolkata, continuous West Bengal solar conversion, approved ritual window or new festival coverage. The three conflict holds remain. The verifier checks recorded review and rights fields. Humans must establish authenticity, independence and permission before any new input enters the public manifest. Only the local workflow commands were exercised.
+
+## Bongoponji 2.0 Phase D · D1–D3 only · 14 December 2026
+
+- Search and exports work offline after the page, local scripts and fonts load. Opening an uncached destination requires connectivity. No service worker was added.
+- Direct A4 PDFs preserve Bengali shaping as an image. Use the adjacent HTML calendar for selectable text and screen readers. Web Share and clipboard support vary by device. Downloads, clean links and manual copying remain available. Physical printers and native share destinations have not been tested.
+- Public dated artwork covers only approved Kolkata days and West Bengal festivals. Gated daily selections can share civil dates only. Optional festival marks are a partial list. All Phase C evidence and redistribution limits remain in force.
