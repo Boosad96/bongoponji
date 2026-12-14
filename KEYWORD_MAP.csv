@@ -1,15 +1,26 @@
-query,language,intent,canonical_path,season,phase,evidence
-বাংলা থেকে ইংরেজি তারিখ,bn,convert,/tools/date-converter/,year-round,1,qualitative
-ইংরেজি থেকে বাংলা তারিখ,bn,convert,/tools/date-converter/,year-round,1,qualitative
-Bangla date converter,en,convert,/tools/date-converter/,year-round,1,qualitative
-আজকের বাংলা তারিখ,bn,daily,/today/,year-round,3,qualitative
-Ajker Bangla Tarikh,romanized-bn,daily,/today/,year-round,3,qualitative
-আজকের তিথি,bn,daily,/panjika/today/,year-round,2,qualitative
-Ajker Panjika,romanized-bn,daily,/panjika/today/,year-round,3,qualitative
-Bengali calendar 2027,en,annual,/calendar/2027/,new-year,1,qualitative
-বাংলা ক্যালেন্ডার ১৪৩৪,bn,annual,/calendar/bengali-year/1434/,April,2,qualitative
-দুর্গাপূজা ২০২৭ কবে,bn,festival,/festivals/durga-puja/2027/,autumn,1,qualitative
-বিয়ের শুভ দিন ২০২৭,bn,muhurat,/muhurat/marriage/2027/,wedding-season,2,qualitative
-Bengali birthday,en,tool,/tools/bengali-birthday/,year-round,1,qualitative
-বাংলা ক্যালেন্ডার,bn,utility,/,year-round,3,qualitative
-Bengali Panchang,en,utility,/,year-round,3,qualitative
+query,language,intent,canonical_path,season,phase,evidence,status,site_basis
+বাংলা থেকে ইংরেজি তারিখ,bn,convert,/tools/date-converter/,year-round,E,hypothesis,eligible,Bangladesh revised civil conversion
+ইংরেজি থেকে বাংলা তারিখ,bn,convert,/tools/date-converter/,year-round,E,hypothesis,eligible,Bangladesh revised civil conversion
+Bangla date converter,en,convert,/tools/date-converter/,year-round,E,hypothesis,eligible,2019-10-16 through 2099-12-31
+Bengali Date Converter,en,convert,/tools/date-converter/,year-round,E,hypothesis,eligible,West Bengal solar conversion withheld
+আজকের বাংলা তারিখ,bn,daily,/,year-round,E,hypothesis,civil-only,Bangladesh civil date for the selected local day
+Ajker Bangla Tarikh,romanized-bn,daily,/,year-round,E,hypothesis,civil-only,Legacy /today/ remains noindex
+আজকের তিথি,bn,daily,/panjika/today/,year-round,E,hypothesis,partial,Approved Kolkata sunrise records only
+Ajker Tithi,romanized-bn,daily,/panjika/today/,year-round,E,hypothesis,partial,No fallback for held or pending dates
+আজকের পঞ্জিকা,bn,daily,/panjika/today/,year-round,E,hypothesis,partial,Local date plus field-specific evidence
+Ajker Panjika,romanized-bn,daily,/panjika/today/,year-round,E,hypothesis,partial,Kolkata sunrise scope
+আগামীকালের পঞ্জিকা,bn,daily,/panjika/tomorrow/,year-round,E,hypothesis,partial,Next local day with the same evidence gates
+Bengali calendar 2027,en,annual,/calendar/2027/,new-year,E,hypothesis,eligible,Gregorian year and Bangladesh civil equivalents
+বাংলা ক্যালেন্ডার ১৪৩৪,bn,annual,/calendar/bengali-year/1434/,April,E,hypothesis,civil-only,Bangladesh civil year
+বাংলা ক্যালেন্ডার,bn,utility,/calendar/,year-round,E,hypothesis,eligible,Gregorian and Bengali year navigation
+Bangla Calendar PDF,en,download,/calendar/2027/,year-round,E,hypothesis,civil-only,Existing A4 download and accessible HTML
+Bengali Panchang,en,utility,/,year-round,E,hypothesis,partial,Local date and separate Kolkata evidence
+সরস্বতী পূজা ২০২৭,bn,festival,/festivals/saraswati-puja/2027/,winter,E,hypothesis,date-only,PAC 2026–27 entry 76 and Magha
+মহাশিবরাত্রি ২০২৭,bn,festival,/festivals/shivaratri/2027/,spring,E,hypothesis,date-only,PAC 2026–27 entry 81 and Phalguna
+পয়লা বৈশাখ ২০২৭,bn,festival,/festivals/pohela-boishakh/2027/,April,E,hypothesis,date-only,Vivekananda Math 2026–27 for West Bengal
+দুর্গাপূজা ২০২৭ কবে,bn,festival,/festivals/durga-puja/2027/,autumn,E,hypothesis,blocked-noindex,No approved observance date
+বিয়ের শুভ দিন ২০২৭,bn,muhurat,/muhurat/marriage/2027/,wedding-season,E,hypothesis,blocked-noindex,No approved ritual evidence
+Bengali birthday,en,tool,/tools/bengali-birthday/,year-round,E,hypothesis,civil-only,Local calculation with explicit coverage
+Bengali Birthday Calculator,en,tool,/tools/bengali-birthday/,year-round,E,hypothesis,civil-only,Bangladesh rules or labeled Gregorian calculation
+তিথি ও নক্ষত্র,bn,discovery,/festivals/,year-round,E,hypothesis,partial,Approved Kolkata observations and separately approved festivals
+তিথি কী,bn,knowledge,/methodology/,year-round,E,hypothesis,eligible,Sunrise convention and publication criteria

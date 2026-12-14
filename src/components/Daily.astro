@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import Layout from './Layout.astro';
 import Month from './Month.astro';
 import { dayNumber, localDate, isoDay, gregorianLabel, bn, bengaliTimeLabel } from '../lib/dates';
+import { dailyMetadata } from '../lib/metadata';
 import { homeAnswer } from '../lib/answer-copy';
 import { bengaliLabel, calendarEvidence, regionNames, methods, monthSlugs, toBengali, toGregorian } from '../lib/bengali';
 import { pakshaName, tithiName } from '../lib/verified-day';
@@ -61,7 +62,10 @@ const [year, month] = displayMonth.split('-').map(Number);
 const shiftMonth = (amount: number) => new Date(Date.UTC(year, month - 1 + amount, 1)).toISOString().slice(0,7);
 // Keep old month query links readable while limiting navigation to the published calendar.
 const inCalendar = years.includes(year);
-const title = home ? 'আজকের পঞ্জিকা ও বাংলা ক্যালেন্ডার' : civilOnly ? 'আজকের বাংলা তারিখ' : fixedCity ? `${city.name}র পঞ্জিকা` : date !== defaultDate ? 'দিনের পঞ্জিকা' : tomorrow ? 'আগামীকালের পঞ্জিকা' : 'আজকের পঞ্জিকা';
+const { title, description } = dailyMetadata({
+  home, tomorrow, civilOnly, fixedCity, dated: date !== defaultDate, date,
+  city: city.name, zone: city.timezone, region, status, invalid,
+});
 const query = new URLSearchParams({ city: city.id, region });
 const shortcuts = [
   ['book','আজকের পঞ্জিকা',`/panjika/today/?${query}`],
@@ -72,15 +76,8 @@ const shortcuts = [
   ['download','নাগরিক PDF ২০২৭','/downloads/bangladesh-calendar-2027.pdf'],
 ] as const;
 const dateLink = (offset: number) => `/panjika/today/?${query}&date=${isoDay(dayNumber(date) + offset)}`;
-const description = home
-  ? 'কলকাতার আজকের পঞ্জিকা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়। পশ্চিমবঙ্গের সৌর বাংলা তারিখ এখনও প্রকাশিত হয়নি।'
-  : tomorrow
-    ? 'আগামীকালের পঞ্জিকা, কলকাতা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়।'
-    : date === defaultDate && !civilOnly && !fixedCity
-      ? 'আজকের পঞ্জিকা, কলকাতা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়। পশ্চিমবঙ্গের সৌর বাংলা তারিখ এখনও প্রকাশিত হয়নি।'
-      : `${title}। শহরের স্থানীয় সময়, গণনাপদ্ধতি ও তথ্যের যাচাইয়ের অবস্থা দেখুন।`;
 ---
-<Layout {card} {title} {description} noindex={Boolean(civilOnly || fixedCity)} home={home} preloadBengali={Boolean(home)}>
+<Layout locale={region === 'bangladesh' ? 'bn_BD' : 'bn_IN'} {card} {title} {description} noindex={Boolean(civilOnly || fixedCity)} home={home} preloadBengali={Boolean(home)}>
   <section class="hero daily-hero">
     <div class="date-panel">
       <div class="eyebrow"><Icon name="pin" />{city.name} · <span>{city.timezone}</span></div>
@@ -88,6 +85,7 @@ const description = home
       <time datetime={date}>{gregorianLabel(date)}</time>
       <strong class="weekday">{weekday}</strong>
       {invalid && <p class="scope">শহর, বর্ষপঞ্জি বা তারিখ সঠিক নয়। উপরে দেখানো দিনের পঞ্জিকা পেতে আবার বেছে নিন।</p>}
+      {home && !invalid && !result && civilLabel && <p class="civil-label" data-status="RULE-BASED CIVIL">বাংলাদেশের নাগরিক নিয়মে এই দিন · {civilLabel}</p>}
       {result && <p class="civil-label" data-status="RULE-BASED CIVIL">বাংলাদেশের নাগরিক তারিখ · {bengaliLabel(result)}</p>}
       {!invalid && !result && <p class="scope">{region === 'west-bengal' ? 'পশ্চিমবঙ্গের বাংলা তারিখ প্রকাশের অনুমোদন অপেক্ষমাণ।' : 'এই দিনের বাংলা তারিখ উপলব্ধ নেই।'}</p>}
       <details class="location" open={!home}>
@@ -111,6 +109,7 @@ const description = home
         <h2>দৈনিক পঞ্জিকা</h2>
         <span class:list={['badge', {verified: daily}]}>{statusLabel[status]}</span>
       </div>
+      {daily && <p class="muted">কলকাতা · সূর্যোদয়ভিত্তিক দৃক্‌ গণনা · স্থানীয় সময়</p>}
       {daily ? <>
         <dl class="solar">
           <div><Icon name="rise" /><dt>সূর্যোদয়</dt><dd>{bn(daily.value.sunrise)}</dd></div>
@@ -203,7 +202,7 @@ const description = home
     </div>
     <section class="section reading">
       <h2>দুই অঞ্চলের বাংলা তারিখ</h2>
-      {civilLabel && <p>{homeAnswer(city.name, civilLabel)}</p>}
+      {!invalid && civilLabel && <p>{homeAnswer(city.name, civilLabel)}</p>}
       <nav><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন জানান</a><a href="/muhurat/marriage/2027/">বিয়ের দিনের যাচাই</a></nav>
     </section>
   </>}

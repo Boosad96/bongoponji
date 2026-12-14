@@ -1,4 +1,6 @@
 ---
+import { pageMetadata } from '../lib/metadata';
+import { gregorianNote, bengaliNote, holidaySource } from '../lib/calendar-copy';
 import { corrections } from '../lib/coverage';
 import Layout from '../components/Layout.astro';
 import Discovery from '../components/Discovery.astro';
@@ -27,15 +29,18 @@ export function getStaticPaths() {
   return pages.map(page => ({params:{slug:page.slug},props:{page}}));
 }
 const { page } = Astro.props;
+const metadata = pageMetadata(page);
+const calendar = page.kind === 'gregorian' ? gregorianNote(page.year!, page.month)
+  : page.kind === 'bengali' ? bengaliNote(page.year!, page.month) : undefined;
 const answer = page.festival ? festivalAnswer(page.festival) : page.kind === 'converter' ? converterAnswer() : '';
 const kolkataMonths = page.slug === 'calendar' ? verifiedMonths() : [];
 const period = page.month ? [page.month] : Array.from({length:12},(_,i)=>i+1);
 const listItems = page.slug === 'holidays/2027'
-  ? verifiedFestivals.map(festival => ({ name: `${festival.title} ২০২৭`, path: `/festivals/${festival.slug}/2027/` }))
+  ? verifiedFestivals.map(festival => ({ name: festival.title, path: `/festivals/${festival.slug}/2027/` }))
   : undefined;
 const card = page.festival && festivalCard(page.festival);
 ---
-<Layout privateTool={['birthday','age','converter'].includes(page.kind)} {card} title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
+<Layout privateTool={['birthday','age','converter'].includes(page.kind)} {card} {...metadata} locale={calendar || page.bd || ['converter','birthday','age'].includes(page.kind) ? 'bn_BD' : 'bn_IN'} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
   {page.festival ? <header class="festival-banner">
     <span class="badge verified">✓ পশ্চিমবঙ্গ · যাচাইকৃত তারিখ</span>
     <h1>{page.title}</h1>
@@ -44,10 +49,14 @@ const card = page.festival && festivalCard(page.festival);
     {card && <FestivalActions {card} />}
   </header> : <>
     <h1>{page.title}</h1>
-    <p class="muted">{page.description}</p>
+    <p class="muted">{calendar?.intro ?? page.description}</p>
   </>}
   {page.festival && <section class="section card">
     <p>{answer}</p>
+    <nav aria-label="এই দিনের আরও তথ্য">
+      <a href={`/panjika/today/?city=kolkata&region=west-bengal&date=${page.festival.date}`}>কলকাতার দৈনিক পঞ্জিকা</a>
+      <a href={`/calendar/${page.festival.date.slice(0,4)}/${gregorianSlugs[Number(page.festival.date.slice(5,7))-1]}/`}>এই মাসের ক্যালেন্ডার</a>
+    </nav>
     <dl>
       <dt>গ্রেগরিয়ান তারিখ</dt><dd><time datetime={page.festival.date}>{gregorianLabel(page.festival.date)}</time></dd>
       <dt>বাংলা তারিখ</dt><dd>{page.festival.bengaliDate} · {page.festival.calendar}</dd>
@@ -83,7 +92,9 @@ const card = page.festival && festivalCard(page.festival);
   {page.slug === 'festivals/2026' && <section class="section card">
     <h2>দুর্গাপূজা</h2>
     <p>দিনক্ষণ এখনও প্রকাশিত হয়নি। অক্টোবর ২০২৬ কলকাতার যাচাইকৃত দৈনিক পঞ্জিকার আওতায় পড়ে না। <a href="/festivals/durga-puja/2026/">যাচাইয়ের অবস্থা</a></p>
-    <p class="muted">মাসিক ক্যালেন্ডারের তালিকা সরকারি অফিস বন্ধের। সেটি পূজার দিনক্ষণ নয়।</p>
+    <h2>অফিস বন্ধের তারিখ কী জানায়</h2>
+    <p><a href="/calendar/2026/october/">অক্টোবরের ক্যালেন্ডারে</a> অফিস বন্ধের তথ্যের সূত্র <a href={holidaySource.url}>পশ্চিমবঙ্গ সরকারের বিজ্ঞপ্তি {holidaySource.notification}</a>। এই বিজ্ঞপ্তি থেকে পূজার তিথি বা আচারের সময় নির্ধারণ করা যায় না।</p>
+    <p>উৎসবের দিন প্রকাশের আগে কলকাতার দৈনিক পঞ্জিকা ও উৎসবের পৃথক সূত্র মিলিয়ে দেখা হয়। <a href="/sources/#coverage">কোন মাসের কত দিনের তথ্য আছে দেখুন</a>।</p>
   </section>}
   {page.slug === 'festivals/2027' && <section class="section card">
     <h2>২০২৭ সালের যাচাইকৃত উৎসব · পশ্চিমবঙ্গ</h2>
@@ -121,10 +132,12 @@ const card = page.festival && festivalCard(page.festival);
       <dl>{days.map((date,i) => <><dt>{bn(i+1)}</dt><dd><time datetime={date}>{gregorianLabel(date)}</time></dd></>)}</dl>
     </div>;
   })}</div></section>}
-  {(page.kind === 'gregorian' || page.kind === 'bengali') && <CalendarNotes mode={page.kind} year={page.year!} month={page.month} />}
+  {calendar && <CalendarNotes note={calendar} />}
+  {page.slug === 'calendar/2026' && <p><a href="/festivals/2026/">২০২৬ সালের উৎসবের যাচাই ও সরকারি ছুটির পার্থক্য</a></p>}
   {page.kind === 'converter' && <><Converter /><p class="actions"><a href="/tools/bengali-birthday/">বাংলা জন্মদিন</a><a href="/tools/age-calculator/">বয়স গণনা</a></p></>}
-  {['bengali','gregorian','converter'].includes(page.kind) && <p class="section notice">পদ্ধতি · বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি। <a href="/methodology/">নিয়ম দেখুন</a>। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জির প্রকাশ অপেক্ষমাণ।</p>}
+  {page.kind === 'converter' && <p class="section notice">পদ্ধতি · বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি। <a href="/methodology/">নিয়ম দেখুন</a>। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জির প্রকাশ অপেক্ষমাণ।</p>}
   {page.kind === 'converter' && <details><summary>পরিধি ও অধিবর্ষের নিয়ম</summary><p>{answer}</p></details>}
+  {['birthday','age'].includes(page.kind) && <nav aria-label="সম্পর্কিত হিসাব"><a href="/tools/date-converter/">তারিখ রূপান্তর</a><a href="/methodology/#civil">নাগরিক তারিখের নিয়ম</a></nav>}
   {['converter','birthday','age'].includes(page.kind) && <noscript>হিসাব করতে ব্রাউজারে জাভাস্ক্রিপ্ট চালু করুন।</noscript>}
   {(page.kind === 'birthday' || page.kind === 'age') && <div class="birthday-tool"><Birthday /></div>}
   {page.slug === 'calendar/2027' && <p class="actions"><a href="/downloads/bangladesh-calendar-2027.pdf" download>ক্যালেন্ডারের পিডিএফ ডাউনলোড করুন</a></p>}

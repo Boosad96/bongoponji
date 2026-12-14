@@ -248,3 +248,9 @@ Extended the existing route finder with Bengali normalization and curated aliase
 Updated the converter, birthday and age tools with method controls, validation, local PNGs, optional preferences and reminders, anniversaries and a user-selected wedding countdown. The three calculator pages exclude analytics. Conversion and birthday formulas are unchanged. Added verified discovery at `/festivals/#discovery` with Kolkata day, week and month filters, tithi, nakshatra, observances and a countdown to the next matching approved festival.
 
 See [status](docs/v2/STATUS.md) for the file map, privacy limits and checks. All 51 unit and 34 browser tests passed, alongside Astro checks, both builds, static and Worker audits, and 24 packaged accessibility scans. All 187 route probes retained their previous URL behavior. Verify the PR head before the next authorized scope. No merge or deployment.
+
+## Bongoponji 2.0 Phase E · 14 December 2026
+
+Completed the local E1–E3 implementation. Shared index eligibility, metadata, sitemap revisions and discovery files now have regression tests. Calendar and daily answers disclose the relevant method and period. The updated keyword map records evidence status and keeps unapproved intents blocked. No changes to public paths, canonicals, indexing, analytics or calendar evidence.
+
+All 56 unit and 34 Chromium tests, Astro checks, both builds and both Worker audits passed. The [Phase E report](docs/v2/SEO_AEO_GEO_REPORT.md) covers all 187 baseline probes, 318 internal targets, the remaining proxy and review limitations and owner checks. Verify the remote checkpoint before proceeding under separate authorization.

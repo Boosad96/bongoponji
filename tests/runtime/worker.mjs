@@ -27,6 +27,19 @@ export default {
     check(todayHtml.includes('Asia/Dhaka') && todayHtml.includes('স্থানীয় তথ্য নেই'), 'daily SSR should render timezone and verification state');
     check(!todayHtml.includes('<dt>সূর্যোদয়</dt>'), 'unreviewed horizon results must remain unavailable');
     const timestamp = html => Date.parse(/<time datetime="([^"]+)">/.exec(html)?.[1]);
+    for (const path of ['/', '/panjika/today/', '/panjika/tomorrow/']) {
+      const response = await request(path);
+      const html = await response.text();
+      check(response.status === 200 && html.includes('<html lang="bn"'), 'Missing Bengali HTML ' + path);
+      check(html.includes('content="index,follow"') === !mode.preview, 'Unexpected indexability ' + path);
+      if (!mode.preview) {
+        check(html.includes('rel="canonical" href="' + mode.origin + path + '"'), 'Wrong daily canonical ' + path);
+        check(html.includes('property="og:url" content="' + mode.origin + path + '"'), 'Wrong OG URL ' + path);
+      }
+      check(html.includes('Asia/Kolkata') && html.includes('সূর্যোদয়ভিত্তিক দৃক্‌ গণনা'), 'Missing local context ' + path);
+    }
+    check(!todayHtml.includes('hreflang='), 'Filtered daily pages must not offer locale alternatives');
+    check(todayHtml.match(/<meta name="description" content="([^"]+)"/)?.[1].includes('ঢাকা (Asia/Dhaka)'), 'Daily metadata must follow the selected city');
     const publicDay = await (await request('/panjika/today/')).text();
     if (!mode.preview) {
       check(publicDay.includes('property="og:image" content="' + mode.origin + '/cards/v1-2026-11-27-v1.jpg"'), 'approved day needs a versioned public image');

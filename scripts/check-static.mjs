@@ -51,6 +51,7 @@ if (preview) {
   assert.equal(robots,`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
   const today = new Date().toISOString().slice(0, 10);
   const mods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, locs.length, 'Empty sitemap entry');
   assert.equal(mods.length, locs.length, 'Every sitemap URL needs a lastmod date.');
   for (const mod of mods) {
     assert.match(mod, /^\d{4}-\d{2}-\d{2}$/);
@@ -58,6 +59,8 @@ if (preview) {
   }
   for (const url of locs) {
     assert.equal(url.origin,origin);
+    assert.ok(url.protocol === 'https:' && url.pathname.endsWith('/') && !url.search && !url.hash, url.href);
+    assert.equal(url.href, origin + url.pathname);
     assert.ok(!/^\/(?:festivals|muhurat)\//.test(url.pathname) || openFestivals.has(url.pathname),'Pending observances must stay out of the sitemap.');
   }
   assert.ok(dynamicPaths.size === 2 && locs.some(url => url.pathname === '/panjika/today/') && locs.some(url => url.pathname === '/panjika/tomorrow/'));
@@ -68,7 +71,7 @@ for (const url of locs) {
   if (url.pathname === '/' || dynamicPaths.has(url.pathname)) continue;
   const html = await readFile(join(root,url.pathname,'index.html'),'utf8');
   assert.ok(html.includes('content="index,follow"'));
-  assert.ok(html.includes(`href="${url.href}"`));
+  assert.ok(html.includes(`rel="canonical" href="${url.href}"`), url.href);
   if (!preview) {
     assert.ok(html.includes('property="og:image"'), `${url.pathname} needs an og:image`);
     assert.ok(html.includes('name="twitter:image"'), `${url.pathname} needs a twitter:image`);
@@ -91,6 +94,8 @@ for (const file of files) {
 const paths = new Set(files.filter(file=>file.endsWith('/index.html')).map(file=>`/${file.slice(0,-10)}`));
 for (const path of ['/','/today/','/panjika/today/','/panjika/tomorrow/','/panchang/kolkata/','/widgets/']) paths.add(path);
 const titles = new Set();
+const descriptions = new Set();
+const allowedTypes = new Set(['BreadcrumbList', 'WebPage', 'FAQPage', 'WebApplication', 'ItemList']);
 const converter = await readFile(join(root,'tools/date-converter/index.html'),'utf8');
 assert.ok(!converter.includes('2026-04-15'), 'Uncleared PAC data must stay out of the converter bundle.');
 for (const file of files.filter(file=>file.endsWith('/index.html'))) {
@@ -105,7 +110,46 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
     assert.ok(html.includes('name="referrer" content="no-referrer"'), path);
     assert.doesNotMatch(html, /<form(?![^>]*method="dialog")/i, path);
   }
+  assert.match(html, /<html lang="bn"/);
+  assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, path);
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(description?.trim() && !descriptions.has(description), 'Empty or duplicate description ' + path);
+  descriptions.add(description);
+  const listed = locs.some(url => url.pathname === path);
+  assert.equal(html.includes('content="index,follow"'), listed, path);
+  assert.equal((html.match(/rel="canonical"/g) ?? []).length, preview ? 0 : 1, path);
+  assert.equal((html.match(/hreflang="/g) ?? []).length, listed ? 2 : 0, path);
+  if (!preview) {
+    const canonical = new URL(path, locs[0]).href;
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`), path);
+    assert.ok(html.includes(`property="og:url" content="${canonical}"`), path);
+    for (const locale of ['bn','x-default']) {
+      assert.equal(html.includes(`hreflang="${locale}" href="${canonical}"`), listed, path);
+    }
+    for (const tag of ['property="og:image:alt"', 'name="twitter:image:alt"']) {
+      assert.ok(html.includes(tag + ' content="'), path);
+    }
+  }
   const structuredData = schemaBlocks(html);
+  assert.equal(structuredData.length, (html.match(/application\/ld\+json/g) ?? []).length);
+  assert.ok(structuredData.every(block => allowedTypes.has(block['@type'])), path);
+  assert.equal(structuredData.filter(block => block['@type'] === 'FAQPage').length, Number(path === '/methodology/'));
+  const app = structuredData.find(block => block['@type'] === 'WebApplication');
+  assert.equal(!!app, !preview && path === '/tools/date-converter/');
+  if (app) {
+    assert.equal(app.url, locs[0].origin + path);
+    assert.equal(app.description, description);
+    assert.ok(!app.offers && !app.aggregateRating && !app.review);
+  }
+  const list = structuredData.find(block => block['@type'] === 'ItemList');
+  assert.equal(!!list, path === '/holidays/2027/');
+  if (list) {
+    assert.deepEqual(list.itemListElement.map(item => new URL(item.url).pathname).sort(), [...verifiedFestivalDates.keys()].sort());
+    list.itemListElement.forEach((item, i) => {
+      assert.equal(item.position, i + 1);
+      assert.ok(html.includes(`href="${new URL(item.url).pathname}"`));
+    });
+  }
   assert.ok(!structuredData.some(hasEventType), `${file} must not emit Event markup`);
   assert.ok(structuredData.every(block => block['@context'] === 'https://schema.org'));
   for (const [,image] of html.matchAll(/(?:property="og:image"|name="twitter:image") content="([^"]+)"/g)) {
@@ -124,7 +168,9 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   if (date) {
     const pageSchema = structuredData.find(block => block['@type'] === 'WebPage');
     assert.equal(pageSchema?.temporalCoverage, date);
-    assert.equal(pageSchema?.url, new URL(path, preview ? 'https://bongoponji.pages.dev' : locs[0].origin).href);
+    assert.ok(pageSchema.citation.startsWith('https://') && html.includes(`href="${pageSchema.citation}"`));
+    assert.equal(pageSchema.spatialCoverage.name, 'পশ্চিমবঙ্গ');
+    assert.equal(pageSchema?.url, new URL(path, preview ? 'https://bongoponji.com' : locs[0].origin).href);
     assert.ok(html.includes(`datetime="${date}"`));
   } else if (path === '/festivals/durga-puja/2026/') {
     assert.ok(html.includes('content="noindex,follow"'));
@@ -137,14 +183,19 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
     const faq = structuredData.find(block => block['@type'] === 'FAQPage');
     assert.ok(faq?.mainEntity?.length >= 4, 'Methodology needs a visible FAQ');
     for (const question of faq.mainEntity) {
-      assert.ok(question.name && html.includes(question.name));
-      assert.ok(question.acceptedAnswer?.text && html.includes(question.acceptedAnswer.text));
+      assert.equal(question['@type'], 'Question');
+      assert.equal(question.acceptedAnswer['@type'], 'Answer');
+      assert.ok(html.includes(`<h3>${question.name}</h3>`));
+      assert.ok(question.acceptedAnswer.text && html.includes(`<p>${question.acceptedAnswer.text}</p>`));
     }
   }
   for (const block of structuredData) {
     if (block['@type'] !== 'BreadcrumbList') continue;
     assert.ok(block.itemListElement?.length >= 2);
-    for (const item of block.itemListElement) {
+    assert.equal(new URL(block.itemListElement.at(-1).item.url).pathname, path);
+    for (const [index, item] of block.itemListElement.entries()) {
+      assert.equal(item.position, index + 1);
+      assert.ok(paths.has(new URL(item.item.url).pathname));
       assert.equal(typeof item.name, 'string');
       assert.ok(item.name.trim(), `${path} has an unnamed breadcrumb`);
       assert.ok(item.item?.name?.trim(), `${path} has an unnamed breadcrumb target`);
@@ -173,6 +224,8 @@ const notFound = await readFile(join(root, notFoundPath), 'utf8');
 assert.ok(notFound.includes('content="noindex,follow"'), '404 must be noindex');
 assert.ok(!notFound.includes('rel="canonical"'), '404 must not canonicalize');
 assert.ok(!notFound.includes('gmail.com'));
+const logo = await sharp(join(root, 'logo.png')).metadata();
+assert.deepEqual([logo.width, logo.height], [512, 512]);
 for (const asset of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-default.png']) {
   await readFile(join(root, asset));
 }

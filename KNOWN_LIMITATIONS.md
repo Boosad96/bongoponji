@@ -48,3 +48,9 @@ The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka
 - Calculator page views are excluded from GA4. Copying a result can place dates on the user's clipboard. Review local PNGs before sharing. Birthday and anniversary cards show completed years and days remaining, which may still be personal.
 - Reminders display when opening a personal calculator on the same browser. Each type stores one future occurrence on request. There are no background alerts, automatic annual renewals or sync. Clearing site data removes preferences and reminders. Storage restrictions do not block calculation.
 - Discovery shows 88 verified Kolkata sunrise days and three approved West Bengal festivals. Gaps and conflict holds remain. Empty results cannot establish that no tithi or festival occurred. Sunrise labels cannot establish ritual dates, fasting rules or exact astronomical transitions.
+
+## Bongoponji 2.0 Phase E · 14 December 2026
+
+- The proxy returned CONNECT 403 for current Google Search Central, Bing and OpenAI documentation and the live robots and sitemap files, including on retry. Only local packages were verified. The production Pages alias and live redirect behavior remain unconfirmed.
+- No current Search Console exports, external rich-result checks or independent native Bengali review were available. Search terms remain hypotheses. The existing wildcard robots policy is unchanged. Confirm training-crawler preferences with the owner before changing directives.
+- Retain the documented static query canonical behavior and separate Worker noindex behavior. See the [owner checklist](docs/v2/SEO_AEO_GEO_REPORT.md) before any separately authorized release.

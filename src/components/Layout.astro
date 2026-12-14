@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import { publicationMeta } from '../lib/metadata';
 import Navigation from './Navigation.astro';
 import GoogleAnalytics from './GoogleAnalytics.astro';
 import latinFont from '@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-latin-wght-normal.woff2?url';
@@ -11,20 +12,15 @@ import { publicEmail } from '../lib/site';
 interface FaqItem { question: string; answer: string }
 interface ListItem { name: string; path: string }
 import type { Card } from '../lib/cards';
-interface Props { privateTool?: boolean; card?: Card; title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; faq?: readonly FaqItem[]; listItems?: readonly ListItem[] }
-const { card, title, description, noindex = false, noCanonical = false, home = false, preloadBengali = false, stableFont = false, festival, faq, listItems } = Astro.props;
-const canonical = !noCanonical && Astro.site && new URL(Astro.url.pathname, Astro.site);
-const indexable = canonical && !noindex && !Astro.url.search;
-const fullTitle = `${title} | বঙ্গপঞ্জি`;
-const publicCard = indexable && card?.key ? card : null;
-const image = canonical && new URL(publicCard ? `/cards/${publicCard.key}.jpg` : '/og-default.png', canonical);
-const imageAlt = publicCard ? [publicCard.region, publicCard.title, publicCard.subtitle, publicCard.note].join(' · ') : 'বঙ্গপঞ্জি — bongoponji.com';
+interface Props { locale?: 'bn_BD' | 'bn_IN'; privateTool?: boolean; card?: Card; title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; faq?: readonly FaqItem[]; listItems?: readonly ListItem[] }
+const { title, description, home = false, preloadBengali = false, stableFont = false, festival, faq, listItems } = Astro.props;
+const { canonical, indexable, image, imageAlt, fullTitle, language } = publicationMeta(Astro.site, Astro.url, Astro.props);
 const webApplication = canonical && Astro.url.pathname === '/tools/date-converter/' && {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: title, url: canonical.href,
   inLanguage: 'bn', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
-  offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' },
+  description,
 };
-const schemaOrigin = Astro.site?.origin ?? 'https://bongoponji.pages.dev';
+const schemaOrigin = Astro.site?.origin ?? 'https://bongoponji.com';
 const schemaUrl = new URL(Astro.url.pathname, schemaOrigin).href;
 const crumbs = home ? [] : breadcrumbs(Astro.url.pathname, title).filter(crumb => crumb.name.trim());
 const publisher = home && organizationLd(schemaOrigin);
@@ -46,11 +42,11 @@ const schema = home
     };
 const festivalPage = festival && {
   '@context': 'https://schema.org', '@type': 'WebPage', url: schemaUrl, name: title,
-  description: festival.note, inLanguage: 'bn', temporalCoverage: festival.date, citation: festival.source,
+  description, inLanguage: 'bn', temporalCoverage: festival.date, citation: festival.source,
   spatialCoverage: { '@type': 'Place', name: 'পশ্চিমবঙ্গ' },
 };
 const faqSchema = faq && faq.length > 0 && {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
+  '@context': 'https://schema.org', '@type': 'FAQPage', url: schemaUrl, inLanguage: language,
   mainEntity: faq.map(item => ({
     '@type': 'Question', name: item.question,
     acceptedAnswer: { '@type': 'Answer', text: item.answer },
@@ -67,7 +63,7 @@ const jsonLd = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003
 const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, itemList].filter(Boolean);
 ---
 <!doctype html>
-<html lang="bn" class:list={{ 'stable-font': stableFont }}>
+<html lang={language} class:list={{ 'stable-font': stableFont }}>
 <head>
   <meta charset="UTF-8" />
   {preloadBengali && <link rel="preload" href={bengaliFont} as="font" type="font/woff2" crossorigin="anonymous" />}
@@ -86,7 +82,7 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
   {indexable && canonical && <link rel="alternate" hreflang="x-default" href={canonical} />}
   {indexable && canonical && <link rel="alternate" type="application/atom+xml" title="বঙ্গপঞ্জি" href={new URL('/feed.xml', canonical)} />}
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="bn_IN" />
+  <meta property="og:locale" content={Astro.props.locale ?? 'bn_IN'} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   {canonical && <meta property="og:url" content={canonical} />}
@@ -117,7 +113,7 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
     <slot />
   </main>
   <footer><div class="wrap footer-inner">
-    <div><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" /><span>বঙ্গপঞ্জি</span></a><p>বাংলার প্রতিদিন, বাংলার সময়।</p></div>
+    <div><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span>বঙ্গপঞ্জি</span></a><p>বাংলার প্রতিদিন, বাংলার সময়।</p></div>
     <nav aria-label="সাইটের তথ্য"><a href="/holidays/2027/">২০২৭-এর তালিকা</a><a href="/widgets/">উইজেট</a><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন</a><a href="/about/">পরিচয়</a><a href="/contact/">যোগাযোগ</a><a href="/disclaimer/">দাবিত্যাগ</a><a href="/privacy/">গোপনীয়তা</a><a href="/terms/">ব্যবহারের শর্ত</a></nav>
     <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
   </div></footer>

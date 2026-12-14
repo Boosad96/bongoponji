@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { organizationLd, organizationSameAs } from '../src/lib/organization';
 import { indexablePaths } from '../src/lib/routes';
-import { llmsFull } from '../src/lib/llms';
+import { llmsFull, llmsShort } from '../src/lib/llms';
 
 it('uses the local organization logo and omits an X profile', () => {
   const organization = organizationLd('https://bongoponji.com');
@@ -17,7 +17,7 @@ it('uses the local organization logo and omits an X profile', () => {
     name: 'Abhishek Debsharma',
     url: 'https://bongoponji.com/about/',
   });
-  expect(organization.inLanguage).toBe('bn');
+  expect(organization.knowsLanguage).toBe('bn');
   expect(organization.sameAs).toEqual([...organizationSameAs]);
   expect(organization.sameAs.join(' ')).not.toMatch(/x\.com|twitter\.com/);
   expect(organization.logo).toBe('https://bongoponji.com/logo.png');
@@ -34,5 +34,6 @@ it('keeps llms files inside the sitemap URL set', () => {
   expect(llms).not.toContain('maha-shivaratri');
   expect(llms).not.toContain('poila-boishakh');
   expect(paths(full).sort()).toEqual([...indexablePaths].sort());
+  expect(llms).toBe(llmsShort());
   expect(full).toBe(llmsFull());
 });
