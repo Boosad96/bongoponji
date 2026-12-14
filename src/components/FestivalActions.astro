@@ -1,29 +1,59 @@
 ---
+import Icon from './Icon.astro';
 const { date } = Astro.props;
 ---
 <p data-festival-countdown={date}></p>
-<button type="button" class="button" id="share-festival">উৎসবের তথ্য শেয়ার করুন</button>
-<p id="share-status" role="status"></p>
+<div class="actions">
+  <a class="button" href="/holidays/west-bengal.ics" download>যাচাইকৃত উৎসব যোগ করুন · ICS</a>
+  <button type="button" class="button enhanced" id="share-festival">শেয়ার করুন</button>
+</div>
+<dialog id="share-options" aria-labelledby="share-title">
+  <div class="section-head">
+    <h2 id="share-title">উৎসবের তথ্য শেয়ার করুন</h2>
+    <form method="dialog"><button class="icon-button" aria-label="বন্ধ করুন"><Icon name="close" /></button></form>
+  </div>
+  <label>পাতার ঠিকানা<input readonly /></label>
+  <div class="actions section">
+    <button class="button" data-copy-url>লিংক কপি করুন</button>
+    <button class="pill" data-share hidden>অন্য অ্যাপে পাঠান</button>
+  </div>
+  <p role="status"></p>
+</dialog>
 <script>
   import { bn, dayNumber, localDate } from '../lib/dates';
   const countdown = document.querySelector<HTMLElement>('[data-festival-countdown]');
   if (countdown?.dataset.festivalCountdown) {
     const days = dayNumber(countdown.dataset.festivalCountdown) - dayNumber(localDate(new Date(), 'Asia/Kolkata'));
-    countdown.textContent = days > 0 ? `বাকি ${bn(days)} দিন` : days === 0 ? 'উৎসব আজ' : 'এই বছরের উৎসব হয়ে গেছে।';
+    countdown.textContent = days > 0 ? `আর ${bn(days)} দিন` : days === 0 ? 'উৎসব আজ' : 'এই বছরের উৎসব হয়ে গেছে।';
   }
-  const share = document.querySelector<HTMLButtonElement>('#share-festival');
-  const status = document.querySelector('#share-status');
-  share?.addEventListener('click', async () => {
+  const dialog = document.querySelector<HTMLDialogElement>('#share-options');
+  if (dialog) {
+    const input = dialog.querySelector('input')!;
+    const status = dialog.querySelector('[role=status]')!;
     const url = new URL(location.pathname, location.origin).href;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: document.title, url });
-      } else {
+    document.querySelector('#share-festival')?.addEventListener('click', () => {
+      input.value = url;
+      status.textContent = '';
+      dialog.showModal();
+    });
+    dialog.querySelector('[data-copy-url]')!.addEventListener('click', async () => {
+      try {
         await navigator.clipboard.writeText(url);
-        if (status) status.textContent = 'পাতার ঠিকানা কপি হয়েছে।';
+        status.textContent = 'পাতার ঠিকানা কপি হয়েছে।';
+      } catch {
+        input.select();
+        status.textContent = 'নির্বাচিত ঠিকানা কপি করুন।';
       }
-    } catch {
-      if (status) status.textContent = `পাতার ঠিকানা ${url}`;
+    });
+    const share = dialog.querySelector<HTMLButtonElement>('[data-share]')!;
+    if (typeof navigator.share === 'function') {
+      share.hidden = false;
+      share.addEventListener('click', async () => {
+        try {
+          await navigator.share({ title: document.title, url });
+          dialog.close();
+        } catch { input.select(); }
+      });
     }
-  });
+  }
 </script>

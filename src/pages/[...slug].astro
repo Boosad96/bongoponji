@@ -4,6 +4,7 @@ import Month from '../components/Month.astro';
 import Converter from '../components/Converter.astro';
 import Birthday from '../components/Birthday.astro';
 import FestivalActions from '../components/FestivalActions.astro';
+import CalendarControls from '../components/CalendarControls.astro';
 import CalendarNotes from '../components/CalendarNotes.astro';
 import DurgaPuja2026 from '../components/DurgaPuja2026.astro';
 import AboutPage from '../components/AboutPage.astro';
@@ -31,10 +32,18 @@ const listItems = page.slug === 'holidays/2027'
   : undefined;
 ---
 <Layout title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
-  <h1>{page.title}</h1>
-  {answer && <p>{answer}</p>}
-  <p class="muted">{page.description}</p>
+  {page.festival ? <header class="festival-banner">
+    <span class="badge verified">✓ পশ্চিমবঙ্গ · যাচাইকৃত তারিখ</span>
+    <h1>{page.title}</h1>
+    <time datetime={page.festival.date}>{gregorianLabel(page.festival.date)}</time>
+    <p>{page.festival.bengaliDate} · {page.festival.calendar}</p>
+    <FestivalActions date={page.festival.date} />
+  </header> : <>
+    <h1>{page.title}</h1>
+    <p class="muted">{page.description}</p>
+  </>}
   {page.festival && <section class="section card">
+    <p>{answer}</p>
     <dl>
       <dt>গ্রেগরিয়ান তারিখ</dt><dd><time datetime={page.festival.date}>{gregorianLabel(page.festival.date)}</time></dd>
       <dt>বাংলা তারিখ</dt><dd>{page.festival.bengaliDate} · {page.festival.calendar}</dd>
@@ -45,7 +54,13 @@ const listItems = page.slug === 'holidays/2027'
     <p>{page.festival.rule}</p>
     {page.festival.slug === 'pohela-boishakh' && <p>এই উৎসবের পশ্চিমবঙ্গের সৌর বর্ষপঞ্জিতে ২০২৭ সালে নতুন বছর শুরু হয় ১৫ এপ্রিল। বাংলাদেশের সংশোধিত নাগরিক নিয়মে নববর্ষের তারিখ স্থির, ১৪ এপ্রিল।</p>}
     <p><a class="pill source-link" href={page.festival.source}>উৎস দেখুন</a></p>
-    <FestivalActions date={page.festival.date} />
+    <details>
+      <summary>পূজার সময় কি এই তারিখ থেকে জানা যায়?</summary>
+      <p>না। এখানে শুধু দিনটি যাচাই করা হয়েছে। আচারের সময় জানতে স্থানীয় প্রথা ও পঞ্জিকা মিলিয়ে নিন।</p>
+    </details>
+    <h2>আরও যাচাইকৃত উৎসব</h2>
+    <nav>{verifiedFestivals.filter(other => other.slug !== page.festival?.slug).map(other =>
+      <a href={`/festivals/${other.slug}/2027/`}>{other.title}</a>)}</nav>
   </section>}
   {page.slug === 'festivals/durga-puja/2026' && <DurgaPuja2026 />}
   {page.slug === 'festivals' && <section class="section card">
@@ -71,22 +86,25 @@ const listItems = page.slug === 'holidays/2027'
     </li>)}</ul>
     <p class="muted">অন্য উৎসবের তারিখ যাচাই হলে এই তালিকায় যোগ করা হবে। ডাউনলোডের তালিকা <a href="/holidays/2027/">২০২৭ সালের যাচাইকৃত উৎসব</a> পাতায়।</p>
   </section>}
-  {page.kind === 'pending' && <p class="notice">{unavailable}</p>}
+  {page.kind === 'pending' && <section class="notice">
+    <h2>যাচাই অপেক্ষমাণ</h2><p>{unavailable}</p>
+    <nav><a href="/festivals/2027/">যাচাইকৃত উৎসব</a><a href="/sources/">তথ্যসূত্র</a></nav>
+  </section>}
+  {page.links && page.slug !== 'festivals/2027' && <nav class="pills section" aria-label="সংশ্লিষ্ট পাতা">{page.links.map(({href,label}) => <a class="pill" href={href}>{label}</a>)}</nav>}
   {page.slug === 'calendar' && <section class="section card">
     <h2>কীভাবে পড়বেন</h2>
     <p>ইংরেজি বছরের পাতায় বাংলাদেশের নাগরিক তারিখসহ মাস আছে। বাংলা সনের পাতায় সেই নাগরিক বর্ষপঞ্জির মাস আছে। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জির প্রকাশ অপেক্ষমাণ। দুই নিয়মের তফাত <a href="/methodology/#pashchim-bangladesh">গণনাপদ্ধতিতে</a> লেখা আছে।</p>
   </section>}
   {kolkataMonths.length > 0 && <section class="section">
     <h2>কলকাতার যাচাইকৃত দিন</h2>
-    <p>যে দিন রাষ্ট্রীয় পঞ্চাঙ্গের সঙ্গে মিলেছে, সেই ঘরে নাগরিক বাংলা তারিখ, তিথি, নক্ষত্র, যোগ ও করণ লেখা আছে। অন্য ঘরে এই চারটি তথ্য নেই।</p>
+    <p>বিন্দু দেওয়া দিনের তথ্য দেখতে দিনটি বাছুন অথবা মাসের নীচের তালিকা খুলুন।</p>
     <div class="grid">{kolkataMonths.map(({ year, month }) => <div class="card"><Month {year} {month} region="bangladesh" /></div>)}</div>
   </section>}
-  {page.kind === 'gregorian' && <nav class="pills section" aria-label="ক্যালেন্ডারের বছর বেছে নিন">
+  {page.kind === 'gregorian' && <nav class="pills section year-switch" aria-label="ক্যালেন্ডারের বছর বেছে নিন">
     {years.map(year => <a class="pill" aria-current={year === page.year ? 'page' : undefined}
       href={`/calendar/${year}/${page.month ? gregorianSlugs[page.month - 1] + '/' : ''}`}>{bn(year)}</a>)}
   </nav>}
-  {page.links && page.slug !== 'festivals/2027' && <nav class="pills section" aria-label="সংশ্লিষ্ট পাতা">{page.links.map(({href,label}) => <a class="pill" href={href}>{label}</a>)}</nav>}
-  {(page.kind === 'gregorian' || page.kind === 'bengali') && <CalendarNotes mode={page.kind} year={page.year!} month={page.month} />}
+  {['gregorian','bengali'].includes(page.kind) && <CalendarControls />}
   {page.kind === 'gregorian' && <section class:list={["section grid", {"annual-calendar-print annual-calendar": !page.month}]}>{period.map(month => <div class="card"><Month year={page.year!} {month} region="bangladesh" /></div>)}</section>}
   {page.kind === 'bengali' && <section class="section"><p>{methods.bangladesh}</p><div class="grid">{period.map(month => {
     const days = Array.from({length:31}, (_,i) => toGregorian({year:page.year!,month,day:i+1})).filter((date): date is string => Boolean(date));
@@ -94,8 +112,11 @@ const listItems = page.slug === 'holidays/2027'
       <dl>{days.map((date,i) => <><dt>{bn(i+1)}</dt><dd><time datetime={date}>{gregorianLabel(date)}</time></dd></>)}</dl>
     </div>;
   })}</div></section>}
-  {['bengali','gregorian','converter'].includes(page.kind) && <p class="section notice">পদ্ধতি · বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি। <a href="/methodology/">নিয়ম দেখুন</a>। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জির প্রকাশ অপেক্ষমাণ।</p>}
+  {(page.kind === 'gregorian' || page.kind === 'bengali') && <CalendarNotes mode={page.kind} year={page.year!} month={page.month} />}
   {page.kind === 'converter' && <><div class="converter-grid"><Converter /></div><p class="actions"><a href="/tools/bengali-birthday/">বাংলা জন্মদিন</a><a href="/tools/age-calculator/">বয়স গণনা</a></p></>}
+  {['bengali','gregorian','converter'].includes(page.kind) && <p class="section notice">পদ্ধতি · বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি। <a href="/methodology/">নিয়ম দেখুন</a>। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জির প্রকাশ অপেক্ষমাণ।</p>}
+  {page.kind === 'converter' && <details><summary>পরিধি ও অধিবর্ষের নিয়ম</summary><p>{answer}</p></details>}
+  {['converter','birthday','age'].includes(page.kind) && <noscript>হিসাব করতে ব্রাউজারে জাভাস্ক্রিপ্ট চালু করুন।</noscript>}
   {(page.kind === 'birthday' || page.kind === 'age') && <div class="birthday-tool"><Birthday /></div>}
   {page.slug === 'calendar/2027' && <p class="actions"><a href="/downloads/bangladesh-calendar-2027.pdf" download>ক্যালেন্ডারের পিডিএফ ডাউনলোড করুন</a></p>}
   {page.slug === 'holidays/2027' && <HolidayList />}

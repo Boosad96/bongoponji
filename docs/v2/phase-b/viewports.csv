@@ -1,0 +1,97 @@
+case,path,overflow_px,clipped,active_animations,font,before_targets,before_below44,targets,below44,before_axe,axe
+home-light-320,/,0,0,0,Noto Sans Bengali Variable,48,39,92,0,NOT RUN,NOT RUN
+home-light-360,/,0,0,0,Noto Sans Bengali Variable,48,41,92,0,NOT RUN,NOT RUN
+home-light-390,/,0,0,0,Noto Sans Bengali Variable,48,40,89,0,no violations,no violations
+home-light-768,/,0,0,0,Noto Sans Bengali Variable,48,40,89,0,NOT RUN,NOT RUN
+home-light-1024,/,0,0,0,Noto Sans Bengali Variable,48,40,84,0,NOT RUN,NOT RUN
+home-light-1440,/,0,0,0,Noto Sans Bengali Variable,48,41,84,0,no violations,no violations
+daily-light-320,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,25,42,0,NOT RUN,NOT RUN
+daily-light-360,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,26,42,0,NOT RUN,NOT RUN
+daily-light-390,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,25,39,0,no violations,no violations
+daily-light-768,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,26,39,0,NOT RUN,NOT RUN
+daily-light-1024,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,26,34,0,NOT RUN,NOT RUN
+daily-light-1440,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,26,34,0,no violations,no violations
+year-light-320,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,49,428,0,NOT RUN,NOT RUN
+year-light-360,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,48,428,0,NOT RUN,NOT RUN
+year-light-390,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,48,425,0,link-in-text-block serious 2,no violations
+year-light-768,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,48,425,0,NOT RUN,NOT RUN
+year-light-1024,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,49,420,0,NOT RUN,NOT RUN
+year-light-1440,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,49,420,0,link-in-text-block serious 2,no violations
+month-light-320,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,30,75,0,NOT RUN,NOT RUN
+month-light-360,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,29,75,0,NOT RUN,NOT RUN
+month-light-390,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,29,72,0,link-in-text-block serious 2,no violations
+month-light-768,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,29,72,0,NOT RUN,NOT RUN
+month-light-1024,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,30,67,0,NOT RUN,NOT RUN
+month-light-1440,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,30,67,0,link-in-text-block serious 2,no violations
+converter-light-320,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,38,0,NOT RUN,NOT RUN
+converter-light-360,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,38,0,NOT RUN,NOT RUN
+converter-light-390,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,35,0,link-in-text-block serious 1,no violations
+converter-light-768,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,35,0,NOT RUN,NOT RUN
+converter-light-1024,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,30,0,NOT RUN,NOT RUN
+converter-light-1440,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,30,0,link-in-text-block serious 1,no violations
+birthday-light-320,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,31,0,NOT RUN,NOT RUN
+birthday-light-360,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,31,0,NOT RUN,NOT RUN
+birthday-light-390,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,28,0,no violations,no violations
+birthday-light-768,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,28,0,NOT RUN,NOT RUN
+birthday-light-1024,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,23,0,NOT RUN,NOT RUN
+birthday-light-1440,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,23,0,no violations,no violations
+festival-light-320,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,38,0,NOT RUN,NOT RUN
+festival-light-360,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,38,0,NOT RUN,NOT RUN
+festival-light-390,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,35,0,no violations,no violations
+festival-light-768,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,35,0,NOT RUN,NOT RUN
+festival-light-1024,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,30,0,NOT RUN,NOT RUN
+festival-light-1440,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,30,0,no violations,no violations
+held-light-320,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,40,0,NOT RUN,NOT RUN
+held-light-360,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,40,0,NOT RUN,NOT RUN
+held-light-390,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,37,0,no violations,no violations
+held-light-768,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,37,0,NOT RUN,NOT RUN
+held-light-1024,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,32,0,NOT RUN,NOT RUN
+held-light-1440,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,32,0,no violations,no violations
+home-dark-320,/,0,0,0,Noto Sans Bengali Variable,48,39,92,0,NOT RUN,NOT RUN
+home-dark-360,/,0,0,0,Noto Sans Bengali Variable,48,41,92,0,NOT RUN,NOT RUN
+home-dark-390,/,0,0,0,Noto Sans Bengali Variable,48,40,89,0,no violations,no violations
+home-dark-768,/,0,0,0,Noto Sans Bengali Variable,48,40,89,0,NOT RUN,NOT RUN
+home-dark-1024,/,0,0,0,Noto Sans Bengali Variable,48,40,84,0,NOT RUN,NOT RUN
+home-dark-1440,/,0,0,0,Noto Sans Bengali Variable,48,41,84,0,no violations,no violations
+daily-dark-320,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,25,42,0,NOT RUN,NOT RUN
+daily-dark-360,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,26,42,0,NOT RUN,NOT RUN
+daily-dark-390,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,25,39,0,no violations,no violations
+daily-dark-768,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,26,39,0,NOT RUN,NOT RUN
+daily-dark-1024,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,26,34,0,NOT RUN,NOT RUN
+daily-dark-1440,/panjika/today/?date=2027-01-01,0,0,0,Noto Sans Bengali Variable,30,26,34,0,no violations,no violations
+year-dark-320,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,49,428,0,NOT RUN,NOT RUN
+year-dark-360,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,48,428,0,NOT RUN,NOT RUN
+year-dark-390,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,48,425,0,link-in-text-block serious 2,no violations
+year-dark-768,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,48,425,0,NOT RUN,NOT RUN
+year-dark-1024,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,49,420,0,NOT RUN,NOT RUN
+year-dark-1440,/calendar/2027/,0,0,0,Noto Sans Bengali Variable,50,49,420,0,link-in-text-block serious 2,no violations
+month-dark-320,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,30,75,0,NOT RUN,NOT RUN
+month-dark-360,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,29,75,0,NOT RUN,NOT RUN
+month-dark-390,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,29,72,0,link-in-text-block serious 2,no violations
+month-dark-768,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,29,72,0,NOT RUN,NOT RUN
+month-dark-1024,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,30,67,0,NOT RUN,NOT RUN
+month-dark-1440,/calendar/2027/january/,0,0,0,Noto Sans Bengali Variable,31,30,67,0,link-in-text-block serious 2,no violations
+converter-dark-320,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,38,0,NOT RUN,NOT RUN
+converter-dark-360,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,38,0,NOT RUN,NOT RUN
+converter-dark-390,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,35,0,link-in-text-block serious 1,no violations
+converter-dark-768,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,35,0,NOT RUN,NOT RUN
+converter-dark-1024,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,30,0,NOT RUN,NOT RUN
+converter-dark-1440,/tools/date-converter/,0,0,0,Noto Sans Bengali Stable,29,22,30,0,link-in-text-block serious 1,no violations
+birthday-dark-320,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,31,0,NOT RUN,NOT RUN
+birthday-dark-360,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,31,0,NOT RUN,NOT RUN
+birthday-dark-390,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,28,0,no violations,no violations
+birthday-dark-768,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,28,0,NOT RUN,NOT RUN
+birthday-dark-1024,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,23,0,NOT RUN,NOT RUN
+birthday-dark-1440,/tools/bengali-birthday/,0,0,0,Noto Sans Bengali Variable,22,19,23,0,no violations,no violations
+festival-dark-320,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,38,0,NOT RUN,NOT RUN
+festival-dark-360,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,38,0,NOT RUN,NOT RUN
+festival-dark-390,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,35,0,no violations,no violations
+festival-dark-768,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,35,0,NOT RUN,NOT RUN
+festival-dark-1024,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,30,0,NOT RUN,NOT RUN
+festival-dark-1440,/festivals/saraswati-puja/2027/,0,0,0,Noto Sans Bengali Variable,26,24,30,0,no violations,no violations
+held-dark-320,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,40,0,NOT RUN,NOT RUN
+held-dark-360,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,40,0,NOT RUN,NOT RUN
+held-dark-390,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,37,0,no violations,no violations
+held-dark-768,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,37,0,NOT RUN,NOT RUN
+held-dark-1024,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,32,0,NOT RUN,NOT RUN
+held-dark-1440,/panjika/today/?date=2027-01-31,0,0,0,Noto Sans Bengali Variable,28,24,32,0,no violations,no violations

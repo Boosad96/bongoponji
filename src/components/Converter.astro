@@ -1,25 +1,26 @@
 ---
+import ToolResult from './ToolResult.astro';
 import { months } from '../lib/bengali';
 import { bn } from '../lib/dates';
 ---
 <section class="card">
   <h2>গ্রেগরিয়ান থেকে বাংলা</h2>
-  <form id="to-bengali" class="form-row">
+  <form method="dialog" autocomplete="off" id="to-bengali" class="form-row">
     <label>গ্রেগরিয়ান তারিখ <input name="date" value="2027-04-14" required aria-describedby="date-pattern" /></label>
     <button class="button">রূপান্তর করুন</button>
   </form>
   <p class="muted" id="date-pattern">বছর-মাস-দিন লিখুন (যেমন ২০২৭-০৪-১৪)। বাংলা ও ইংরেজি অঙ্ক গ্রহণযোগ্য।</p>
-  <div class="tool-result"><h3>ফলাফল:</h3><output id="bengali-result" form="to-bengali" aria-live="polite"></output></div>
+  <ToolResult id="bengali-result" form="to-bengali" />
 </section>
 <section class="card">
   <h2>বাংলা থেকে গ্রেগরিয়ান</h2>
-  <form id="to-gregorian" class="form-row">
+  <form method="dialog" autocomplete="off" id="to-gregorian" class="form-row">
     <label>বাংলা বছর <input name="year" inputmode="numeric" maxlength="4" required placeholder="১৪৩৪" /></label>
     <label>বাংলা মাস <select name="month">{months.map((month,i) => <option value={i+1}>{month}</option>)}</select></label>
     <label>দিন <input name="day" inputmode="numeric" maxlength="2" required placeholder={bn(1)} /></label>
     <button class="button">রূপান্তর করুন</button>
   </form>
-  <div class="tool-result"><h3>ফলাফল:</h3><output id="gregorian-result" form="to-gregorian" aria-live="polite"></output></div>
+  <ToolResult id="gregorian-result" form="to-gregorian" />
 </section>
 <script>
   import { bengaliLabel, methods, toBengali, toGregorian } from '../lib/bengali';

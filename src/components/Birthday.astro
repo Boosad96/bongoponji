@@ -1,12 +1,16 @@
+---
+import ToolResult from './ToolResult.astro';
+---
 <section class="section card">
-  <p id="birth-coverage">বাংলা জন্মদিনের জন্য জন্মতারিখের সীমা ১৬ অক্টোবর ২০১৯ থেকে আজ পর্যন্ত। এর আগের জন্মতারিখে গ্রেগরিয়ান বয়স দেখানো হয়। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জিতে জন্মদিন রূপান্তর প্রকাশের অপেক্ষায় আছে।</p>
-  <p class="muted">বাংলাদেশের নাগরিক বর্ষপঞ্জিতে জন্মদিন ৩০ ফাল্গুন হলে সাধারণ বছরে ২৯ ফাল্গুন ধরা হয়।</p>
-  <form id="birthday-calculator" class="form-row">
+  <h2>জন্মতারিখ দিন</h2>
+  <form method="dialog" autocomplete="off" id="birthday-calculator" class="form-row">
     <label>গ্রেগরিয়ান জন্মতারিখ <input name="birth" type="text" required placeholder="১৯৯০-০৪-১৪" aria-describedby="birth-format birth-coverage" /></label>
     <button class="button">হিসাব করুন</button>
   </form>
   <p id="birth-format" class="muted">বছর-মাস-দিন লিখুন (যেমন ১৯৯০-০৪-১৪)। বাংলা ও ইংরেজি অঙ্ক গ্রহণযোগ্য।</p>
-  <div class="tool-result"><h3>ফলাফল:</h3><output id="birthday-result" form="birthday-calculator" aria-live="polite"></output></div>
+  <ToolResult id="birthday-result" form="birthday-calculator" />
+  <p id="birth-coverage">বাংলা জন্মদিনের জন্য জন্মতারিখের সীমা ১৬ অক্টোবর ২০১৯ থেকে আজ পর্যন্ত। এর আগের জন্মতারিখে গ্রেগরিয়ান বয়স দেখানো হয়। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জিতে জন্মদিন রূপান্তর প্রকাশের অপেক্ষায় আছে।</p>
+  <p class="muted">বাংলাদেশের নাগরিক বর্ষপঞ্জিতে জন্মদিন ৩০ ফাল্গুন হলে সাধারণ বছরে ২৯ ফাল্গুন ধরা হয়।</p>
 </section>
 <script>
   import { bengaliBirthday } from '../lib/birthday';

@@ -228,3 +228,7 @@ The `Event` block and the unused `event` layout prop are removed. The three fest
 ## Bongoponji 2.0 Phase A · 14 December 2026
 
 Recorded the [local baseline](docs/v2/BASELINE_AUDIT.md), [URL map](docs/v2/ROUTE_INVENTORY.csv), SEO protection plan, search evidence guide, competitor access record, screenshots and mobile lab measurements. Retained the Phase 0 live baseline. The fresh public checks were blocked by proxy policy and no authorized search reports were available. Local tests passed (37 unit, 11 browser, Astro, two build modes, static audits and Worker). The [checkpoint](docs/v2/STATUS.md) separates the open accessibility and data-access findings from these checks. No application, data or deployment changes. Phase B awaits a separate instruction.
+
+## Bongoponji 2.0 Phase B · 14 December 2026
+
+Implemented §3 in the shared Astro components, page templates, stylesheet and public brand assets. The [component inventory and comparison](docs/v2/DESIGN_SYSTEM.md) covers the daily hero, mobile and keyboard navigation, calendar dialog and readable HTML list, tool results, festival actions and accessibility fixes. Updated static and logo assertions and added eight browser tests. Both builds, both static audits, the Worker, 37 unit tests, Astro checks and 19 browser tests passed. All 187 baseline responses retained URL and canonical behavior. [Status and next task](docs/v2/STATUS.md). No release or gate changes.

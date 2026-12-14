@@ -12,6 +12,7 @@ export function organizationLd(origin: string) {
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
     name: 'Bongoponji',
+    logo: new URL('/logo.png', origin).href,
     alternateName: 'বঙ্গপঞ্জি',
     url: `${origin}/`,
     description: 'Bengali-first panchang: verified Bengali dates, tithi, nakshatra and festivals for Kolkata, in Bengali script.',

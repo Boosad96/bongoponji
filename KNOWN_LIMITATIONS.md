@@ -28,3 +28,7 @@ Month grids print tithi, nakshatra, yoga and karana only for the 88 gated Kolkat
 ## Bongoponji 2.0 Phase A · 14 December 2026
 
 The [audit](docs/v2/BASELINE_AUDIT.md) supersedes earlier pre-launch assumptions for planning. The owner-supplied baseline reports a working apex and www redirect, with a duplicate production Pages alias. Current public behavior could not be rechecked from this environment. The limited verified ICS already exists. The local audit found extremely narrow, tall calendar cells and inline links that rely on color in both themes. Field Core Web Vitals, fresh competitor observations and authorized search and analytics measurements remain open.
+
+## Bongoponji 2.0 Phase B · 14 December 2026
+
+The [local comparison](docs/v2/DESIGN_SYSTEM.md) resolves the observed grid density, small targets and inline-link findings in the sampled Chromium views. Physical devices, other browser engines, assistive technology and paper output remain unverified. Search, dialogs, interactive calculations and browser print controls require JavaScript. The HTML month table and approved date list remain readable without it. Festival actions use the existing limited ICS collection. No expansion of Kolkata evidence, West Bengal solar coverage or publication eligibility occurred. Phase A's live-access and reporting limitations still apply.

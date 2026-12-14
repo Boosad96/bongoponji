@@ -1,20 +1,22 @@
 ---
+import Icon from './Icon.astro';
 import Layout from './Layout.astro';
 import Month from './Month.astro';
 import { dayNumber, localDate, isoDay, gregorianLabel, bn, bengaliTimeLabel } from '../lib/dates';
 import { homeAnswer } from '../lib/answer-copy';
-import { bengaliLabel, calendarEvidence, methods, toBengali } from '../lib/bengali';
+import { bengaliLabel, calendarEvidence, regionNames, methods, monthSlugs, toBengali, toGregorian } from '../lib/bengali';
 import { pakshaName, tithiName } from '../lib/verified-day';
 import { verifiedDaily } from '../lib/daily';
 import { verifiedFestivals } from '../lib/verified-festivals';
 import { verifiedElements } from '../lib/verified-elements';
-import { cityFor, cityNames, years } from '../lib/site';
+import { bdYears, cityFor, cityNames, years } from '../lib/site';
 interface Props { home?: boolean; tomorrow?: boolean; fixedCity?: string; civilOnly?: boolean }
 const { home, tomorrow, fixedCity, civilOnly } = Astro.props;
 const city = cityFor(fixedCity ?? Astro.url.searchParams.get('city'));
 const selected = Astro.url.searchParams.get('region');
 const region = selected === 'bangladesh' || (selected !== 'west-bengal' && city.timezone === 'Asia/Dhaka') ? 'bangladesh' : 'west-bengal';
-const localToday = localDate(new Date(), city.timezone);
+const now = new Date();
+const localToday = localDate(now, city.timezone);
 const defaultDate = tomorrow ? isoDay(dayNumber(localToday) + 1) : localToday;
 const requestedDate = Astro.url.searchParams.get('date');
 let date = defaultDate;
@@ -23,11 +25,20 @@ if (!home && !civilOnly && requestedDate && requestedDate >= '2019-10-16' && req
 }
 const result = region === 'bangladesh' ? toBengali(date) : null;
 const civilToday = toBengali(date);
+const nextMonths = home && civilToday ? [1, 2, 3].flatMap(offset => {
+  const index = civilToday.month - 1 + offset;
+  const month = { year: civilToday.year + Math.floor(index / 12), month: index % 12 + 1, day: 1 };
+  const iso = toGregorian(month);
+  return iso ? [{ iso, label: bengaliLabel(month), href: bdYears.includes(month.year)
+    ? `/calendar/bengali-year/${month.year}/${monthSlugs[month.month - 1]}/` : null }] : [];
+}) : [];
 const civilLabel = civilToday ? bengaliLabel(civilToday) : '';
 const daily = verifiedDaily(date, city.id, region);
 const tithi = daily?.value.tithi;
 const elements = daily && verifiedElements(date, city.id, region);
-const upcoming = verifiedFestivals.filter(festival => festival.date >= localToday);
+const kolkataToday = localDate(now, 'Asia/Kolkata');
+const upcoming = verifiedFestivals.filter(festival => festival.date >= kolkataToday);
+const weekday = new Intl.DateTimeFormat('bn-BD', {weekday:'long',timeZone:'UTC'}).format(new Date(date));
 const tithiLabel = tithi ? tithiName(tithi) : '';
 const tithiEnd = tithi && new Date(tithi.endsAt);
 const tithiEndLabel = tithiEnd && bengaliTimeLabel(tithiEnd, city.timezone);
@@ -35,8 +46,18 @@ const requestedMonth = Astro.url.searchParams.get('month') ?? '';
 const displayMonth = /^20(?:2[6-9]|[3-9][0-9])-(?:0[1-9]|1[0-2])$/.test(requestedMonth) ? requestedMonth : date.slice(0,7);
 const [year, month] = displayMonth.split('-').map(Number);
 const shiftMonth = (amount: number) => new Date(Date.UTC(year, month - 1 + amount, 1)).toISOString().slice(0,7);
+// Keep old month query links readable while limiting navigation to the published calendar.
+const inCalendar = years.includes(year);
 const title = home ? 'আজকের পঞ্জিকা ও বাংলা ক্যালেন্ডার' : civilOnly ? 'আজকের বাংলা তারিখ' : fixedCity ? `${city.name}র পঞ্জিকা` : date !== defaultDate ? 'দিনের পঞ্জিকা' : tomorrow ? 'আগামীকালের পঞ্জিকা' : 'আজকের পঞ্জিকা';
 const query = new URLSearchParams({ city: city.id, region });
+const shortcuts = [
+  ['book','আজকের পঞ্জিকা',`/panjika/today/?${query}`],
+  ['calendar','আগামীকালের পঞ্জিকা',`/panjika/tomorrow/?${query}`],
+  ['swap','তারিখ রূপান্তর','/tools/date-converter/'],
+  ['flower','পূজা ও উৎসব','/festivals/2027/'],
+  ['gift','বাংলা জন্মদিন','/tools/bengali-birthday/'],
+  ['download','নাগরিক PDF ২০২৭','/downloads/bangladesh-calendar-2027.pdf'],
+] as const;
 const dateLink = (offset: number) => `/panjika/today/?${query}&date=${isoDay(dayNumber(date) + offset)}`;
 const description = home
   ? 'কলকাতার আজকের পঞ্জিকা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়। পশ্চিমবঙ্গের সৌর বাংলা তারিখ এখনও প্রকাশিত হয়নি।'
@@ -48,79 +69,120 @@ const description = home
 ---
 <Layout {title} {description} noindex={Boolean(civilOnly || fixedCity)} home={home} preloadBengali={Boolean(home)}>
   <section class="hero daily-hero">
-    <div>
-      <p class="muted">{home ? 'বাংলার প্রতিদিন, বাংলার সময়।' : city.name}</p>
-      <h1>{home && result ? bengaliLabel(result) : home ? 'আজকের পঞ্জিকা' : title}</h1>
-      {home && civilLabel && <p>{homeAnswer(city.name, civilLabel)}</p>}
-      <p><time datetime={date}>{gregorianLabel(date)}</time></p>
-      {!home && result && <h2>{bengaliLabel(result)}</h2>}
-      {!result && <p class="muted">{region === 'west-bengal' ? 'পশ্চিমবঙ্গের বাংলা তারিখ প্রকাশের অনুমোদন অপেক্ষমাণ।' : 'এই দিনের বাংলা তারিখ উপলব্ধ নেই।'}</p>}
-      <form method="get" action={fixedCity ? '/panjika/today/' : Astro.url.pathname} class="form-row actions">
-        <label>শহর <select name="city">{cityNames.map(([id,label]) => <option value={id} selected={id === city.id}>{label}</option>)}</select></label>
-        <label>বর্ষপঞ্জি <select name="region"><option value="west-bengal" selected={region === 'west-bengal'}>পশ্চিমবঙ্গ</option><option value="bangladesh" selected={region === 'bangladesh'}>বাংলাদেশ</option></select></label>
-        {date !== defaultDate && <input type="hidden" name="date" value={date} />}
-        <button class="button">দেখুন</button>
-      </form>
-    </div>
-    <div class="summary">
-      <h2>{tomorrow && date === defaultDate ? 'আগামীকালের পঞ্জিকা' : 'দৈনিক পঞ্জিকা'}</h2>
-      <p class="muted">তিথি, নক্ষত্র, সূর্যোদয় ও সূর্যাস্ত</p>
-      {daily ? <dl><dt>সূর্যোদয়</dt><dd>{bn(daily.value.sunrise)}</dd><dt>সূর্যাস্ত</dt><dd>{bn(daily.value.sunset)}</dd>
-        {tithi && <><dt>সূর্যোদয়ের তিথি</dt><dd>{pakshaName(tithi.paksha)} · {tithiLabel}</dd>
-        <dt>তিথির শেষ</dt><dd><time datetime={tithi.endsAt}>{tithiEndLabel}</time></dd></>}
-      </dl> : <p>এই দিনের পঞ্জিকার তথ্য যাচাই করা হচ্ছে।</p>}
-      {elements ? <section aria-label="সূর্যোদয়ের নক্ষত্র, যোগ ও করণ">
-        <dl>{([
-          ['নক্ষত্র', elements.value.nakshatra],
-          ['যোগ', elements.value.yoga],
-          ['করণ', elements.value.karana],
-        ] as const).map(([label, event]) => <>
-          <dt>সূর্যোদয়ের {label}</dt><dd>{event.label} · শেষ <time datetime={event.endsAt}>{bengaliTimeLabel(new Date(event.endsAt), city.timezone)}</time></dd>
-        </>)}</dl>
-        <p class="muted">লাহিড়ী অয়নাংশভিত্তিক দৃক্‌ গণনা · <a href={elements.evidence.source}>রাষ্ট্রীয় পঞ্চাঙ্গে যাচাইকৃত</a> · {gregorianLabel(elements.evidence.checked)}। শুভ সময় বাছাইয়ে এসবের ব্যবহার প্রথাগত বিশ্বাসের অংশ।</p>
-      </section> : daily && <p>নক্ষত্র, যোগ ও করণের যাচাই চলছে।</p>}
-      {daily && <p class="muted">সংক্রান্তির সময় যাচাই চলছে।</p>}
-      <dl><dt>স্থান</dt><dd>{city.name}</dd><dt>স্থানীয় সময় অঞ্চল</dt><dd>{city.timezone}</dd>
-        <dt>বর্ষপঞ্জি</dt><dd>{methods[region]}</dd><dt>পঞ্জিকার পদ্ধতি</dt><dd>{daily ? (daily.method.endsWith('-v2') ? 'সূর্যোদয়ভিত্তিক দৃক্‌ গণনা · সংস্করণ ২' : 'সূর্যোদয়ভিত্তিক দৃক্‌ গণনা · সংস্করণ ১') : 'দৃক্‌ গণনা · যাচাই অপেক্ষমাণ'}</dd>
-        <dt>তথ্যসূত্র</dt><dd><a href={daily?.evidence?.source ?? "/sources/"}>{daily ? 'রাষ্ট্রীয় পঞ্চাঙ্গ' : 'তথ্যসূত্র দেখুন'}</a>
-        {daily?.evidence?.horizonSource && <> · <a href={daily.evidence.horizonSource}>উদয় ও অস্তের সারণি</a></>}</dd>
-        <dt>যাচাইয়ের অবস্থা</dt><dd>{daily ? (tithi ? "সূর্যোদয়, সূর্যাস্ত ও সূর্যোদয়ের তিথি যাচাইকৃত" : "সূর্যোদয় ও সূর্যাস্ত যাচাইকৃত") : "প্রকাশ অপেক্ষমাণ"}</dd><dt>শেষ যাচাই</dt><dd>{daily?.evidence ? gregorianLabel(daily.evidence.checked) : "প্রযোজ্য নয়"}</dd>
-        {result && <><dt>নাগরিক বর্ষপঞ্জির সূত্র</dt><dd><a href={calendarEvidence.bangladesh.source}>সংশোধনের নিয়ম</a></dd><dt>সূত্র পর্যালোচনা</dt><dd>{gregorianLabel(calendarEvidence.bangladesh.checked)}</dd></>}
-      </dl>
-      <nav class="daily-links" aria-label="পঞ্জিকার লিংক"><a href={`/panjika/${tomorrow ? 'today' : 'tomorrow'}/?${query}`}>{tomorrow ? 'আজকের পঞ্জিকা' : 'আগামীকালের পঞ্জিকা'}</a>
-      <a href="/corrections/">সংশোধন জানান</a></nav>
+    <div class="date-panel">
+      <div class="eyebrow"><Icon name="pin" />{city.name} · <span>{city.timezone}</span></div>
+      <h1>{home ? 'আজকের পঞ্জিকা' : title}</h1>
+      <time datetime={date}>{gregorianLabel(date)}</time>
+      <strong class="weekday">{weekday}</strong>
+      {result && <p class="civil-label">বাংলাদেশের নাগরিক তারিখ · {bengaliLabel(result)}</p>}
+      {!result && <p class="scope">{region === 'west-bengal' ? 'পশ্চিমবঙ্গের বাংলা তারিখ প্রকাশের অনুমোদন অপেক্ষমাণ।' : 'এই দিনের বাংলা তারিখ উপলব্ধ নেই।'}</p>}
+      <details class="location" open={!home}>
+        <summary>{city.name} · {regionNames[region]} বদলান</summary>
+        <form method="get" action={fixedCity ? '/panjika/today/' : Astro.url.pathname} class="form-row">
+          <label>শহর <select name="city">{cityNames.map(([id,label]) => <option value={id} selected={id === city.id}>{label}</option>)}</select></label>
+          <label>বর্ষপঞ্জি <select name="region"><option value="west-bengal" selected={region === 'west-bengal'}>পশ্চিমবঙ্গ</option><option value="bangladesh" selected={region === 'bangladesh'}>বাংলাদেশ</option></select></label>
+          {home && requestedMonth && <input type="hidden" name="month" value={displayMonth} />}
+          {!home && !civilOnly && <label>নির্দিষ্ট তারিখ (ঐচ্ছিক)<input type="date" name="date" value={requestedDate === date ? date : undefined} min="2019-10-16" max="2099-12-31" /></label>}
+          <button class="button">দেখুন</button>
+        </form>
+      </details>
       {!home && !civilOnly && <nav class="actions" aria-label="পঞ্জিকার দিন বদলান">
         {date > '2019-10-16' && <a href={dateLink(-1)}>আগের দিন</a>}
+        <a href={`/panjika/today/?${query}`}>আজ</a>
         {date < '2099-12-31' && <a href={dateLink(1)}>পরের দিন</a>}
       </nav>}
     </div>
+    <div class="summary">
+      <div class="section-head">
+        <h2>দৈনিক পঞ্জিকা</h2>
+        <span class:list={['badge', {verified: daily}]}>{daily ? '✓ যাচাইকৃত' : 'প্রকাশ অপেক্ষমাণ'}</span>
+      </div>
+      {daily ? <>
+        <dl class="solar">
+          <div><Icon name="rise" /><dt>সূর্যোদয়</dt><dd>{bn(daily.value.sunrise)}</dd></div>
+          <div><Icon name="set" /><dt>সূর্যাস্ত</dt><dd>{bn(daily.value.sunset)}</dd></div>
+        </dl>
+        {tithi && <dl class="lunar">
+          <dt>সূর্যোদয়ের তিথি</dt><dd>{pakshaName(tithi.paksha)} · {tithiLabel}</dd>
+          <dt>তিথির শেষ</dt><dd><time datetime={tithi.endsAt}>{tithiEndLabel}</time></dd>
+        </dl>}
+      </> : <p class="notice">{city.id !== 'kolkata' || region !== 'west-bengal'
+        ? 'এই শহর ও বর্ষপঞ্জির জন্য স্থানীয় তিথি ও সূর্যোদয়ের তথ্য প্রকাশিত হয়নি।'
+        : ['2026-12-09','2027-01-31','2027-08-05'].includes(date)
+          ? 'সূর্যোদয়ের তিথি নিয়ে অমিল থাকায় এই দিনের পঞ্জিকা প্রকাশ করা হয়নি।'
+          : 'এই দিনের পঞ্জিকার তথ্য যাচাই করা হচ্ছে।'}</p>}
+      {elements && <dl class="elements">{([
+          ['নক্ষত্র', elements.value.nakshatra],
+          ['যোগ', elements.value.yoga],
+          ['করণ', elements.value.karana],
+        ] as const).map(([label,event]) => <div>
+          <dt>সূর্যোদয়ের {label}</dt><dd>{event.label}<small>শেষ <time datetime={event.endsAt}>{bengaliTimeLabel(new Date(event.endsAt), city.timezone)}</time></small></dd>
+        </div>)}</dl>}
+      <details class="provenance">
+        <summary>গণনাপদ্ধতি ও তথ্যসূত্র</summary>
+        {elements ? <p>লাহিড়ী অয়নাংশভিত্তিক দৃক্‌ গণনা · <a href={elements.evidence.source}>রাষ্ট্রীয় পঞ্চাঙ্গে যাচাইকৃত</a> · {gregorianLabel(elements.evidence.checked)}। শুভ সময় বাছাইয়ে এসবের ব্যবহার প্রথাগত বিশ্বাসের অংশ।</p> : daily && <p>নক্ষত্র, যোগ ও করণের যাচাই চলছে।</p>}
+        {daily && <p>সংক্রান্তির সময় যাচাই চলছে।</p>}
+      <dl><dt>স্থান</dt><dd>{city.name}</dd>
+        <dt>বর্ষপঞ্জি</dt><dd>{methods[region]}</dd><dt>পঞ্জিকার পদ্ধতি</dt><dd>{daily ? (daily.method.endsWith('-v2') ? 'সূর্যোদয়ভিত্তিক দৃক্‌ গণনা · সংস্করণ ২' : 'সূর্যোদয়ভিত্তিক দৃক্‌ গণনা · সংস্করণ ১') : 'দৃক্‌ গণনা · যাচাই অপেক্ষমাণ'}</dd>
+        <dt>তথ্যসূত্র</dt><dd><a href={daily?.evidence?.source ?? "/sources/"}>{daily ? 'রাষ্ট্রীয় পঞ্চাঙ্গ' : 'তথ্যসূত্র দেখুন'}</a>
+        {daily?.evidence?.horizonSource && <> · <a href={daily.evidence.horizonSource}>উদয় ও অস্তের সারণি</a></>}</dd>
+        <dt>যাচাইয়ের অবস্থা</dt><dd>{daily ? (tithi ? "সূর্যোদয়, সূর্যাস্ত ও সূর্যোদয়ের তিথি যাচাইকৃত" : "সূর্যোদয় ও সূর্যাস্ত যাচাইকৃত") : "যাচাই সম্পূর্ণ হয়নি"}</dd><dt>শেষ যাচাই</dt><dd>{daily?.evidence ? gregorianLabel(daily.evidence.checked) : "প্রযোজ্য নয়"}</dd>
+        {result && <><dt>নাগরিক বর্ষপঞ্জির সূত্র</dt><dd><a href={calendarEvidence.bangladesh.source}>সংশোধনের নিয়ম</a></dd><dt>সূত্র পর্যালোচনা</dt><dd>{gregorianLabel(calendarEvidence.bangladesh.checked)}</dd></>}
+      </dl>
+      </details>
+      {!home && <nav class="daily-links" aria-label="পঞ্জিকার লিংক"><a href={`/panjika/${tomorrow ? 'today' : 'tomorrow'}/?${query}`}>{tomorrow ? 'আজকের পঞ্জিকা' : 'আগামীকালের পঞ্জিকা'}</a>
+        <a href="/calendar/">অন্য মাস</a>
+        <a href="/corrections/">সংশোধন জানান</a></nav>}
+    </div>
   </section>
   {home && <>
-    <section class="section"><div class="section-head"><h2>দরকারি সরঞ্জাম</h2></div>
-      <div class="grid">
-        <a class="card" href="/tools/date-converter/"><h3>তারিখ রূপান্তর</h3><p class="muted">বাংলা ও গ্রেগরিয়ান তারিখের মধ্যে রূপান্তর করুন।</p></a>
-        <a class="card" href="/calendar/"><h3>বার্ষিক ক্যালেন্ডার</h3><p class="muted">মাস ও বছর ধরে দিন খুঁজুন।</p></a>
-        <a class="card" href="/festivals/"><h3>পূজা ও উৎসব</h3><p class="muted">আঞ্চলিক রীতি ও যাচাইয়ের অবস্থা দেখুন।</p></a>
-      </div>
+    <nav class="quick" aria-label="দরকারি সরঞ্জাম">
+      {shortcuts.map(([icon,label,href]) => <a href={href} download={icon === 'download'}><Icon name={icon} />{label}</a>)}
+    </nav>
+    <div class="home-columns">
+      <section class="card" id="month">
+        <div class="section-head">
+          <h2>মাসিক ক্যালেন্ডার</h2>
+          <nav class="month-nav" aria-label="মাস বদলান">
+            {inCalendar && displayMonth > `${years[0]}-01` && <a aria-label="আগের মাস" href={`/?${query}&month=${shiftMonth(-1)}#month`}>←</a>}
+            <a href={`/?${query}#month`}>এই মাস</a>
+            {inCalendar && displayMonth < `${years.at(-1)}-12` && <a aria-label="পরের মাস" href={`/?${query}&month=${shiftMonth(1)}#month`}>→</a>}
+          </nav>
+        </div>
+        {!inCalendar && <p class="notice">এই মাসটি প্রকাশিত বার্ষিক ক্যালেন্ডারের বাইরে।</p>}
+        <Month {year} {month} {region} today={date} city={city.id} timezone={city.timezone} />
+        <a class="text-link" href="/calendar/">সব বছর ও মাস দেখুন →</a>
+      </section>
+      <aside>
+        <section class="card upcoming">
+          <div class="eyebrow"><Icon name="flower" />পশ্চিমবঙ্গ</div>
+          <h2>আসন্ন উৎসব</h2>
+          <p class="muted">শুধু যাচাইকৃত দিন · পূর্ণ তালিকা নয়</p>
+          {upcoming.length ? <ul>{upcoming.map(festival => {
+            const days = dayNumber(festival.date) - dayNumber(kolkataToday);
+            return <li><a href={`/festivals/${festival.slug}/2027/`}>
+              <time datetime={festival.date}>{gregorianLabel(festival.date)}</time>
+              <strong>{festival.title}</strong>
+              <span>{days ? `আর ${bn(days)} দিন` : 'আজ'}</span>
+            </a></li>;
+          })}</ul> : <p>সামনের কোনো উৎসবের তারিখ এখনও যাচাই করা হয়নি।</p>}
+          <a class="text-link" href="/holidays/2027/">যাচাইকৃত তালিকা ও ক্যালেন্ডার ফাইল →</a>
+        </section>
+        {nextMonths.length > 0 && <section class="card section">
+          <h2>বাংলাদেশের আগামী মাস</h2>
+          <p class="muted">সংশোধিত নাগরিক বর্ষপঞ্জি</p>
+          <ul class="festival-list">{nextMonths.map(({ iso, label, href }) => <li>
+            {href ? <a href={href}>{label}</a> : <span>{label}</span>}
+            <time datetime={iso}>{gregorianLabel(iso)}</time>
+          </li>)}</ul>
+        </section>}
+        <nav class="year-links" aria-label="বার্ষিক ক্যালেন্ডার">{years.map(year => <a class="pill" href={`/calendar/${year}/`}>{bn(year)}</a>)}</nav>
+      </aside>
+    </div>
+    <section class="section reading">
+      <h2>দুই অঞ্চলের বাংলা তারিখ</h2>
+      {civilLabel && <p>{homeAnswer(city.name, civilLabel)}</p>}
+      <nav><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন জানান</a><a href="/muhurat/marriage/2027/">বিয়ের দিনের যাচাই</a></nav>
     </section>
-    <section class="section card" id="month">
-      <div class="section-head"><h2>মাসিক ক্যালেন্ডার</h2><a href="/calendar/">অন্য মাস দেখুন</a></div>
-      <nav class="actions" aria-label="মাস বদলান">
-        {displayMonth > '2026-01' && <a class="pill" href={`/?${query}&month=${shiftMonth(-1)}#month`}>আগের মাস</a>}
-        {displayMonth < '2099-12' && <a class="pill" href={`/?${query}&month=${shiftMonth(1)}#month`}>পরের মাস</a>}
-      </nav>
-      <Month {year} {month} {region} today={date} />
-    </section>
-    <section class="section grid">
-      <div class="card"><h2>পশ্চিমবঙ্গের আসন্ন উৎসব</h2>
-        {upcoming.length ? <ul class="festival-list">{upcoming.map(festival => <li><a href={`/festivals/${festival.slug}/2027/`}>{festival.title}</a><time datetime={festival.date}>{gregorianLabel(festival.date)}</time></li>)}</ul>
-          : <p>সামনের কোনো উৎসবের তারিখ এখনও যাচাই করা হয়নি।</p>}
-        <a href="/festivals/2027/">২০২৭-এর উৎসব</a>
-        <a href="/holidays/2027/">২০২৭-এর যাচাইকৃত তালিকা</a>
-      </div>
-      <div class="card"><h2>বিয়ের শুভ দিন</h2><p>শুভ সময় নির্ধারণ একটি প্রথাগত বিশ্বাস। কলকাতার জন্য বিয়ের কোনো দিনক্ষণ এখনও যাচাই করা হয়নি।</p><a href="/muhurat/marriage/2027/">যাচাইয়ের অবস্থা</a></div>
-      <div class="card"><h2>ক্যালেন্ডার বর্ষ</h2><nav class="year-links">{years.map(year => <a href={`/calendar/${year}/`}>{bn(year)}</a>)}<a href="/calendar/bengali-year/1433/">১৪৩৩</a><a href="/calendar/bengali-year/1434/">১৪৩৪</a></nav></div>
-    </section>
-    <section class="section card"><h2>গণনাপদ্ধতি ও তথ্যসূত্র</h2><p>বাংলাদেশের নাগরিক বর্ষপঞ্জি ও পশ্চিমবঙ্গের সৌর বর্ষপঞ্জি ভিন্ন নিয়মে চলে। ধর্মীয় দিন নির্ধারণে স্থান ও পালনরীতিও গুরুত্বপূর্ণ।</p><nav><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a></nav></section>
   </>}
 </Layout>

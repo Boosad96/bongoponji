@@ -52,7 +52,7 @@ export default {
     check(publisher?.email === 'hello@bongoponji.com' && publisher?.contactPoint?.email === 'hello@bongoponji.com', 'public contact should be the domain mailbox');
     check(publisher?.name === 'Bongoponji' && publisher?.alternateName === 'বঙ্গপঞ্জি', 'organization should keep both names');
     check(publisher?.sameAs?.length === 3 && !publisher.sameAs.some(url => /x\.com|twitter\.com/.test(url)), 'organization should not add an X profile');
-    check(!Object.hasOwn(publisher, 'logo'), 'organization should omit logo until logo.png exists');
+    check(publisher.logo === new URL('/logo.png', website.url).href, 'organization should reference the packaged logo');
     check(homeHtml.includes('বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি অনুসরণ করে'), 'homepage should answer with the published civil tradition');
     check(!homeHtml.includes('gmail.com'), 'homepage should not publish the old mailbox');
     const dated = await request('/panjika/today/?city=kolkata&date=2026-12-02');

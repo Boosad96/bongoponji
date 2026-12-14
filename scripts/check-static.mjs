@@ -151,7 +151,10 @@ const disclaimer = await readFile(join(root, 'disclaimer/index.html'), 'utf8');
 assert.ok(disclaimer.includes('দাবিত্যাগ') && disclaimer.includes('content="index,follow"') !== preview);
 function dayCell(html, iso) {
   const match = html.match(new RegExp(`<td>\\s*<time datetime="${iso}">[\\s\\S]*?</td>`));
-  return match?.[0] ?? '';
+  assert.ok(match, `Missing day cell for ${iso}`);
+  // The compact grid and the accessible list share the same civil date.
+  const record = html.match(new RegExp(`<li class="day-verified" data-date="${iso}">[\\s\\S]*?</li>`));
+  return match[0] + (record?.[0] ?? '');
 }
 const count = (html, word) => html.split(word).length - 1;
 const november = await readFile(join(root, 'calendar/2026/november/index.html'), 'utf8');
@@ -159,6 +162,16 @@ const december = await readFile(join(root, 'calendar/2026/december/index.html'),
 const september = await readFile(join(root, 'calendar/2026/september/index.html'), 'utf8');
 const year2027 = await readFile(join(root, 'calendar/2027/index.html'), 'utf8');
 const hub = await readFile(join(root, 'calendar/index.html'), 'utf8');
+// Every approved Kolkata date must survive in the readable, server-rendered list.
+const daily = JSON.parse(await readFile(new URL('../src/data/daily.v1.json', import.meta.url), 'utf8'));
+const approvedDays = daily.records.filter(row => row.status === 'VERIFIED' && row.location === 'kolkata'
+  && row.region === 'west-bengal' && row.value?.tithi).map(row => row.date).sort();
+const listedDays = html => [...html.matchAll(/<li class="day-verified" data-date="([^"]+)">/g)].map(match => match[1]).sort();
+assert.deepEqual(listedDays(hub), approvedDays);
+assert.deepEqual(listedDays(year2027), approvedDays.filter(date => date.startsWith('2027-')));
+for (const date of ['2026-12-09', '2027-01-31', '2027-08-05']) {
+  assert.ok(!listedDays(hub).includes(date), `Conflict date ${date} must stay withheld`);
+}
 const april = await readFile(join(root, 'calendar/2027/april/index.html'), 'utf8');
 assert.ok(dayCell(november, '2026-11-29').includes('তিথি') && dayCell(november, '2026-11-29').includes('নক্ষত্র') && dayCell(november, '2026-11-29').includes('পুষ্যা') && dayCell(november, '2026-11-29').includes('ষষ্ঠী'), '29 November must render its verified panchang');
 assert.ok(!dayCell(november, '2026-11-26').includes('তিথি'), '26 November stays outside the gate');

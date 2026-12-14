@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+---
+<nav class="calendar-controls" aria-label="ক্যালেন্ডারের সরঞ্জাম">
+  <a href="/panjika/today/">আজকের পঞ্জিকা</a>
+  <a hidden data-current-month>চলতি মাস</a>
+  <button type="button" class="button enhanced" data-print><Icon name="download" />প্রিন্ট বা PDF</button>
+</nav>
+<script>
+  import { localDate } from '../lib/dates';
+  import { gregorianSlugs, years } from '../lib/site';
+  const [year, month] = localDate(new Date(), 'Asia/Dhaka').split('-').map(Number);
+  const link = document.querySelector<HTMLAnchorElement>('[data-current-month]');
+  if (link && years.includes(year)) {
+    link.href = '/calendar/' + year + '/' + gregorianSlugs[month - 1] + '/';
+    link.hidden = false;
+  }
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>

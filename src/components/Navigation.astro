@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { pages } from '../lib/routes';
+const links = [
+  ['/','প্রচ্ছদ'], ['/panjika/today/','পঞ্জিকা'], ['/calendar/','ক্যালেন্ডার'],
+  ['/festivals/','উৎসব'], ['/tools/date-converter/','তারিখ রূপান্তর'],
+];
+const tools = [
+  ['/panjika/tomorrow/','আগামীকালের পঞ্জিকা'], ['/tools/bengali-birthday/','বাংলা জন্মদিন'],
+  ['/tools/age-calculator/','বয়স গণনা'], ['/methodology/','গণনাপদ্ধতি'],
+];
+const destinations = [
+  ...links.map(([path, title]) => [path, path === '/panjika/today/' ? 'আজকের পঞ্জিকা' : title]), ...tools,
+  ...pages.filter(page => !page.noindex).map(page => ['/' + page.slug + '/', page.title]),
+].filter(([href],i,list) => list.findIndex(item => item[0] === href) === i);
+---
+<header class="top"><div class="wrap header-inner">
+  <a class="brand" href="/"><img src="/favicon.svg" width="40" height="40" alt="" />বঙ্গপঞ্জি</a>
+  <nav class="primary" aria-label="প্রধান মেনু">{links.map(([href,label]) =>
+    <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}</nav>
+  <div class="controls">
+    <button class="icon-button search-trigger enhanced" data-open="finder" aria-label="খুঁজুন"><Icon name="search" /><span>খুঁজুন</span></button>
+    <button class="icon-button theme enhanced" id="theme" aria-label="আলো বা অন্ধকার রং বদলান"><Icon name="moon" /><Icon name="sun" /></button>
+    <details class="mobile-menu">
+      <summary class="icon-button" aria-label="মেনু"><Icon name="menu" /></summary>
+      <nav aria-label="সব পাতা">{[...links,...tools].map(([href,label]) => <a href={href}>{label}</a>)}</nav>
+    </details>
+  </div>
+</div></header>
+<dialog id="finder" aria-labelledby="finder-title">
+  <div class="section-head">
+    <h2 id="finder-title">বঙ্গপঞ্জিতে খুঁজুন</h2>
+    <form method="dialog"><button class="icon-button" aria-label="বন্ধ করুন"><Icon name="close" /></button></form>
+  </div>
+  <label>পাতার নাম বা বছর<input type="search" autofocus placeholder="যেমন ২০২৭, বৈশাখ বা জন্মদিন" /></label>
+  <p role="status"></p>
+  <ul></ul>
+  <script is:inline type="application/json" set:html={JSON.stringify(destinations).replaceAll('<', '\\u003c')} />
+</dialog>
+<script>
+  import { ascii } from '../lib/dates';
+  const finder = document.querySelector<HTMLDialogElement>('#finder')!;
+  const input = finder.querySelector('input')!;
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu')!;
+  const destinations: [string, string][] = JSON.parse(finder.querySelector('script')!.textContent!);
+  function filter() {
+    const terms = ascii(input.value.normalize('NFC').trim()).split(/\s+/);
+    const results = finder.querySelector('ul')!;
+    results.replaceChildren();
+    results.scrollTop = 0;
+    let count = 0;
+    for (const [href, label] of destinations) {
+      const key = ascii(label.normalize('NFC'));
+      if (!terms.every(term => key.includes(term))) continue;
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      const item = document.createElement('li');
+      item.append(link);
+      results.append(item);
+      if (++count === 12) break;
+    }
+    finder.querySelector('[role=status]')!.textContent = count ? '' : 'পাতা পাওয়া যায়নি। অন্য নাম বা বছর লিখুন।';
+  }
+  input.addEventListener('input', filter);
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (finder.open) {
+      event.preventDefault();
+      finder.close();
+    } else if (menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')!.focus();
+    }
+  });
+  document.querySelector('[data-open=finder]')?.addEventListener('click', () => {
+    input.value = '';
+    filter();
+    finder.showModal();
+    finder.scrollTop = 0;
+  });
+</script>

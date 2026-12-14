@@ -1,0 +1,44 @@
+---
+interface Props { form: string; id: string }
+const { form, id } = Astro.props;
+---
+<div class="tool-result">
+  <h3>ফলাফল:</h3>
+  <output {id} {form} aria-live="polite"></output>
+  <div class="actions">
+    <button type="button" class="pill" data-copy>কপি করুন</button>
+    <button type="reset" class="pill" form={form}>আবার শুরু করুন</button>
+  </div>
+  <small role="status"></small>
+</div>
+<script>
+  for (const panel of document.querySelectorAll('.tool-result')) {
+    const output = panel.querySelector('output')!;
+    const form = document.getElementById(output.getAttribute('form')!) as HTMLFormElement;
+    const status = panel.querySelector('small')!;
+    const clear = () => { output.textContent = ''; status.textContent = ''; };
+    for (const field of form.querySelectorAll('input[required]')) {
+      if (field instanceof HTMLInputElement) {
+        field.addEventListener('invalid', () => field.setCustomValidity('এই ঘরটি পূরণ করুন।'));
+        field.addEventListener('input', () => field.setCustomValidity(''));
+      }
+    }
+    form.addEventListener('input', clear);
+    form.addEventListener('reset', () => {
+      clear();
+      form.querySelector('input')?.focus();
+    });
+    panel.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(output.textContent ?? '');
+        status.textContent = 'ফলাফল কপি হয়েছে।';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(output);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(range);
+        status.textContent = 'নির্বাচিত ফলাফল কপি করুন।';
+      }
+    });
+  }
+</script>

@@ -57,9 +57,30 @@ The prior live baseline above still applies. The Pages duplicate remains
 unresolved. No authorized GSC/GA4 exports were available. Follow the
 [export guide](docs/v2/GSC_EXPORT_GUIDE.md) privately if supplied later.
 
-**Next session** — Verify the remote Phase A commit and PR head. On owner
-instruction execute Phase B only (§3). Preserve the URL map and evidence
-gates. Do not merge or deploy.
+## Phase B · 2026-12-14
+
+Started from the verified Phase A head `2f53b8ada5955c52ff0be667db36db7ac97225f3`
+on [PR #7](https://github.com/Boosad96/bongoponji/pull/7). Completed §3 B1–B3.
+See the [design system and comparison](docs/v2/DESIGN_SYSTEM.md) and
+[verification record](docs/v2/STATUS.md).
+
+The 320px January grid fell from 2,417px to 397px. Day details remain in
+server-rendered lists. The mobile checks found no undersized targets or
+document overflow in 96 samples. All 32 comparable axe scans were clear.
+All 37 unit and 19 browser tests passed, along with Astro checks, both builds,
+static audits and the packaged Worker test. All 187 inventory rows retained
+their URL, status, redirects and canonical behavior. No data or publication
+gate changes. No merge, deployment or live account changes.
+
+The 2026–2030 month controls retain older direct query support through 2099.
+Homepage markers use city time, civil tables use Dhaka and West Bengal
+festival countdowns use Kolkata. Physical-device and screen-reader checks
+remain open alongside Phase A's public access and analytics limitations.
+
+**Next session** — Check `git status -sb`, `git log -1` and
+`gh pr view 7 --json headRefOid,headRefName,state` against the pushed
+Phase B checkpoint. Wait for explicit owner instruction before Phase C (§4).
+Preserve all three conflict holds and review evidence before any expansion.
 
 ## Hard rules from Master Prompt §1
 

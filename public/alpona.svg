@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-200 -200 400 400" fill="none" stroke="#ffda92" stroke-width="1.4">
+ <defs>
+  <g id="petal">
+   <path d="M0-37Q-39-65 0-116Q39-65 0-37ZM0-47Q-24-69 0-100Q24-69 0-47Z"/>
+   <path d="M0-51Q-10-67 0-87Q10-67 0-51Z" fill="#ffda92"/>
+   <circle cy="-119" r="3"/>
+   <path d="M-25-125Q-18-149 0-169Q18-149 25-125M-17-126Q-9-147 0-151Q9-147 17-126"/>
+   <circle cy="-135" r="4" fill="#ffda92"/>
+   <circle cy="-179" r="3"/>
+   <path transform="rotate(11.25)" d="M0-95Q-10-106 0-119Q10-106 0-95ZM0-141q-12 13 0 29q12-16 0-29" />
+  </g>
+  <g id="quad"><use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(22.5)"/><use xlink:href="#petal" transform="rotate(45)"/><use xlink:href="#petal" transform="rotate(67.5)"/></g>
+ </defs>
+ <circle r="24"/><circle r="32" stroke-width="6" stroke-dasharray="2 3.027"/>
+ <circle r="124"/><circle r="158" stroke-dasharray="1 6" stroke-linecap="round" stroke-width="3"/>
+ <use xlink:href="#quad"/><use xlink:href="#quad" transform="rotate(90)"/><use xlink:href="#quad" transform="rotate(180)"/><use xlink:href="#quad" transform="rotate(270)"/>
+</svg>

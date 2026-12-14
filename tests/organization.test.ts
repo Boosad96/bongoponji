@@ -4,7 +4,7 @@ import { organizationLd, organizationSameAs } from '../src/lib/organization';
 import { indexablePaths } from '../src/lib/routes';
 import { llmsFull } from '../src/lib/llms';
 
-it('completes the organization record without a logo or an X profile', () => {
+it('uses the local organization logo and omits an X profile', () => {
   const organization = organizationLd('https://bongoponji.com');
   expect(organization['@id']).toBe('https://bongoponji.com/#organization');
   expect(organization.name).toBe('Bongoponji');
@@ -20,9 +20,9 @@ it('completes the organization record without a logo or an X profile', () => {
   expect(organization.inLanguage).toBe('bn');
   expect(organization.sameAs).toEqual([...organizationSameAs]);
   expect(organization.sameAs.join(' ')).not.toMatch(/x\.com|twitter\.com/);
-  expect(organization).not.toHaveProperty('logo');
+  expect(organization.logo).toBe('https://bongoponji.com/logo.png');
   expect(organization.email).toBe('hello@bongoponji.com');
-  expect(existsSync(new URL('../public/logo.png', import.meta.url))).toBe(false);
+  expect(existsSync(new URL('../public/logo.png', import.meta.url))).toBe(true);
 });
 
 it('keeps llms files inside the sitemap URL set', () => {
