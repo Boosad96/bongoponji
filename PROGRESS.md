@@ -242,3 +242,9 @@ Completed §4 C1–C3 for the supported scope. Updated the runtime readers, evid
 Extended the existing route finder with Bengali normalization and curated aliases. Added approved static social previews, local PNG sharing, A4 month and year downloads, print layouts and monthly wallpapers. Optional overlays show a labeled subset of verified festivals. No calendar evidence or publication rules changed.
 
 [Phase D status](docs/v2/STATUS.md) records the implementation files and verification. All 46 unit and 29 browser tests, Astro checks, both origin builds and packaged Worker audits passed. All 187 baseline probes retained their URL behavior. Stop at D3 and verify the remote head before the next authorized scope.
+
+## Bongoponji 2.0 Phase D · D4 and D5 only · 14 December 2026
+
+Updated the converter, birthday and age tools with method controls, validation, local PNGs, optional preferences and reminders, anniversaries and a user-selected wedding countdown. The three calculator pages exclude analytics. Conversion and birthday formulas are unchanged. Added verified discovery at `/festivals/#discovery` with Kolkata day, week and month filters, tithi, nakshatra, observances and a countdown to the next matching approved festival.
+
+See [status](docs/v2/STATUS.md) for the file map, privacy limits and checks. All 51 unit and 34 browser tests passed, alongside Astro checks, both builds, static and Worker audits, and 24 packaged accessibility scans. All 187 route probes retained their previous URL behavior. Verify the PR head before the next authorized scope. No merge or deployment.

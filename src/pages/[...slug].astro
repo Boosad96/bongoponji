@@ -1,6 +1,7 @@
 ---
 import { corrections } from '../lib/coverage';
 import Layout from '../components/Layout.astro';
+import Discovery from '../components/Discovery.astro';
 import Month from '../components/Month.astro';
 import Converter from '../components/Converter.astro';
 import Birthday from '../components/Birthday.astro';
@@ -34,7 +35,7 @@ const listItems = page.slug === 'holidays/2027'
   : undefined;
 const card = page.festival && festivalCard(page.festival);
 ---
-<Layout {card} title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
+<Layout privateTool={['birthday','age','converter'].includes(page.kind)} {card} title={page.title} description={page.description} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
   {page.festival ? <header class="festival-banner">
     <span class="badge verified">✓ পশ্চিমবঙ্গ · যাচাইকৃত তারিখ</span>
     <h1>{page.title}</h1>
@@ -68,6 +69,7 @@ const card = page.festival && festivalCard(page.festival);
   </section>}
   {page.slug === 'festivals/durga-puja/2026' && <DurgaPuja2026 />}
   {page.slug === 'festivals' && <section class="section card">
+    <a class="pill" href="#discovery">তিথি, নক্ষত্র ও উৎসব খুঁজুন</a>
     <h2>২০২৬</h2>
     <p>২০২৬ সালের পূজার দিনক্ষণ এখনও প্রকাশিত হয়নি। <a href="/festivals/durga-puja/2026/">দুর্গাপূজা ২০২৬</a> যাচাইয়ের অপেক্ষায়।</p>
     <h2>২০২৭ · পশ্চিমবঙ্গের যাচাইকৃত উৎসব</h2>
@@ -77,6 +79,7 @@ const card = page.festival && festivalCard(page.festival);
     </li>)}</ul>
     <p class="muted">যে উৎসবের দিন এখনও মেলানো হয়নি, তার তারিখ এখানে নেই।</p>
   </section>}
+  {page.slug === 'festivals' && <Discovery />}
   {page.slug === 'festivals/2026' && <section class="section card">
     <h2>দুর্গাপূজা</h2>
     <p>দিনক্ষণ এখনও প্রকাশিত হয়নি। অক্টোবর ২০২৬ কলকাতার যাচাইকৃত দৈনিক পঞ্জিকার আওতায় পড়ে না। <a href="/festivals/durga-puja/2026/">যাচাইয়ের অবস্থা</a></p>
@@ -84,6 +87,7 @@ const card = page.festival && festivalCard(page.festival);
   </section>}
   {page.slug === 'festivals/2027' && <section class="section card">
     <h2>২০২৭ সালের যাচাইকৃত উৎসব · পশ্চিমবঙ্গ</h2>
+    <a href="/festivals/#discovery">তিথি, নক্ষত্র ও উৎসব খুঁজুন</a>
     <ul class="festival-list">{verifiedFestivals.map(festival => <li>
       <a href={`/festivals/${festival.slug}/2027/`}>{festival.title}</a>
       <time datetime={festival.date}>{gregorianLabel(festival.date)}</time>
@@ -101,6 +105,7 @@ const card = page.festival && festivalCard(page.festival);
   </section>}
   {kolkataMonths.length > 0 && <section class="section">
     <h2>কলকাতার যাচাইকৃত দিন</h2>
+    <a href="/festivals/#discovery">তিথি, নক্ষত্র ও উৎসব খুঁজুন</a>
     <p>বিন্দু দেওয়া দিনের তথ্য দেখতে দিনটি বাছুন অথবা মাসের নীচের তালিকা খুলুন।</p>
     <div class="grid">{kolkataMonths.map(({ year, month }) => <div class="card"><Month {year} {month} region="bangladesh" /></div>)}</div>
   </section>}
@@ -117,7 +122,7 @@ const card = page.festival && festivalCard(page.festival);
     </div>;
   })}</div></section>}
   {(page.kind === 'gregorian' || page.kind === 'bengali') && <CalendarNotes mode={page.kind} year={page.year!} month={page.month} />}
-  {page.kind === 'converter' && <><div class="converter-grid"><Converter /></div><p class="actions"><a href="/tools/bengali-birthday/">বাংলা জন্মদিন</a><a href="/tools/age-calculator/">বয়স গণনা</a></p></>}
+  {page.kind === 'converter' && <><Converter /><p class="actions"><a href="/tools/bengali-birthday/">বাংলা জন্মদিন</a><a href="/tools/age-calculator/">বয়স গণনা</a></p></>}
   {['bengali','gregorian','converter'].includes(page.kind) && <p class="section notice">পদ্ধতি · বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি। <a href="/methodology/">নিয়ম দেখুন</a>। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জির প্রকাশ অপেক্ষমাণ।</p>}
   {page.kind === 'converter' && <details><summary>পরিধি ও অধিবর্ষের নিয়ম</summary><p>{answer}</p></details>}
   {['converter','birthday','age'].includes(page.kind) && <noscript>হিসাব করতে ব্রাউজারে জাভাস্ক্রিপ্ট চালু করুন।</noscript>}
@@ -137,6 +142,7 @@ const card = page.festival && festivalCard(page.festival);
   {page.slug === 'privacy' && <section class="section card" aria-label="গোপনীয়তা নীতি">
     <h2>সাইট ব্যবহার ও যোগাযোগ</h2>
     <p>বঙ্গপঞ্জি দেখতে কোনো অ্যাকাউন্ট বা নিবন্ধন লাগে না। তারিখ রূপান্তর ও জন্মদিনের হিসাব আপনার ব্রাউজারেই হয়। এই সরঞ্জামগুলিতে দেওয়া তথ্য বঙ্গপঞ্জি নিজের ডেটাবেসে জমা রাখে না। আমরা ব্যক্তিগত তথ্য বিক্রি করি না। ইমেলে যোগাযোগ করলে আপনার ঠিকানা ও বার্তা উত্তর দেওয়ার জন্য ব্যবহার করা হয়।</p>
+    <p>তারিখ রূপান্তর, বাংলা জন্মদিন ও বয়স গণনার পাতায় অ্যানালিটিক্স চলে না। চাইলে গণনার পদ্ধতি ও পরবর্তী অনুষ্ঠানের স্মারক এই ব্রাউজারে রাখতে ও মুছতে পারেন। জন্মের তারিখ নিজে থেকে সংরক্ষণ করা হয় না। ছবি ও কপি করা তথ্য শেয়ারের আগে দেখে নিন।</p>
     <h2>ব্যবহার-পরিসংখ্যান ও কুকি</h2>
     <p>কোন পাতা কতবার দেখা হয়, তা বোঝার জন্য বঙ্গপঞ্জি গুগল অ্যানালিটিক্স ৪ ব্যবহার করে। আমরা সামগ্রিক ব্যবহার-পরিসংখ্যান দেখি। গুগল অ্যানালিটিক্স ব্যবহার মাপতে কুকি ও ব্রাউজার শনাক্তকারী ব্যবহার করতে পারে। গুগল কীভাবে তথ্য ব্যবহার করে, তা <a href="https://policies.google.com/technologies/partner-sites?hl=bn">গুগলের তথ্য ব্যবহার নীতিতে</a> দেখুন।</p>
     <h2>বিজ্ঞাপন</h2>

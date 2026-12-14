@@ -42,3 +42,9 @@ The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka
 - Search and exports work offline after the page, local scripts and fonts load. Opening an uncached destination requires connectivity. No service worker was added.
 - Direct A4 PDFs preserve Bengali shaping as an image. Use the adjacent HTML calendar for selectable text and screen readers. Web Share and clipboard support vary by device. Downloads, clean links and manual copying remain available. Physical printers and native share destinations have not been tested.
 - Public dated artwork covers only approved Kolkata days and West Bengal festivals. Gated daily selections can share civil dates only. Optional festival marks are a partial list. All Phase C evidence and redistribution limits remain in force.
+
+## Bongoponji 2.0 Phase D · D4 and D5 only · 14 December 2026
+
+- Calculator page views are excluded from GA4. Copying a result can place dates on the user's clipboard. Review local PNGs before sharing. Birthday and anniversary cards show completed years and days remaining, which may still be personal.
+- Reminders display when opening a personal calculator on the same browser. Each type stores one future occurrence on request. There are no background alerts, automatic annual renewals or sync. Clearing site data removes preferences and reminders. Storage restrictions do not block calculation.
+- Discovery shows 88 verified Kolkata sunrise days and three approved West Bengal festivals. Gaps and conflict holds remain. Empty results cannot establish that no tithi or festival occurred. Sunrise labels cannot establish ritual dates, fasting rules or exact astronomical transitions.

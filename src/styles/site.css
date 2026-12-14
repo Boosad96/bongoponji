@@ -328,3 +328,17 @@ dt { font-weight:600 }
   body:has(> #print-sheet) { margin:0; padding:0; display:block; background:white }
   #print-sheet { page:calendar; display:block; width:209mm; height:auto; print-color-adjust:exact }
 }
+
+.check-line { display:flex; gap:.65rem; align-items:center; min-height:48px; cursor:pointer }
+.check-line input { flex:none; width:1.35rem; accent-color:var(--brand) }
+.birthday-tool .form-row label, .converter-grid .form-row label { flex:1 1 12rem; min-width:0 }
+.birthday-tool .form-row :is(input,select), .converter-grid .form-row :is(input,select) { width:100% }
+.tool-result small { display:block; margin-top:.5rem }
+
+#discovery { scroll-margin-top:5rem }
+.discovery-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.9rem; align-items:end; margin-top:1rem }
+.discovery-fields :is(input,select) { width:100% }
+#discover-count { font-weight:700 }
+#discover-days li { display:grid; gap:.15rem .8rem; align-items:center; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); border-top:1px solid var(--line); padding-block:.55rem }
+#discover-days a { justify-self:start; font-weight:650 }
+#discover-days [data-event] { color:var(--green) }

@@ -1,3 +1,31 @@
+# Phase D checkpoint · D4 and D5 only · 14 December 2026 UTC
+
+Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `d555374ad4b02260e44dbf77f86f6e4ff4f1fec6`.
+
+## D4 · Civil and personal tools
+
+- The existing converter and birthday components already used the Bangladesh rules and had copy and reset controls. `Converter.astro`, `Birthday.astro` and `lib/personal.ts` add method selection, validation, anniversary and wedding calculations. Civil conversion still covers 16 October 2019 through 31 December 2099. Earlier births receive an explicit Gregorian-only explanation. West Bengal solar conversion stays gated.
+- Full years and anniversary countdowns use Dhaka dates. The existing civil policy maps 30 Falgun to 29 Falgun in ordinary years. The existing Gregorian age comparison places the anniversary of 29 February on 1 March in ordinary years. Wedding dates are user selections with no religious recommendation.
+- `ToolResult.astro`, `lib/tool-result.ts`, `ShareCard.astro` and `lib/card-canvas.ts` reuse the existing local Bengali renderer. Calculator PNGs download locally with a generic filename. Birthday and anniversary images omit the original date in both calendars. Results and actions clear on changes or reset. Only valid results can be copied or exported.
+- `Layout.astro` and the slug template omit analytics and set no-referrer on the three calculator pages. The personal date input is unnamed. Dialog forms do not submit to a server. No birth date in local storage, analytics, query parameters or public artwork. Method persistence and one future reminder per type require explicit choices. Users can uncheck the method preference and delete reminders. Storage denial leaves calculations available. The privacy page explains these changes.
+
+## D5 · Verified discovery
+
+- `Discovery.astro` extends the festivals hub with an HTML list built from `verifiedKolkataDays()` and `verifiedFestivals`. The script filters those rows without downloading the source dataset. `lib/discovery.ts` handles the selected day, Monday–Sunday week or month. Tithi, nakshatra and festival filters intersect. The next matching approved festival countdown uses Kolkata civil days. Past, incomplete and held dates do not generate new events.
+- Calendar and festival links, `lib/search.ts` aliases and `site.css` make the tool discoverable. The incomplete list explains the difference between sunrise tithi, astronomical phase transitions and independently approved observances. No inference of fasts or ritual times. No change to conversion code, the verified readers, evidence, release guard, dependencies or routes.
+
+## Verification
+
+- `npm test` passed 51 tests. `npm run check` returned zero diagnostics across 106 files. `tests/personal.test.ts` covers numerals, impossible and future inputs, leap days, coverage, privacy and period boundaries.
+- `npm run test:e2e -- --config node_modules/bongoponji-cloud.config.mjs --workers=1` passed 34 tests in local Chromium. `tests/browser/personal.spec.ts` checks offline PNGs, blocked storage, opt-in and deletion, civil-only gates, resets, exact public listings without JavaScript and empty or held results.
+- `node scripts/verify-builds.mjs` passed both release-guarded builds, static audits and packaged Worker checks. `scripts/check-static.mjs` verifies the calculator privacy exclusions, exact daily dates and approved festival links. The two builds checked 142 static pages each, with 0 and 125 sitemap URLs.
+- All 187 Phase A inventory probes matched for HTTP status, redirects, canonicals, robots and sitemap eligibility. The only GA4 loader differences were the three calculator exclusions above.
+- Packaged checks at 320, 390 and 1440px in light and dark mode covered the three calculators and filtered discovery. All 24 automated axe-core WCAG 2.0/2.1 A and AA scans were clear, with no document overflow. No external calculator requests were observed. Physical-device and assistive technology checks remain open.
+
+Stop at D5. Verify the remote head before starting any separately authorized work. No merge, deployment or account changes.
+
+---
+
 # Phase D checkpoint · D1–D3 only · 14 December 2026 UTC
 
 Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `c2495b090a6604d9801956224ac50056f6ac3051`.

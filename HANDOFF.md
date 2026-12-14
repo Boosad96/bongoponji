@@ -120,9 +120,30 @@ static audits and packaged Worker checks passed. All 187 baseline routes
 retained status, redirects, canonicals and indexing behavior. No merge,
 deployment or account changes.
 
+## Phase D · D4 and D5 only · 2026-12-14
+
+Started from verified [PR #7](https://github.com/Boosad96/bongoponji/pull/7)
+head `d555374ad4b02260e44dbf77f86f6e4ff4f1fec6`. See the
+[implementation and verification record](docs/v2/STATUS.md).
+
+- D4 keeps the existing civil conversion and birthday formulas. The converter,
+  birthday and age pages exclude analytics and use browser-only calculations,
+  copying and PNG generation. No birth date enters a link, reminder or
+  analytics request. Only the selected method and the next scheduled date
+  for each event type can be saved, by explicit choice. Reminders are visible
+  in the two personal calculators. No notifications or sync.
+- D5 adds `/festivals/#discovery` with Kolkata sunrise observations and
+  separately approved West Bengal festivals. Filters and the Kolkata-local
+  countdown use published records only. The 88 days, three festivals,
+  all three conflict holds and source reuse restrictions are unchanged.
+  No new ritual dates, astronomical calculations or source approvals.
+
+All 51 unit and 34 browser tests passed, along with Astro checks, both
+static builds and packaged Worker audits. No merge or deployment.
+
 **Next session** — Check `git status -sb`, `git log -1` and
-`gh pr view 7 --json headRefOid,headRefName,state` before editing.
-Stop at D3 until the owner authorizes more work. D4 onward remains open.
+`gh pr view 7 --json headRefOid,headRefName,state` against this checkpoint.
+Stop at D5 pending explicit instructions. D6 onward remains open.
 
 ## Hard rules from Master Prompt §1
 

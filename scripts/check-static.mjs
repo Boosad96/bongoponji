@@ -100,6 +100,11 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   assert.ok(title && !titles.has(title),`Missing or duplicate title in ${file}`);
   titles.add(title);
   const path = `/${file.slice(0,-10)}`;
+  if (['/tools/age-calculator/', '/tools/bengali-birthday/', '/tools/date-converter/'].includes(path)) {
+    assert.doesNotMatch(html, /googletagmanager|google-analytics|dataLayer|<script[^>]+src="https?:/i, path);
+    assert.ok(html.includes('name="referrer" content="no-referrer"'), path);
+    assert.doesNotMatch(html, /<form(?![^>]*method="dialog")/i, path);
+  }
   const structuredData = schemaBlocks(html);
   assert.ok(!structuredData.some(hasEventType), `${file} must not emit Event markup`);
   assert.ok(structuredData.every(block => block['@context'] === 'https://schema.org'));
@@ -213,6 +218,11 @@ const approvedDays = daily.records.filter(row => row.status === 'VERIFIED' && ro
   && row.region === 'west-bengal' && row.value?.tithi).map(row => row.date).sort();
 const listedDays = html => [...html.matchAll(/<li class="day-verified" data-date="([^"]+)">/g)].map(match => match[1]).sort();
 assert.deepEqual(listedDays(hub), approvedDays);
+const discovery = await readFile(join(root, 'festivals/index.html'), 'utf8');
+assert.deepEqual([...discovery.matchAll(/data-iso="([^"]+)"/g)].map(m => m[1]), approvedDays);
+const discovered = [...discovery.matchAll(/<li data-iso="([^"]+)"[^>]*>(.*?)<\/li>/gs)]
+  .flatMap(([, date, row]) => [...row.matchAll(/data-event="([^"]+)"/g)].map(([,slug]) => [`/festivals/${slug}/2027/`, date]));
+assert.deepEqual(discovered.sort(), [...verifiedFestivalDates].sort());
 const dayAssets = daily.records.filter(row => approvedDays.includes(row.date) && row.location === 'kolkata')
   .map(row => `v1-${row.date}-${row.method.split('-').at(-1)}.jpg`);
 assert.deepEqual(cards.sort(), [...dayAssets, ...festivalAssets].sort());
