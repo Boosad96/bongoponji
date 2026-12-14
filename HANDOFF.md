@@ -37,8 +37,29 @@ GitHub before the next phase. Never push to `main`, merge or deploy.
 | G · §8 | Test functionality, accessibility, security and performance. Record release gate results. |
 | H · §9 | Deliver the final evidence, unresolved work and owner-only release and rollback steps. |
 
-**Next session** — Verify the Phase 0 branch and PR on GitHub. Resume Phase A
-only with both prompts and this handoff. Do not repeat the baseline from scratch.
+## Phase A · 2026-12-14
+
+Verified [PR #7](https://github.com/Boosad96/bongoponji/pull/7) was open at
+`38e07a6a5668bd140e3ad8340b7f448e665c2d46` before auditing. See
+[status](docs/v2/STATUS.md), [baseline](docs/v2/BASELINE_AUDIT.md) and
+[URL preservation map](docs/v2/ROUTE_INVENTORY.csv). This checkpoint adds
+audit evidence and updates documentation only.
+
+Both local builds passed their static checks. All 125 sitemap paths returned
+200 locally with matching apex canonicals. The local preview had an empty
+sitemap and no indexable HTML in the sample. All 37 unit and 11 browser
+tests passed, as did Astro checks and the packaged Worker test. Keep the
+108 screenshots and both Lighthouse sets for comparison. Prioritize the
+dense calendar grid, small controls and links distinguished only by color.
+
+Fresh public and competitor checks were blocked by proxy CONNECT 403.
+The prior live baseline above still applies. The Pages duplicate remains
+unresolved. No authorized GSC/GA4 exports were available. Follow the
+[export guide](docs/v2/GSC_EXPORT_GUIDE.md) privately if supplied later.
+
+**Next session** — Verify the remote Phase A commit and PR head. On owner
+instruction execute Phase B only (§3). Preserve the URL map and evidence
+gates. Do not merge or deploy.
 
 ## Hard rules from Master Prompt §1
 

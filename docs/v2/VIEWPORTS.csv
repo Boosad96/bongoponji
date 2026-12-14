@@ -1,0 +1,97 @@
+screenshot,path,overflow_px,font,active_animations,targets,below44,axe
+screenshots/home-light-320.jpg,/,0,Noto Sans Bengali Variable,0,48,39,NOT RUN
+screenshots/home-light-360.jpg,/,0,Noto Sans Bengali Variable,0,48,41,NOT RUN
+screenshots/home-light-390.jpg,/,0,Noto Sans Bengali Variable,0,48,40,no violations
+screenshots/home-light-768.jpg,/,0,Noto Sans Bengali Variable,0,48,40,NOT RUN
+screenshots/home-light-1024.jpg,/,0,Noto Sans Bengali Variable,0,48,40,NOT RUN
+screenshots/home-light-1440.jpg,/,0,Noto Sans Bengali Variable,0,48,41,no violations
+screenshots/daily-light-320.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,25,NOT RUN
+screenshots/daily-light-360.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,26,NOT RUN
+screenshots/daily-light-390.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,25,no violations
+screenshots/daily-light-768.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,26,NOT RUN
+screenshots/daily-light-1024.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,26,NOT RUN
+screenshots/daily-light-1440.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,26,no violations
+screenshots/year-light-320.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,49,NOT RUN
+screenshots/year-light-360.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,48,NOT RUN
+screenshots/year-light-390.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,48,link-in-text-block serious 2
+screenshots/year-light-768.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,48,NOT RUN
+screenshots/year-light-1024.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,49,NOT RUN
+screenshots/year-light-1440.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,49,link-in-text-block serious 2
+screenshots/month-light-320.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,30,NOT RUN
+screenshots/month-light-360.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,29,NOT RUN
+screenshots/month-light-390.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,29,link-in-text-block serious 2
+screenshots/month-light-768.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,29,NOT RUN
+screenshots/month-light-1024.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,30,NOT RUN
+screenshots/month-light-1440.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,30,link-in-text-block serious 2
+screenshots/converter-light-320.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,NOT RUN
+screenshots/converter-light-360.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,NOT RUN
+screenshots/converter-light-390.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,link-in-text-block serious 1
+screenshots/converter-light-768.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,NOT RUN
+screenshots/converter-light-1024.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,NOT RUN
+screenshots/converter-light-1440.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,link-in-text-block serious 1
+screenshots/birthday-light-320.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,NOT RUN
+screenshots/birthday-light-360.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,NOT RUN
+screenshots/birthday-light-390.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,no violations
+screenshots/birthday-light-768.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,NOT RUN
+screenshots/birthday-light-1024.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,NOT RUN
+screenshots/birthday-light-1440.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,no violations
+screenshots/festival-light-320.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,NOT RUN
+screenshots/festival-light-360.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,NOT RUN
+screenshots/festival-light-390.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,no violations
+screenshots/festival-light-768.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,NOT RUN
+screenshots/festival-light-1024.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,NOT RUN
+screenshots/festival-light-1440.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,no violations
+screenshots/held-light-320.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,NOT RUN
+screenshots/held-light-360.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,NOT RUN
+screenshots/held-light-390.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,no violations
+screenshots/held-light-768.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,NOT RUN
+screenshots/held-light-1024.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,NOT RUN
+screenshots/held-light-1440.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,no violations
+screenshots/home-dark-320.jpg,/,0,Noto Sans Bengali Variable,0,48,39,NOT RUN
+screenshots/home-dark-360.jpg,/,0,Noto Sans Bengali Variable,0,48,41,NOT RUN
+screenshots/home-dark-390.jpg,/,0,Noto Sans Bengali Variable,0,48,40,no violations
+screenshots/home-dark-768.jpg,/,0,Noto Sans Bengali Variable,0,48,40,NOT RUN
+screenshots/home-dark-1024.jpg,/,0,Noto Sans Bengali Variable,0,48,40,NOT RUN
+screenshots/home-dark-1440.jpg,/,0,Noto Sans Bengali Variable,0,48,41,no violations
+screenshots/daily-dark-320.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,25,NOT RUN
+screenshots/daily-dark-360.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,26,NOT RUN
+screenshots/daily-dark-390.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,25,no violations
+screenshots/daily-dark-768.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,26,NOT RUN
+screenshots/daily-dark-1024.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,26,NOT RUN
+screenshots/daily-dark-1440.jpg,/panjika/today/?date=2027-01-01,0,Noto Sans Bengali Variable,0,30,26,no violations
+screenshots/year-dark-320.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,49,NOT RUN
+screenshots/year-dark-360.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,48,NOT RUN
+screenshots/year-dark-390.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,48,link-in-text-block serious 2
+screenshots/year-dark-768.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,48,NOT RUN
+screenshots/year-dark-1024.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,49,NOT RUN
+screenshots/year-dark-1440.jpg,/calendar/2027/,0,Noto Sans Bengali Variable,0,50,49,link-in-text-block serious 2
+screenshots/month-dark-320.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,30,NOT RUN
+screenshots/month-dark-360.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,29,NOT RUN
+screenshots/month-dark-390.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,29,link-in-text-block serious 2
+screenshots/month-dark-768.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,29,NOT RUN
+screenshots/month-dark-1024.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,30,NOT RUN
+screenshots/month-dark-1440.jpg,/calendar/2027/january/,0,Noto Sans Bengali Variable,0,31,30,link-in-text-block serious 2
+screenshots/converter-dark-320.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,NOT RUN
+screenshots/converter-dark-360.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,NOT RUN
+screenshots/converter-dark-390.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,link-in-text-block serious 1
+screenshots/converter-dark-768.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,NOT RUN
+screenshots/converter-dark-1024.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,NOT RUN
+screenshots/converter-dark-1440.jpg,/tools/date-converter/,0,Noto Sans Bengali Stable,0,29,22,link-in-text-block serious 1
+screenshots/birthday-dark-320.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,NOT RUN
+screenshots/birthday-dark-360.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,NOT RUN
+screenshots/birthday-dark-390.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,no violations
+screenshots/birthday-dark-768.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,NOT RUN
+screenshots/birthday-dark-1024.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,NOT RUN
+screenshots/birthday-dark-1440.jpg,/tools/bengali-birthday/,0,Noto Sans Bengali Variable,0,22,19,no violations
+screenshots/festival-dark-320.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,NOT RUN
+screenshots/festival-dark-360.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,NOT RUN
+screenshots/festival-dark-390.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,no violations
+screenshots/festival-dark-768.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,NOT RUN
+screenshots/festival-dark-1024.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,NOT RUN
+screenshots/festival-dark-1440.jpg,/festivals/saraswati-puja/2027/,0,Noto Sans Bengali Variable,0,26,24,no violations
+screenshots/held-dark-320.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,NOT RUN
+screenshots/held-dark-360.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,NOT RUN
+screenshots/held-dark-390.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,no violations
+screenshots/held-dark-768.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,NOT RUN
+screenshots/held-dark-1024.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,NOT RUN
+screenshots/held-dark-1440.jpg,/panjika/today/?date=2027-01-31,0,Noto Sans Bengali Variable,0,28,24,no violations

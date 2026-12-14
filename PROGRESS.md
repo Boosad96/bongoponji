@@ -224,3 +224,7 @@ The `Event` block and the unused `event` layout prop are removed. The three fest
 1. Continue April 21 onward and the eleven 1434 boundaries when their published references become available. Use the unchanged exact-minute horizon and one-minute end-time gates. Keep the three sunrise-tithi conflicts held.
 2. Continue ritual and festival coverage when date-specific approvals and independent evidence of the applicable observance rules are available. For more sankranti checks, use the edition-specific variable ayanamsa and apparent geocentric probe with independent dated PAC comparisons. The five checked ingresses have no associated ritual windows.
 3. See LAUNCH_CHECKLIST.md for the owner-only launch steps. Keep SITE_URL unset in the review environment.
+
+## Bongoponji 2.0 Phase A · 14 December 2026
+
+Recorded the [local baseline](docs/v2/BASELINE_AUDIT.md), [URL map](docs/v2/ROUTE_INVENTORY.csv), SEO protection plan, search evidence guide, competitor access record, screenshots and mobile lab measurements. Retained the Phase 0 live baseline. The fresh public checks were blocked by proxy policy and no authorized search reports were available. Local tests passed (37 unit, 11 browser, Astro, two build modes, static audits and Worker). The [checkpoint](docs/v2/STATUS.md) separates the open accessibility and data-access findings from these checks. No application, data or deployment changes. Phase B awaits a separate instruction.
