@@ -18,6 +18,7 @@ class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.links, self.ids, self.meta, self.alternates = set(), set(), {}, {}
+        self.assets = set()
         self.canonical = ''
         self.analytics = self.headings = 0
         # HTMLParser reads an unescaped &region= as a registered sign.
@@ -29,6 +30,10 @@ class Page(HTMLParser):
             self.ids.add(attrs['id'])
         if tag == 'a' and 'href' in attrs:
             self.links.add(attrs['href'])
+        if tag in ('script', 'img') and attrs.get('src'):
+            self.assets.add(attrs['src'])
+        if tag == 'link' and attrs.get('rel') in ('preload', 'stylesheet', 'modulepreload', 'icon', 'manifest', 'apple-touch-icon'):
+            self.assets.add(attrs['href'])
         if tag == 'meta':
             self.meta[attrs.get('name') or attrs.get('property')] = attrs.get('content')
         if tag == 'link' and attrs.get('rel') == 'canonical':
@@ -53,6 +58,7 @@ def fetch(port, path):
         response = connection.getresponse()
         body = response.read()
         page = Page(body.decode()) if 'text/html' in response.getheader('Content-Type', '') else Page('')
+        page.asset = bool(body) and 'text/html' not in response.getheader('Content-Type', '')
         page.status = response.status
         page.location = response.getheader('Location', '').removeprefix(f'http://127.0.0.1:{port}')
         page.robots = page.meta.get('robots') or response.getheader('X-Robots-Tag', '')
@@ -72,7 +78,7 @@ def check(port, preview, rows):
     assert robots.body.decode() == ('User-agent: *\nDisallow: /\n' if preview else
                                     f'User-agent: *\nAllow: /\nSitemap: {APEX}/sitemap.xml\n')
     incoming, outgoing = defaultdict(set), defaultdict(set)
-    targets = set()
+    targets, assets = set(), set()
     for path, row in rows.items():
         page = fetch(port, path)
         status = row['preview_http' if preview else 'local_http']
@@ -89,6 +95,15 @@ def check(port, preview, rows):
             assert page.alternates == {'bn': page.canonical, 'x-default': page.canonical}, path
         if row['render'] == 'probe' or page.status != 200:
             continue
+        for href in page.assets | {page.meta.get('og:image'), page.meta.get('twitter:image')}:
+            if not href:
+                continue
+            url = urlsplit(urljoin(APEX + path, href))
+            if url.hostname == 'bongoponji.com':
+                target = url.path + ('?' + url.query if url.query else '')
+                resource = fetch(port, target)
+                assert resource.status == 200 and resource.asset, (path, href, resource.status)
+                assets.add(target)
         for href in page.links:
             url = urlsplit(urljoin(APEX + path, href))
             if url.hostname != 'bongoponji.com':
@@ -105,7 +120,7 @@ def check(port, preview, rows):
                 if path in expected:
                     incoming[target].add(path)
     print('preview' if preview else 'apex', len(rows), 'inventory rows,', len(expected),
-          'sitemap entries,', len(targets), 'distinct internal targets')
+          'sitemap entries,', len(targets), 'distinct internal targets,', len(assets), 'local assets')
     return [(path, len(incoming[path]), len(outgoing[path]), len(outgoing[path] & expected))
             for path in sorted(expected)]
 

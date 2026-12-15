@@ -290,3 +290,7 @@ docs/v2/phase-g/mobile.csv and docs/v2/PHASE_G.md compare medians with Phase A. 
 ## Phase G · Verify response policy and document security holds
 
 Added scripts/check-response-policy.mjs and recorded the limited local review in docs/v2/PHASE_G.md. Both response matrices and ws resolution passed. Signature retrieval blocked, independent security review open. Next finish manual contrast correction, rerun final package checks and close G3 on HOLD.
+
+## Phase G · Improve contrast and record the G3 release hold
+
+Final audit in docs/v2/PHASE_G.md. Updated site.css ornament contrast, phase-g captures, check-visual and audit-search. 59 unit, 43 browser, 48 axe, both package and asset audits passed. G3 gates 1, 2, 3 and 5 PASS in tested scope. Gates 4 and 6 BLOCKED. Software HOLD, data partial and unchanged. Next require independent security clearance and explicit owner authorization. Stop at Phase G. No merge or deployment.

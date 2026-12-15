@@ -12,7 +12,7 @@ Local evidence for PR #7 from 9da34a02. No deployment or live account changes.
 
 ## G1 · Accessibility and visual review
 
-Run scripts/check-visual.mjs with Node, AXE_PATH pointing at axe-core 4.14.1 axe.min.js and CHROMIUM_PATH=/usr/bin/chromium. Use the local apex package on 8796. [Results](phase-g/axe.jsonl) and 32 viewport captures in [phase-g](phase-g/) cover all eight Phase A lab paths. All 48 light/dark scans at 320, 390 and 1440 px passed without document overflow or axe violations (WCAG A/AA through 2.2). Incomplete results remain review items, particularly background contrast and home labels.
+Run scripts/check-visual.mjs with Node, AXE_PATH pointing at axe-core 4.14.1 axe.min.js and CHROMIUM_PATH=/usr/bin/chromium. Pass the local apex port as the first argument (8812 for the final captures). [Results](phase-g/axe.jsonl) and 32 viewport captures in [phase-g](phase-g/) cover all eight Phase A lab paths. All 48 light/dark scans at 320, 390 and 1440 px passed without document overflow or axe violations (WCAG A/AA through 2.2). Incomplete results remain review items, particularly background contrast and home labels.
 
 - Compared mobile and desktop contact sheets across themes and sampled the earlier Phase B dark mobile set. The extended forms and preferences change vertical spacing. No obvious clipping or missing glyphs in the sampled headers, dates or grids. Checked Bengali conjuncts and numerals at native size on the light mobile home. This is visual sampling, not a pixel match.
 - Checked base text/card contrast in light and dark (14.5 and 13.1 to one). Off-white against solid hero base colors exceeds 10 to one. Patterned surfaces and every interaction state have not been individually measured.
@@ -32,9 +32,9 @@ The first three mobile medians before fixes were home 98 performance / 92 SEO / 
 
 Preloading alone left homepage LCP at 2292 ms and today at 2155 ms. Year improved from 87 to 92 performance and home/year SEO reached 100. Stopped the intermediate measurement after 13 navigations to replace the preload with Alpona.astro, which embeds only the existing build-time SVG in Daily and the festival template. The public URL remains intact. The first three new home observations gave a median of 834 ms.
 
-Retested 59 unit and 43 browser cases and Astro diagnostics (124 files), preview and apex static and Worker audits. One invocation passed SITE_URL only to the apex build and the Worker harness rejected the canonical because the expected origin was unset. Exporting the same apex origin for the harness passed on the identical package. The preview was built and tested separately without SITE_URL. No assertions changed. The final gzip budget range was 23599–24150 bytes.
+Retested 59 unit and 43 browser cases and Astro diagnostics (124 files), preview and apex static and Worker audits. One invocation passed SITE_URL only to the apex build and the Worker harness rejected the canonical because the expected origin was unset. Exporting the same apex origin for the harness passed on the identical package. The preview was built and tested separately without SITE_URL. No assertions changed. The pre-contrast gzip budget range was 23599–24150 bytes.
 
-### Final mobile lab
+### Mobile lab before the final decorative opacity adjustment
 
 See [all observations](phase-g/mobile.csv) and [Phase A repeat](LIGHTHOUSE_REPEAT.csv). With Lighthouse 13.6.0 installed outside the checkout, set LIGHTHOUSE_PATH to its core/index.js and CHROMIUM_PATH to system Chromium 156.0.8078.79. Run node scripts/measure-mobile.mjs 8802 against a local apex Pages copy with no other tests running. Same eight paths, three sequential default simulated mobile navigations each in one browser, normal storage reset, Google analytics and tag manager requests blocked. Browser launched via Playwright because the direct launcher could not start in this cloud instance. Differences in host load and launch flags limit precision.
 
@@ -61,3 +61,32 @@ Field p75 targets are LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. Field results 
 - PASS for the exercised output and origin rules. Layout and Navigation escape less-than signs in embedded JSON. Feed output escapes XML and calendar text. Search builds links from local destinations. The mock analytics suite confirms apex-only scope, exclusions and deduplication, with no live collection. The offline upgrade and fallback suite passed again. No ad scripts or revenue features enabled.
 - PASS for lockfile consistency. npm ci and npm ls --omit=dev --all completed. npm ls ws --all resolved the retained 8.23.1 override throughout. package.json and package-lock.json are unchanged from Phase F.
 - BLOCKED for independent package signatures. npm audit signatures --omit=dev failed to download TUF timestamps twice. The proxy returned CONNECT 403 for tuf-repo-cdn.sigstore.dev. No verification was disabled. The CI dependency advisory check is NOT RUN here. Adversarial XSS, URL bypass and cache-poisoning tests are NOT RUN. Normal output checks and cache policy assertions do not clear those risks. Require independent security sign-off before release.
+
+## Final package recheck
+
+Manual inspection found that the inline ornament could interfere with text. For the brightest gold stroke (#ffda92) over the light hero endpoint (#781f32), estimated contrast for gold text (#ffdf9f) was 3.49 to one at opacity 0.37. Reducing opacity to 0.15 raised this to 5.78 to one, with off-white text at 7.10 to one. This is a conservative solid-stroke calculation using sRGB compositing and relative luminance. The 24 Lighthouse observations precede this CSS-only change. No additional Lighthouse results are implied.
+
+Final ports 8811 (preview) and 8812 (apex) passed both response matrices, static and Worker audits, offline and mocked measurement checks. Repeated 59 unit tests, Astro check on 124 files and 43 Chromium cases passed. JavaScript estimate 23600–24151 bytes. The extended scripts/audit-search.py checked 187 rows and 320 distinct internal targets per build, plus 19 preview and 25 apex first-party assets referenced by HTML including linked styles, script sources, icons and social images. Each returned nonempty, non-HTML content with HTTP 200. This excludes external sites and native destinations.
+
+All 48 final axe scans passed with no document overflow. Reviewed the updated decorated desktop views in both themes and checked the dark mobile home at native size. The lighter pattern preserves the layout and reduces interference behind the Bengali date.
+
+## §8 G3 · Release decision
+
+**Software readiness — HOLD.** Functional and lab checks are local. Security clearance and owner authorization remain outstanding.
+
+**Data coverage — PARTIAL, unchanged.** For 2026–2030, [the coverage evidence](CALENDAR_EVIDENCE.md) records 88 verified Kolkata days, 1735 pending and three conflicts (2026-12-09, 2027-01-31 and 2027-08-05). Three festival dates are verified. Bangladesh has 1826 rule-based civil days. West Bengal daily solar conversion is pending across the interval. No new source approval or tolerance changes.
+
+| Gate | Status | Evidence and limits |
+| --- | --- | --- |
+| 1. Routes and preview isolation | PASS | Both local inventory comparisons preserved all 125 eligible paths, canonical and robots rules, redirect expectations and zero preview sitemap entries. Hosted alias remediation and live verification are outside these package results. |
+| 2. Calendar integrity | PASS | Release guard, snapshots, rollover and hold tests, feed, ICS, cards, metadata and output checks passed. Phase G did not change calendar data or rules. |
+| 3. Templates and features | PASS | Within the documented matrix, the 43 browser cases, offline checks, local assets and internal links passed. Sampled empty and held states explain limitations. No unfinished copy identified in reviewed templates. Native share destinations and physical printers remain unverified. |
+| 4. Engineering and security | BLOCKED | Type, unit, static, Worker and browser checks passed. Security evidence is incomplete as described above. HOLD until independently cleared. |
+| 5. Experience and business scope | PASS | Local visual, axe, keyboard, mobile lab and mocked analytics evidence reviewed. No serious outstanding regression observed in scope. Ads remain disabled. Field metrics, screen readers, device behavior and consent review are outstanding. |
+| 6. Rollback and approval | BLOCKED | Rollback procedure documented below. No release approval. Do not merge or deploy. |
+
+### Owner approval and rollback
+
+Keep PR #7 unmerged and the current production deployment unchanged. Before any separately approved release, the owner must record the actual last good Pages production deployment ID, source SHA, production origin, redirect settings and release evidence. Phase F is a development checkpoint and is not a production rollback ID.
+
+If an approved future rollout changes eligibility, serves stale or held values, breaks critical tools or loads measurement outside its scope, stop rollout. The owner should use Pages deployment history to restore that recorded successful production deployment. Restore changed configuration separately against the recorded values. Verify the served revision, apex and preview robots/canonicals, sitemap membership, alias redirects with a query, a verified and a held day, widget framing and local-day freshness. Test a returning browser with the previous service worker and a fresh profile. Confirm the restored worker activates before relying on its caches. Record timestamps, outcomes and remaining incidents. If the previous version cannot be verified, keep the incident open. No rollback, deployment or live validation was performed here.

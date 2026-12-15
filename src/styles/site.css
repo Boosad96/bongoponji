@@ -172,7 +172,7 @@ dt { font-weight:600 }
 }
 .alpona {
   position:absolute; inset:0; z-index:-1; overflow:hidden;
-  opacity:.37; border-radius:inherit; pointer-events:none;
+  opacity:.15; border-radius:inherit; pointer-events:none;
 }
 .alpona svg { position:absolute; right:-9rem; top:-8rem; width:26rem; height:26rem }
 .date-panel { border-radius:var(--radius) 0 0 var(--radius); display:flex; flex-direction:column; justify-content:center }

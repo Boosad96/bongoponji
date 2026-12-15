@@ -11,7 +11,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 try {
   for (const width of [390, 1440, 320]) for (const colorScheme of ['light', 'dark']) {
     const page = await browser.newPage({
-      baseURL: 'http://127.0.0.1:8796', viewport: { width, height: 844 },
+      baseURL: 'http://127.0.0.1:' + Number(process.argv[2] || 8796), viewport: { width, height: 844 },
       hasTouch: width < 768, colorScheme, reducedMotion: 'reduce', serviceWorkers: 'block',
     });
     await page.route('https://**/*', route => route.abort());
