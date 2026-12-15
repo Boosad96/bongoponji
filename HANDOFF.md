@@ -266,3 +266,7 @@ Saved Layout, Month and screen CSS fixes plus scripts/check-js-budget.mjs and sc
 ## Phase G · Inline the shared ornament to recover mobile paint time
 
 Replaced the preload with the local Alpona component in Daily and festival markup, preserving the public asset. Home LCP median 834 ms. See docs/v2/PHASE_G.md for the corrected Worker invocation and reruns. Next capture the complete eight-route comparison, recheck visuals and audit assets.
+
+## Phase G · Record all 24 mobile Lighthouse observations
+
+docs/v2/phase-g/mobile.csv and docs/v2/PHASE_G.md compare medians with Phase A. Performance 96–100, A/BP 100, eligible SEO 100, held SEO 69 as expected. Field p75 unavailable. Next finish asset, visual and security evidence then G3.

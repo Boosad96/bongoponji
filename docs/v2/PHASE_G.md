@@ -33,3 +33,24 @@ The first three mobile medians before fixes were home 98 performance / 92 SEO / 
 Preloading alone left homepage LCP at 2292 ms and today at 2155 ms. Year improved from 87 to 92 performance and home/year SEO reached 100. Stopped the intermediate measurement after 13 navigations to replace the preload with Alpona.astro, which embeds only the existing build-time SVG in Daily and the festival template. The public URL remains intact. The first three new home observations gave a median of 834 ms.
 
 Retested 59 unit and 43 browser cases and Astro diagnostics (124 files), preview and apex static and Worker audits. One invocation passed SITE_URL only to the apex build and the Worker harness rejected the canonical because the expected origin was unset. Exporting the same apex origin for the harness passed on the identical package. The preview was built and tested separately without SITE_URL. No assertions changed. The final gzip budget range was 23599–24150 bytes.
+
+### Final mobile lab
+
+See [all observations](phase-g/mobile.csv) and [Phase A repeat](LIGHTHOUSE_REPEAT.csv). With Lighthouse 13.6.0 installed outside the checkout, set LIGHTHOUSE_PATH to its core/index.js and CHROMIUM_PATH to system Chromium 156.0.8078.79. Run node scripts/measure-mobile.mjs 8802 against a local apex Pages copy with no other tests running. Same eight paths, three sequential default simulated mobile navigations each in one browser, normal storage reset, Google analytics and tag manager requests blocked. Browser launched via Playwright because the direct launcher could not start in this cloud instance. Differences in host load and launch flags limit precision.
+
+Each cell compares independent medians, Phase A → G. A/BP/SEO columns show final scores. First-party navigation bytes include request overhead, exclude later installation traffic and are not the gzip script estimate.
+
+| Sample | Performance | A / BP / SEO | LCP ms | CLS | TBT ms | Bytes |
+| --- | --- | --- | --- | --- | --- | --- |
+| home | 100 → 100 | 100 / 100 / 100 | 781 → 834 | 0 → 0.00848 | 64 → 53 | 148606 → 172437 |
+| daily | 100 → 100 | 100 / 100 / 100 | 782 → 827 | 0.00022 → 0 | 17 → 2 | 144312 → 167333 |
+| year | 92 → 96 | 100 / 100 / 100 | 789 → 909 | 0.00017 → 0 | 351 → 229 | 150548 → 174614 |
+| month | 100 → 100 | 100 / 100 / 100 | 787 → 835 | 0.00008 → 0 | 22 → 17 | 147119 → 169199 |
+| converter | 100 → 100 | 100 / 100 / 100 | 776 → 775 | 0 → 0 | 1 → 0 | 148147 → 164039 |
+| birthday | 100 → 100 | 100 / 100 / 100 | 777 → 789 | 0.05575 → 0 | 0 → 18 | 147774 → 165252 |
+| festival | 100 → 100 | 100 / 100 / 100 | 776 → 861 | 0.00004 → 0.02356 | 0 → 2 | 146271 → 162550 |
+| held | 100 → 100 | 100 / 100 / 69 | 1932 → 827 | 0.00022 → 0 | 25 → 27 | 143803 → 165429 |
+
+All Performance medians met 90. Accessibility and Best Practices cleared 95. Eligible SEO scores cleared 95. Held SEO 69 matches the protected noindex baseline and must remain excluded. Annual performance varied 83–96 with one 711 ms TBT observation. Recheck the grid on slower devices. Transfers rose by about 16–24 kB on most routes with more scripts and markup. Home and festival layout shift increased but stayed below 0.1. Reserve space for the festival countdown if real users experience shifts.
+
+Field p75 targets are LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. Field results are NOT RUN. TBT is only a lab diagnostic. These observations cannot certify real-user responsiveness.
