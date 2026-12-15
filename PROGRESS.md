@@ -274,3 +274,7 @@ From 9da34a02 on PR #7. See docs/v2/PHASE_G.md and tests/browser/experience.spec
 ## Phase G · Check Bengali layouts and accessible navigation
 
 Added scripts/check-visual.mjs, docs/v2/phase-g captures and axe results, PHASE_G.md review and mobile menu regression. 48 scans clear, touch and focus test passed. Manual assistive technology review open. Next compare Lighthouse medians.
+
+## Phase G · Reduce calendar rendering work and verify script budget
+
+Saved Layout, Month and screen CSS fixes plus scripts/check-js-budget.mjs and scripts/measure-mobile.mjs. See docs/v2/PHASE_G.md. Full 43-case browser rerun and package audits passed. Next finish three mobile runs per route and review medians before security checks.

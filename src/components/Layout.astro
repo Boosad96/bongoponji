@@ -67,6 +67,8 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
 <html lang={language} class:list={{ 'stable-font': stableFont }}>
 <head>
   <meta charset="UTF-8" />
+  {(home || festival || Astro.url.pathname === '/panjika/today/') &&
+    <link rel="preload" as="image" href="/alpona.svg" fetchpriority="high" />}
   {preloadBengali && <link rel="preload" href={bengaliFont} as="font" type="font/woff2" crossorigin="anonymous" />}
   {stableFont && <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin="anonymous" />}
   <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -18,3 +18,12 @@ Run scripts/check-visual.mjs with Node, AXE_PATH pointing at axe-core 4.14.1 axe
 - Checked base text/card contrast in light and dark (14.5 and 13.1 to one). Off-white against solid hero base colors exceeds 10 to one. Patterned surfaces and every interaction state have not been individually measured.
 - The new mobile menu case passed separately on touch Chromium. It checks a 44 px minimum trigger, Tab, Escape, focus restoration and reduced-motion finder animation. Existing cases exercise date-grid arrows and dialog focus. Astro recheck clean (121 files).
 - Manual device follow-up remains open. With TalkBack and VoiceOver, traverse menu, finder, date dialog and calculator errors, verify Bengali names, focus order and return, then check zoom and touch near grid edges in both themes. No screen reader or physical phone result is claimed.
+
+## G2 · Corrections and budgets
+
+The first three mobile medians before fixes were home 98 performance / 92 SEO / 2285 ms LCP, today 99 / 100 / 2049 and year 87 / 92 / 936 with 525 ms TBT on year. Stopped that diagnostic set after nine observations to address render cost and crawlability.
+
+- Month.astro gives the dialog link a real daily destination before the chosen date is applied. Layout.astro preloads the existing alpona image only for the decorated views. site.css uses content-visibility on annual cards for screens with a 460 px intrinsic estimate. All dates remain in the document and print is unaffected by the screen rule.
+- After edits, 59 unit tests, clean Astro diagnostics, 43 browser cases in one run, both builds, static and Worker checks, and both 187-row/320-target audits passed (local ports 8797 preview and 8798 apex).
+- With apex output in dist, node scripts/check-js-budget.mjs 8798 counted all generated client JS chunks, sw.js and inline script bodies including structured data, each gzip compressed. Per-route upper bounds in baseline order were 24094, 23601, 23637, 23682, 23981, 23608, 24151 and 23600 bytes against 102400. Tools are page-specific and heavy rendering is user-triggered. Bengali and Latin subsets are self-hosted. Brand images specify dimensions.
+- Sampled hashed layout CSS returned one-year immutable caching. Home and daily returned private no-store, widget no-store and sw.js no-cache. Offline caching covers the icon and civil PDF. The service worker uses network-only document navigation with an explicit fallback and no stored daily HTML. Offline installation traffic is separate from the navigation budget.

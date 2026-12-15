@@ -273,6 +273,10 @@ dt { font-weight:600 }
   .calendar i { right:1px }
   main>.month-view .calendar { width:calc(100% + 12px); margin-inline:-6px }
 }
+/* Keep all dates in the document and render distant months as they approach the viewport. */
+@media screen {
+  .annual-calendar > .card { content-visibility:auto; contain-intrinsic-block-size:auto 460px }
+}
 @media(prefers-reduced-motion:no-preference) {
   a,button { transition:background-color var(--duration) ease, color var(--duration) ease }
   dialog[open] { animation:enter .16s ease-out }

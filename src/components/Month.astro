@@ -64,7 +64,7 @@ const title = `${gregorianMonths[month-1]} ${bn(year)}`;
   <dialog aria-label="নির্বাচিত দিন" class="day-dialog">
     <div class="section-head"><h2></h2><form method="dialog"><button class="icon-button" aria-label="বন্ধ করুন"><Icon name="close" /></button></form></div>
     <div class="day-info"></div>
-    <a class="button" target={Astro.url.pathname === '/widgets/embed/' ? '_blank' : undefined} rel="noopener noreferrer">দৈনিক পঞ্জিকা দেখুন</a>
+    <a class="button" href="/panjika/today/" target={Astro.url.pathname === '/widgets/embed/' ? '_blank' : undefined} rel="noopener noreferrer">দৈনিক পঞ্জিকা দেখুন</a>
   </dialog>
 </div>
 <script>
