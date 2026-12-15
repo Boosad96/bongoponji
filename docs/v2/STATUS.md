@@ -205,3 +205,7 @@ Replaced the preload with the local Alpona component in Daily and festival marku
 ## Phase G · Record all 24 mobile Lighthouse observations
 
 docs/v2/phase-g/mobile.csv and docs/v2/PHASE_G.md compare medians with Phase A. Performance 96–100, A/BP 100, eligible SEO 100, held SEO 69 as expected. Field p75 unavailable. Next finish asset, visual and security evidence then G3.
+
+## Phase G · Verify response policy and document security holds
+
+Added scripts/check-response-policy.mjs and recorded the limited local review in docs/v2/PHASE_G.md. Both response matrices and ws resolution passed. Signature retrieval blocked, independent security review open. Next finish manual contrast correction, rerun final package checks and close G3 on HOLD.

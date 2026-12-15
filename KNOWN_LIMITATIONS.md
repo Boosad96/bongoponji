@@ -72,3 +72,5 @@ The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka
 ## Phase G
 
 Local packages do not validate production redirects, real analytics ingestion or device-specific behavior. See docs/v2/PHASE_G.md.
+
+Phase G security sign-off is open. The signature metadata download was blocked and adversarial testing and the CI advisory check remain unverified. Ordinary pages lack site-wide CSP coverage. Field p75, physical phones and screen readers remain outside the lab evidence. The held query's SEO score reflects deliberate noindex.
