@@ -10,7 +10,7 @@ test('widget snippets copy accessible themed frames and reject unknown settings'
   await expect(month.locator('[role=status]')).toHaveText('কপি হয়েছে।');
   const code = await page.evaluate(() => navigator.clipboard.readText());
   expect(code).toEqual(await month.locator('textarea').inputValue());
-  expect(code).toContain('mode=month&amp;theme=dark');
+  expect(code).toContain('src="https://bongoponji.com/widgets/embed/?mode=month&amp;theme=dark"');
   expect(code).toContain('referrerpolicy="no-referrer"');
   expect(code).toContain('width:100%');
   await month.locator('a').click();

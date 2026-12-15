@@ -37,6 +37,10 @@ try {
   const queue = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('bongoponji-utility-events') || '[]'));
   await page.goto('/');
   assert.deepEqual(await data(), []);
+  await page.goto('https://review.example/festivals/shivaratri/2027/?from=private#selection');
+  await page.click('#share-festival');
+  assert.equal(await page.inputValue('#share-options input'), origin + '/festivals/shivaratri/2027/');
+  assert.deepEqual(await data(), []);
   port = apex;
   await page.goto('https://review.example/');
   assert.deepEqual(await data(), []);

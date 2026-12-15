@@ -34,7 +34,8 @@ const { card, festival } = Astro.props;
   const save = dialog.querySelector<HTMLButtonElement>('[data-save]')!;
   const square = dialog.querySelector<HTMLButtonElement>('[data-square]')!;
   const share = dialog.querySelector<HTMLButtonElement>('[data-share]')!;
-  const url = new URL(location.pathname, location.origin).href;
+  // Share only the public path, even when the card is opened on a preview.
+  const url = 'https://bongoponji.com' + location.pathname;
   let file: File | undefined;
   async function render() {
     save.disabled = square.disabled = share.disabled = true;

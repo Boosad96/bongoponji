@@ -278,3 +278,16 @@ Added scripts/check-response-policy.mjs and recorded the limited local review in
 ## Phase G · Improve contrast and record the G3 release hold
 
 Final audit in docs/v2/PHASE_G.md. Updated site.css ornament contrast, phase-g captures, check-visual and audit-search. 59 unit, 43 browser, 48 axe, both package and asset audits passed. G3 gates 1, 2, 3 and 5 PASS in tested scope. Gates 4 and 6 BLOCKED. Software HOLD, data partial and unchanged. Next require independent security clearance and explicit owner authorization. Stop at Phase G. No merge or deployment.
+
+## Phase H · Share links and release evidence · 15 December 2026 UTC
+
+Started at the verified PR #7 tip `38cf0262c5b7c0b16ecf1b073a18255701e2cae3`.
+The share dialog previously used the browsing origin. Card URLs and copied
+widget snippets now use the public apex on local, preview and apex packages.
+File shares still omit the URL. The dialog uses ivory or charcoal-maroon.
+See `docs/v2/phase-h/` for 12 focused axe checks and eight screenshots.
+
+Local checks passed for 59 unit cases, 125-file diagnostics, 44 browser
+cases, two Pages packages, route and asset matrices, mocked measurement,
+offline behavior, headers and JS size. Next finish §9 documentation and
+review the mobile results. The security and owner holds remain in force.

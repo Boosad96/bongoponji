@@ -34,7 +34,7 @@ test('offline approved festival cards include shaped Bengali in landscape and sq
   await offline(page, '/festivals/shivaratri/2027/?from=private');
   await page.locator('#share-festival').click();
   await expect(page.locator('[data-preview]')).toHaveAttribute('aria-label', /মহাশিবরাত্রি/);
-  await expect(page.locator('#share-options input')).toHaveValue(/\/festivals\/shivaratri\/2027\/$/);
+  await expect(page.locator('#share-options input')).toHaveValue('https://bongoponji.com/festivals/shivaratri/2027/');
   for (const [width, height] of [[1200,630], [1080,1080]]) {
     if (width === height) await page.locator('[data-square]').click();
     const bytes = await download(page,'[data-save]');
@@ -52,7 +52,7 @@ test('offline daily cards respect conflict and regional gates, with a copy fallb
   await expect(page.locator('[data-save]')).toBeEnabled();
   await page.locator('[data-copy-url]').click();
   await expect(page.locator('#share-options input')).toBeFocused();
-  await expect(page.locator('#share-options input')).toHaveValue(/\/panjika\/today\/$/);
+  await expect(page.locator('#share-options input')).toHaveValue('https://bongoponji.com/panjika/today/');
 });
 
 test('share falls back to text when canvas is unavailable', async ({ page }) => {
@@ -105,4 +105,23 @@ test('pending and invalid requests never get festival or fallback day cards', as
     await expect(page.locator('[data-card]')).toHaveCount(0);
     await expect(page.locator('meta[property="og:image"]')).not.toHaveAttribute('content', /\/cards\//);
   }
+});
+
+test('clipboard and text-only Web Share use the public path without private selections', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async (url: string) => { document.body.dataset.copied = url; },
+    }});
+    Object.defineProperty(navigator, 'canShare', { value: () => false });
+    Object.defineProperty(navigator, 'share', { value: async (data: ShareData) => {
+      document.body.dataset.shared = data.url;
+    }});
+  });
+  await offline(page, '/panjika/today/?city=dhaka&date=2027-01-01#private');
+  await page.locator('#share-daily').click();
+  const expected = 'https://bongoponji.com/panjika/today/';
+  await page.locator('[data-copy-url]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-copied', expected);
+  await page.locator('[data-share]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-shared', expected);
 });
