@@ -189,3 +189,7 @@ For later review, compare the inventory against newly packaged responses before 
 ## Phase G · Verify both packages and festival countdown
 
 From 9da34a02 on PR #7. See docs/v2/PHASE_G.md and tests/browser/experience.spec.ts. Passed 59 unit, 41 existing browser and one new countdown case, type, static, Worker, route, offline and mock measurement checks. Hosted redirects unverified. Next run accessibility and visual checks.
+
+## Phase G · Check Bengali layouts and accessible navigation
+
+Added scripts/check-visual.mjs, docs/v2/phase-g captures and axe results, PHASE_G.md review and mobile menu regression. 48 scans clear, touch and focus test passed. Manual assistive technology review open. Next compare Lighthouse medians.

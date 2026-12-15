@@ -122,3 +122,25 @@ test('verified countdown follows Kolkata midnight even after a suspended tab res
     await expect(countdown).toHaveText(label);
   }
 });
+
+test('mobile menu and finder support touch, Escape and reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const menu = page.locator('.mobile-menu summary');
+  const box = await menu.boundingBox();
+  expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(44);
+  await menu.tap();
+  const links = page.locator('.mobile-menu nav a');
+  await expect(links.first()).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(links.first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await expect(links.first()).toBeHidden();
+  await page.locator('[data-open=finder]').tap();
+  const dialog = page.locator('#finder');
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate(node => getComputedStyle(node).animationName)).toBe('none');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-open=finder]')).toBeFocused();
+});
