@@ -1,4 +1,5 @@
 ---
+import Alpona from './Alpona.astro';
 import Preferences from './Preferences.astro';
 import Freshness from './Freshness.astro';
 import ShareCard from './ShareCard.astro';
@@ -82,6 +83,7 @@ const dateLink = (offset: number) => `/panjika/today/?${query}&date=${isoDay(day
 <Layout locale={region === 'bangladesh' ? 'bn_BD' : 'bn_IN'} {card} {title} {description} noindex={Boolean(civilOnly || fixedCity)} home={home} preloadBengali={Boolean(home)}>
   <section class="hero daily-hero">
     <div class="date-panel">
+      <Alpona />
       <div class="eyebrow"><Icon name="pin" />{city.name} · <span>{city.timezone}</span></div>
       <h1>{home ? 'আজকের পঞ্জিকা' : title}</h1>
       <time datetime={date}>{gregorianLabel(date)}</time>

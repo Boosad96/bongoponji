@@ -1,4 +1,5 @@
 ---
+import Alpona from '../components/Alpona.astro';
 import AdPlacement from '../components/AdPlacement.astro';
 import { pageMetadata } from '../lib/metadata';
 import { gregorianNote, bengaliNote, holidaySource } from '../lib/calendar-copy';
@@ -43,6 +44,7 @@ const card = page.festival && festivalCard(page.festival);
 ---
 <Layout privateTool={['birthday','age','converter'].includes(page.kind)} {card} {...metadata} locale={calendar || page.bd || ['converter','birthday','age'].includes(page.kind) ? 'bn_BD' : 'bn_IN'} noindex={page.noindex} festival={page.festival} {listItems} faq={page.slug === 'methodology' ? methodologyFaq : undefined} preloadBengali={Boolean(page.festival) || page.kind === 'converter'} stableFont={page.kind === 'converter'}>
   {page.festival ? <header class="festival-banner">
+    <Alpona />
     <span class="badge verified">✓ পশ্চিমবঙ্গ · যাচাইকৃত তারিখ</span>
     <h1>{page.title}</h1>
     <time datetime={page.festival.date}>{gregorianLabel(page.festival.date)}</time>

@@ -197,3 +197,7 @@ Added scripts/check-visual.mjs, docs/v2/phase-g captures and axe results, PHASE_
 ## Phase G · Reduce calendar rendering work and verify script budget
 
 Saved Layout, Month and screen CSS fixes plus scripts/check-js-budget.mjs and scripts/measure-mobile.mjs. See docs/v2/PHASE_G.md. Full 43-case browser rerun and package audits passed. Next finish three mobile runs per route and review medians before security checks.
+
+## Phase G · Inline the shared ornament to recover mobile paint time
+
+Replaced the preload with the local Alpona component in Daily and festival markup, preserving the public asset. Home LCP median 834 ms. See docs/v2/PHASE_G.md for the corrected Worker invocation and reruns. Next capture the complete eight-route comparison, recheck visuals and audit assets.

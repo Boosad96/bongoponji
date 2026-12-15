@@ -170,10 +170,11 @@ dt { font-weight:600 }
   position:relative; isolation:isolate; background:linear-gradient(126deg,var(--hero),#501227);
   color:#fff9ed; padding:clamp(1.25rem,3vw,2.6rem); border-radius:var(--radius);
 }
-.date-panel::before,.festival-banner::before {
-  content:""; position:absolute; inset:0; z-index:-1; background:url('/alpona.svg') no-repeat right -9rem top -8rem / 26rem;
+.alpona {
+  position:absolute; inset:0; z-index:-1; overflow:hidden;
   opacity:.37; border-radius:inherit; pointer-events:none;
 }
+.alpona svg { position:absolute; right:-9rem; top:-8rem; width:26rem; height:26rem }
 .date-panel { border-radius:var(--radius) 0 0 var(--radius); display:flex; flex-direction:column; justify-content:center }
 .eyebrow { font-weight:650; color:var(--gold); font-size:.94rem }
 .date-panel :is(.eyebrow,summary,a),.festival-banner a { color:#ffdf9f }
