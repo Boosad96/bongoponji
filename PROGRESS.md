@@ -1,5 +1,15 @@
 # Project progress
 
+## Current decision · Phase H · 15 December 2026 UTC
+
+**HOLD.** [Final release report](docs/v2/FINAL_RELEASE_REPORT.md) · [Owner checklist](LAUNCH_CHECKLIST.md) · [PR #7](https://github.com/Boosad96/bongoponji/pull/7). This decision supersedes the dated history below.
+
+From `38cf026` to tested implementation `ebe7523`, fixed host-dependent share links and copied widget code, added exact-origin clipboard, preview and Web Share checks and changed only the share dialog palette. Public links use the HTTPS apex without private selections. No data, route, dependency or production configuration change. Updated README, search review, limitations, launch steps, status and handoff.
+
+Passed 59 unit and 44 Chromium tests, Astro diagnostics, static and Worker checks in both modes, 187 inventory rows per build and 12 dialog accessibility checks. Mobile Performance medians were 96–100. Evidence is under [phase-h](docs/v2/phase-h/). Independent security review, current CI and hosted verification remain open. Owner action starts with preview review and a known-good rollback record. No merge or deployment.
+
+## Earlier milestones
+
 ## Phase 1
 
 Created the local Git repository and established an Astro, TypeScript and Tailwind baseline. Built civil and West Bengal source-check engines, an Astronomy Engine wrapper and a publication gate. Documented PAC, RKM and Bangladesh evidence, tolerances and rule boundaries. The first milestone tests passed. Full traditional validation and source table reuse clearance are open.
@@ -224,3 +234,73 @@ The `Event` block and the unused `event` layout prop are removed. The three fest
 1. Continue April 21 onward and the eleven 1434 boundaries when their published references become available. Use the unchanged exact-minute horizon and one-minute end-time gates. Keep the three sunrise-tithi conflicts held.
 2. Continue ritual and festival coverage when date-specific approvals and independent evidence of the applicable observance rules are available. For more sankranti checks, use the edition-specific variable ayanamsa and apparent geocentric probe with independent dated PAC comparisons. The five checked ingresses have no associated ritual windows.
 3. See LAUNCH_CHECKLIST.md for the owner-only launch steps. Keep SITE_URL unset in the review environment.
+
+## Bongoponji 2.0 Phase A · 14 December 2026
+
+Recorded the [local baseline](docs/v2/BASELINE_AUDIT.md), [URL map](docs/v2/ROUTE_INVENTORY.csv), SEO protection plan, search evidence guide, competitor access record, screenshots and mobile lab measurements. Retained the Phase 0 live baseline. The fresh public checks were blocked by proxy policy and no authorized search reports were available. Local tests passed (37 unit, 11 browser, Astro, two build modes, static audits and Worker). The [checkpoint](docs/v2/STATUS.md) separates the open accessibility and data-access findings from these checks. No application, data or deployment changes. Phase B awaits a separate instruction.
+
+## Bongoponji 2.0 Phase B · 14 December 2026
+
+Implemented §3 in the shared Astro components, page templates, stylesheet and public brand assets. The [component inventory and comparison](docs/v2/DESIGN_SYSTEM.md) covers the daily hero, mobile and keyboard navigation, calendar dialog and readable HTML list, tool results, festival actions and accessibility fixes. Updated static and logo assertions and added eight browser tests. Both builds, both static audits, the Worker, 37 unit tests, Astro checks and 19 browser tests passed. All 187 baseline responses retained URL and canonical behavior. [Status and next task](docs/v2/STATUS.md). No release or gate changes.
+
+## Bongoponji 2.0 Phase C · 14 December 2026
+
+Completed §4 C1–C3 for the supported scope. Updated the runtime readers, evidence and coverage model, scheduled verifier, build checks, Bengali trust surfaces and regression tests. [Evidence report](docs/v2/CALENDAR_EVIDENCE.md) and [monthly coverage](docs/v2/COVERAGE.csv) record 88 unchanged Kolkata days, 88 element sets, three festival dates and no new approvals. Source expansion remains blocked. All 43 unit tests, 21 browser tests, Astro checks and both build modes with static and Worker audits passed. See [status](docs/v2/STATUS.md) for the next task. No deployment or merge.
+
+## Bongoponji 2.0 Phase D · D1–D3 only · 14 December 2026
+
+Extended the existing route finder with Bengali normalization and curated aliases. Added approved static social previews, local PNG sharing, A4 month and year downloads, print layouts and monthly wallpapers. Optional overlays show a labeled subset of verified festivals. No calendar evidence or publication rules changed.
+
+[Phase D status](docs/v2/STATUS.md) records the implementation files and verification. All 46 unit and 29 browser tests, Astro checks, both origin builds and packaged Worker audits passed. All 187 baseline probes retained their URL behavior. Stop at D3 and verify the remote head before the next authorized scope.
+
+## Bongoponji 2.0 Phase D · D4 and D5 only · 14 December 2026
+
+Updated the converter, birthday and age tools with method controls, validation, local PNGs, optional preferences and reminders, anniversaries and a user-selected wedding countdown. The three calculator pages exclude analytics. Conversion and birthday formulas are unchanged. Added verified discovery at `/festivals/#discovery` with Kolkata day, week and month filters, tithi, nakshatra, observances and a countdown to the next matching approved festival.
+
+See [status](docs/v2/STATUS.md) for the file map, privacy limits and checks. All 51 unit and 34 browser tests passed, alongside Astro checks, both builds, static and Worker audits, and 24 packaged accessibility scans. All 187 route probes retained their previous URL behavior. Verify the PR head before the next authorized scope. No merge or deployment.
+
+## Bongoponji 2.0 Phase E · 14 December 2026
+
+Completed the local E1–E3 implementation. Shared index eligibility, metadata, sitemap revisions and discovery files now have regression tests. Calendar and daily answers disclose the relevant method and period. The updated keyword map records evidence status and keeps unapproved intents blocked. No changes to public paths, canonicals, indexing, analytics or calendar evidence.
+
+All 56 unit and 34 Chromium tests, Astro checks, both builds and both Worker audits passed. The [Phase E report](docs/v2/SEO_AEO_GEO_REPORT.md) covers all 187 baseline probes, 318 internal targets, the remaining proxy and review limitations and owner checks. Verify the remote checkpoint before proceeding under separate authorization.
+
+## Bongoponji 2.0 D6–D8 · 14 December 2026
+
+Audited the existing widgets, verified feeds, app assets and browser storage. Completed the widget guide, embed privacy, feed coverage labels, installable manifest, offline fallback, daily expiry, saved calendar, bookmarks and local reset. The existing evidence gates and conversion rules remain unchanged.
+
+The [checkpoint](docs/v2/STATUS.md) records the changed components, 57 unit and 41 Chromium tests, Astro diagnostics, both local builds, route checks and service worker upgrade test. Physical device installation remains unverified. Check PR #7 before continuing with separately authorized work. No Phase F work, merge or deployment.
+
+## Bongoponji 2.0 Phase F · 14 December 2026
+
+Kept the GA4 property and added runtime host, frame and privacy checks. Implemented fixed-name utility events, optional confirmed file saves, local CSV reporting and a [7/28/90-day measurement plan](docs/v2/MEASUREMENT.md). Updated Bengali privacy and terms and added disabled placement components. The [owner checklist](docs/v2/MONETIZATION.md) records consent, AdSense, affiliate and payment gates.
+
+Passed 59 unit and 41 browser tests, Astro diagnostics, both builds, Worker and route checks, mocked measurement and offline checks. See [the checkpoint](docs/v2/STATUS.md). No live property results or advertising activation. Verify the PR head before further authorized work. No merge or deployment.
+
+## Phase G · Verify both packages and festival countdown
+
+From 9da34a02 on PR #7. See docs/v2/PHASE_G.md and tests/browser/experience.spec.ts. Passed 59 unit, 41 existing browser and one new countdown case, type, static, Worker, route, offline and mock measurement checks. Hosted redirects unverified. Next run accessibility and visual checks.
+
+## Phase G · Check Bengali layouts and accessible navigation
+
+Added scripts/check-visual.mjs, docs/v2/phase-g captures and axe results, PHASE_G.md review and mobile menu regression. 48 scans clear, touch and focus test passed. Manual assistive technology review open. Next compare Lighthouse medians.
+
+## Phase G · Reduce calendar rendering work and verify script budget
+
+Saved Layout, Month and screen CSS fixes plus scripts/check-js-budget.mjs and scripts/measure-mobile.mjs. See docs/v2/PHASE_G.md. Full 43-case browser rerun and package audits passed. Next finish three mobile runs per route and review medians before security checks.
+
+## Phase G · Inline the shared ornament to recover mobile paint time
+
+Replaced the preload with the local Alpona component in Daily and festival markup, preserving the public asset. Home LCP median 834 ms. See docs/v2/PHASE_G.md for the corrected Worker invocation and reruns. Next capture the complete eight-route comparison, recheck visuals and audit assets.
+
+## Phase G · Record all 24 mobile Lighthouse observations
+
+docs/v2/phase-g/mobile.csv and docs/v2/PHASE_G.md compare medians with Phase A. Performance 96–100, A/BP 100, eligible SEO 100, held SEO 69 as expected. Field p75 unavailable. Next finish asset, visual and security evidence then G3.
+
+## Phase G · Verify response policy and document security holds
+
+Added scripts/check-response-policy.mjs and recorded the limited local review in docs/v2/PHASE_G.md. Both response matrices and ws resolution passed. Signature retrieval blocked, independent security review open. Next finish manual contrast correction, rerun final package checks and close G3 on HOLD.
+
+## Phase G · Improve contrast and record the G3 release hold
+
+Final audit in docs/v2/PHASE_G.md. Updated site.css ornament contrast, phase-g captures, check-visual and audit-search. 59 unit, 43 browser, 48 axe, both package and asset audits passed. G3 gates 1, 2, 3 and 5 PASS in tested scope. Gates 4 and 6 BLOCKED. Software HOLD, data partial and unchanged. Next require independent security clearance and explicit owner authorization. Stop at Phase G. No merge or deployment.

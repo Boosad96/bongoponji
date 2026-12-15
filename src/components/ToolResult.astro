@@ -1,0 +1,15 @@
+---
+interface Props { form: string; id: string; reminders?: boolean }
+const { form, id, reminders } = Astro.props;
+---
+<div class="tool-result">
+  <h3>ফলাফল:</h3>
+  <output {id} {form} aria-live="polite"></output>
+  <div class="actions">
+    <button type="button" class="pill" data-copy hidden>কপি করুন</button>
+    <button type="button" class="pill" data-image hidden>শেয়ারের ছবি নিন · PNG</button>
+    {reminders && <button type="button" class="pill" data-remind hidden>স্মারক রাখুন</button>}
+    <button type="reset" class="pill" form={form}>আবার শুরু করুন</button>
+  </div>
+  <small role="status"></small>
+</div>

@@ -39,15 +39,11 @@ jobs:
             scope=$(( $(date -u +%Y) + 1 ))
           fi
           printf '# Kolkata calendar validation\n\nGeneration or comparison did not complete. Published: 0.\n' > calendar-run.md
-          node scripts/validate-kolkata-scheduled.mjs "$scope" calendar-run.md
+          node scripts/validate-kolkata-scheduled.mjs "$scope" calendar-run.md --stage
       - run: npm test
       - run: npm run check
-      - run: npm run build
-      - run: node scripts/check-static.mjs --preview
-      - run: npm run build
-        env:
-          SITE_URL: https://bongoponji.com
-      - run: node scripts/test-worker.mjs
+      - name: Audit no-origin preview and production-origin packages
+        run: node scripts/verify-builds.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Commit verified changes

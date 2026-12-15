@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+import { verifiedFestivals } from '../lib/verified-festivals';
+import { calendarSheet, type Period } from '../lib/studio';
+import { gregorianLabel } from '../lib/dates';
+type Props = Period;
+const { year, month, bengali } = Astro.props;
+const model = calendarSheet({year, month, bengali}, verifiedFestivals.map(({title,date}) => ({title,date})));
+---
+<nav class="calendar-controls" aria-label="ক্যালেন্ডারের সরঞ্জাম">
+  <a href="/panjika/today/">আজকের পঞ্জিকা</a>
+  <a hidden data-current-month>চলতি মাস</a>
+  <button type="button" class="button enhanced" data-print aria-controls="studio" aria-expanded="false"><Icon name="download" />প্রিন্ট বা PDF</button>
+</nav>
+<section id="studio" class="card section" hidden data-period={JSON.stringify({year, month, bengali})} data-events={JSON.stringify(model.events)}>
+  <h2>ক্যালেন্ডার ডাউনলোড · {model.title}</h2>
+  <p>{model.coverage} · {bengali ? 'বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি' : month ? 'গ্রেগরিয়ান ও বাংলাদেশের নাগরিক তারিখ' : 'গ্রেগরিয়ান বর্ষপঞ্জি'}</p>
+  <p>ছবিভিত্তিক PDF। লেখায় পড়তে এই পাতার ক্যালেন্ডার দেখুন।</p>
+  <label><input type="checkbox" data-ink /> কালি সাশ্রয়ী সাদা-কালো</label>
+  <label hidden data-save-location><input type="checkbox" /> PDF বা ছবি রাখার ফোল্ডার বেছে নিন</label>
+  {model.events.length > 0 ? <>
+    <label><input type="checkbox" data-overlay /> পশ্চিমবঙ্গের যাচাইকৃত উৎসব চিহ্নিত করুন · আংশিক তালিকা</label>
+    <ul>{model.events.map(e => <li>{e.title} · {gregorianLabel(e.date)}</li>)}</ul>
+  </> : <p>এই সময়ের জন্য যাচাইকৃত উৎসব প্রকাশিত হয়নি।</p>}
+  <div class="actions">
+    <button class="button" data-output="pdf">A4 PDF নিন</button>
+    <button class="pill" data-output="print">A4 প্রিন্ট</button>
+    {month && <button class="pill" data-output="png">মোবাইল ওয়ালপেপার</button>}
+  </div>
+  <p role="status"></p>
+</section>
+<script>
+  import { measure } from '../lib/measurement';
+  import { calendarCanvas, calendarSheet } from '../lib/studio';
+  import { encode, download } from '../lib/canvas';
+  import { a4Pdf } from '../lib/pdf';
+  import { localDate } from '../lib/dates';
+  import { gregorianSlugs, years } from '../lib/site';
+  const [year, month] = localDate(new Date(), 'Asia/Dhaka').split('-').map(Number);
+  const link = document.querySelector<HTMLAnchorElement>('[data-current-month]');
+  if (link && years.includes(year)) {
+    link.href = '/calendar/' + year + '/' + gregorianSlugs[month - 1] + '/';
+    link.hidden = false;
+  }
+  const studio = document.querySelector<HTMLElement>('#studio')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-print]')!;
+  toggle.addEventListener('click', () => {
+    studio.hidden = !studio.hidden;
+    toggle.setAttribute('aria-expanded', String(!studio.hidden));
+  });
+  // Only an explicit file-system write can tell us that a save finished.
+  const picker = (window as Window & {
+    showSaveFilePicker?: (options: {suggestedName: string}) => Promise<FileSystemFileHandle>
+  }).showSaveFilePicker;
+  const locationOption = studio.querySelector<HTMLLabelElement>('[data-save-location]')!;
+  locationOption.hidden = !picker || window.top !== window;
+  const status = studio.querySelector('[role=status]')!;
+  const buttons = studio.querySelectorAll<HTMLButtonElement>('[data-output]');
+  for (const button of buttons) button.addEventListener('click', async () => {
+    status.textContent = 'তৈরি হচ্ছে…';
+    buttons.forEach(item => item.disabled = true);
+    try {
+      const period = JSON.parse(studio.dataset.period!);
+      const model = calendarSheet(period, JSON.parse(studio.dataset.events!));
+      const output = button.dataset.output;
+      const filename = 'bongoponji-' + period.year + (period.month ? '-' + period.month : '') + '.' + output;
+      const handle = output !== 'print' && picker && locationOption.querySelector('input')!.checked
+        ? await picker.call(window, { suggestedName: filename }) : null;
+      const ink = !!studio.querySelector('[data-ink]:checked');
+      const overlay = !!studio.querySelector('[data-overlay]:checked');
+      const canvas = await calendarCanvas(model, ink, overlay, output === 'png');
+      if (output === 'print') {
+        canvas.id = 'print-sheet';
+        document.querySelector('#print-sheet')?.remove();
+        document.body.append(canvas);
+        window.addEventListener('afterprint', () => canvas.remove(), { once: true });
+        window.print();
+      } else {
+        const file = output === 'png' ? await encode(canvas) :
+          a4Pdf(await encode(canvas, 'image/jpeg'), canvas.width, canvas.height);
+        if (handle) {
+          const stream = await handle.createWritable();
+          await stream.write(file);
+          await stream.close();
+          measure('download_complete');
+          status.textContent = 'ফাইল সংরক্ষণ হয়েছে।';
+          return;
+        }
+        download(file, filename);
+      }
+      status.textContent = 'ক্যালেন্ডার তৈরি হয়েছে।';
+    } catch (error) {
+      status.textContent = error instanceof DOMException && error.name === 'AbortError'
+        ? 'সংরক্ষণ বাতিল হয়েছে।' : 'ফাইল তৈরি হয়নি। ব্রাউজার থেকে এই পাতাটি প্রিন্ট করতে পারেন।';
+    } finally {
+      buttons.forEach(item => item.disabled = false);
+    }
+  });
+</script>

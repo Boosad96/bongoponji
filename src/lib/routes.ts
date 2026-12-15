@@ -2,8 +2,8 @@ import { bdYears, festivals, gregorianMonths, gregorianSlugs, muhurats, years } 
 import { months, monthSlugs } from './bengali';
 import { bn } from './dates';
 import { durgaDescription } from '../data/wb-holidays-2026';
-import { festivalChecked, verifiedFestivals } from './verified-festivals';
-type Page = {
+import { verifiedFestivals } from './verified-festivals';
+export type Page = {
   slug: string; title: string; description: string; kind: 'text' | 'gregorian' | 'bengali' | 'converter' | 'pending' | 'birthday' | 'age';
   festival?: typeof verifiedFestivals[number];
   noindex?: boolean; year?: number; month?: number; links?: { label: string; href: string }[]; bd?: boolean;
@@ -13,13 +13,25 @@ const refreshed = '2026-12-01';
 const link = (slug: string, label: string) => ({ href: `/${slug}/`, label });
 const text = (slug: string, title: string, description: string, kind: Page['kind'] = 'text', noindex = false): Page =>
   ({slug, title, description, kind, noindex});
+function nearbyMonths(year: number, index: number, bengali = false) {
+  const allowed = bengali ? bdYears : years;
+  const names = bengali ? months : gregorianMonths;
+  const slugs = bengali ? monthSlugs : gregorianSlugs;
+  return [index - 1, index + 1].flatMap(position => {
+    const adjacentYear = year + Math.floor(position / 12);
+    if (!allowed.includes(adjacentYear)) return [];
+    const month = (position + 12) % 12;
+    const base = bengali ? 'calendar/bengali-year/' : 'calendar/';
+    return [link(base + adjacentYear + '/' + slugs[month], names[month] + ' ' + bn(adjacentYear))];
+  });
+}
 const gregorian: Page[] = years.flatMap(year => {
   const slug = `calendar/${year}`;
   const monthsList = gregorianSlugs.map((month, i): Page => ({
     ...text(`${slug}/${month}`, `${bn(year)} সালের ${gregorianMonths[i]} মাসের ক্যালেন্ডার`,
       `${bn(year)} সালের ${gregorianMonths[i]} মাস। গ্রেগরিয়ান দিন ও বাংলাদেশের নাগরিক বাংলা তারিখ।`, 'gregorian'),
     year, month: i+1, bd: true, updated: refreshed, links: [link(slug, `${bn(year)} সালের সব মাস`),
-      ...[i-1,i+1].filter(n => gregorianSlugs[n]).map(n => link(`${slug}/${gregorianSlugs[n]}`, gregorianMonths[n]))],
+      ...nearbyMonths(year, i)],
   }));
   return [{
     ...text(slug, `বাংলা ক্যালেন্ডার ${bn(year)}`, `${bn(year)} সালের বাংলা ক্যালেন্ডার। বারো মাস ও বাংলাদেশের নাগরিক বাংলা তারিখ। যাচাই না হওয়া উৎসব এখানে নেই।`, 'gregorian'),
@@ -30,7 +42,7 @@ const bengali: Page[] = bdYears.flatMap(year => {
   const slug = `calendar/bengali-year/${year}`;
   const entries = monthSlugs.map((month, i): Page => ({
     ...text(`${slug}/${month}`, `${months[i]} ${bn(year)}`, `বাংলাদেশের নাগরিক বর্ষপঞ্জি অনুযায়ী ${months[i]} ${bn(year)} মাসের বাংলা ও গ্রেগরিয়ান দিন।`, 'bengali'),
-    year, month: i+1, updated: refreshed, links: [link(slug,`বাংলা সন ${bn(year)}`)],
+    year, month: i+1, updated: refreshed, links: [link(slug,`বাংলা সন ${bn(year)}`), ...nearbyMonths(year, i, true)],
   }));
   return [{ ...text(slug, `বাংলা ক্যালেন্ডার ${bn(year)}`, `বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি অনুযায়ী ${bn(year)} সনের সব মাস ও গ্রেগরিয়ান তারিখ।`, 'bengali'),
     year, updated: refreshed, links: entries.map((page,i) => link(page.slug, months[i])) }, ...entries];
@@ -48,8 +60,8 @@ export const pages: Page[] = [
     ...bdYears.map(year=>link(`calendar/bengali-year/${year}`,`বাংলা সন ${bn(year)}`))]},
   ...gregorian, ...bengali,
   {...text('bangladesh/calendar/2027','বাংলাদেশের নাগরিক বর্ষপঞ্জি ২০২৭','সংশোধিত নাগরিক বাংলা তারিখসহ ২০২৭ সালের ক্যালেন্ডার।','text',true),links:[link('calendar/2027','২০২৭ সালের ক্যালেন্ডার')]},
-  {...text('festivals','বাংলার পূজা ও উৎসব','যাচাইকৃত উৎসব এখানে। যে তারিখ দৈনিক যাচাই পেরোয়নি, সেটি প্রকাশ করা হয় না।'), updated: refreshed, links:[link('festivals/2026','২০২৬-এর উৎসব'), link('festivals/2027','২০২৭-এর উৎসব')]},
-  {...text('festivals/2026','বাংলার উৎসব ২০২৬','২০২৬ সালের পূজার দিনক্ষণ এখনও যাচাইয়ের দরজা পেরোয়নি। প্রকাশিত উৎসব ২০২৭ সালের পাতায় আছে।'), updated: refreshed, links:[link('festivals/2027','২০২৭-এর উৎসব'), link('festivals/durga-puja/2026','দুর্গাপূজা ২০২৬ · যাচাই বাকি')]},
+  {...text('festivals','বাংলার পূজা ও উৎসব','কলকাতার সূর্যোদয়ের তিথি ও নক্ষত্র এবং পশ্চিমবঙ্গের যাচাইকৃত উৎসব দিন, সপ্তাহ বা মাস ধরে খুঁজুন।'), updated: refreshed, links:[link('festivals/2026','২০২৬-এর উৎসব'), link('festivals/2027','২০২৭-এর উৎসব')]},
+  {...text('festivals/2026','বাংলার উৎসব ২০২৬','২০২৬ সালের পূজার দিনক্ষণ এখনও প্রকাশিত হয়নি। সরকারি ছুটির তালিকা ও উৎসবের তারিখের পার্থক্য দেখুন।'), updated: refreshed, links:[link('festivals/2027','২০২৭-এর উৎসব'), link('festivals/durga-puja/2026','দুর্গাপূজা ২০২৬ · যাচাই বাকি')]},
   {...text('festivals/2027','বাংলার উৎসব ২০২৭','২০২৭ সালে যে উৎসবের দিন কলকাতার দৈনিক পঞ্জিকার সঙ্গে মিলেছে, সেগুলি এখানে। বাকি দিন এখনও প্রকাশিত হয়নি।'), updated: refreshed, links:festivalPages.map(page=>link(page.slug,page.title))},
   {...text('festivals/durga-puja/2026','দুর্গাপূজা ২০২৬', durgaDescription, 'text', true), updated: refreshed, links:[link('festivals/2026','২০২৬-এর উৎসব'), link('festivals','সব উৎসব'), link('sources','তথ্যসূত্র')]},
   ...festivalPages.map(page=>({...page,links:[link('festivals/2027','২০২৭-এর সব উৎসব'),link('sources','তথ্যসূত্র')]})),
@@ -57,7 +69,7 @@ export const pages: Page[] = [
   text('tools/date-converter','বাংলা তারিখ রূপান্তর','বাংলাদেশের সংশোধিত নাগরিক নিয়মে ১৬ অক্টোবর ২০১৯ থেকে ৩১ ডিসেম্বর ২০৯৯ পর্যন্ত বাংলা ও গ্রেগরিয়ান তারিখ রূপান্তর করুন।','converter'),
   text('tools/bengali-birthday','বাংলা জন্মদিন','বাংলাদেশের নাগরিক বর্ষপঞ্জিতে জন্মতারিখ ও পরের বাংলা জন্মদিন দেখুন।','birthday'),
   text('tools/age-calculator','বয়স গণনা','বাংলাদেশের নাগরিক বর্ষপঞ্জি অনুযায়ী পূর্ণ বয়স গণনা করুন।','age'),
-  {...text('methodology','গণনাপদ্ধতি','সূর্যোদয়ভিত্তিক দৃক্‌ গণনা, লাহিড়ী অয়নাংশ, বাংলাদেশের নাগরিক নিয়ম, এবং যাচাই না হলে প্রকাশ না করা।'), updated: refreshed},
+  {...text('methodology','গণনাপদ্ধতি','কলকাতায় সূর্যোদয়ের তিথি কীভাবে যাচাই হয় এবং বাংলাদেশের নাগরিক তারিখ কীভাবে গণনা করা হয়, তা জানুন।'), updated: refreshed},
   {...text('sources','তথ্যসূত্র','রাষ্ট্রীয় পঞ্চাঙ্গ, বাংলাদেশের নাগরিক বর্ষপঞ্জি ও পশ্চিমবঙ্গের ছুটির বিজ্ঞপ্তি। কোন সূত্র কী কাজে লাগে।'), updated: refreshed},
   {...text('about','বঙ্গপঞ্জির পরিচয়','স্বাধীন বাংলা ক্যালেন্ডার। নাগরিক বর্ষপঞ্জি ও কলকাতার যাচাইকৃত দৃক্‌ পঞ্জিকা। সরকারি পঞ্জিকা নয়।'), updated: refreshed},
   {...text('contact','যোগাযোগ','তারিখ বা তিথির সংশোধন, মতামত ও সাধারণ প্রশ্ন ইমেলে জানান।'), updated: refreshed},
@@ -68,13 +80,50 @@ export const pages: Page[] = [
   text('corrections','সংশোধন নথি','তথ্যে গরমিল দেখলে সংশ্লিষ্ট পাতার ঠিকানা, শহর, তারিখ ও প্রামাণ্য সূত্র উল্লেখ করুন।','text',true),
 ];
 export const dynamicIndexablePaths = ['/panjika/today/', '/panjika/tomorrow/'];
-export const indexablePaths = ['/', ...dynamicIndexablePaths, ...pages.filter(page => !page.noindex).map(page => `/${page.slug}/`)];
-const priorContentDate = '2026-11-27';
-export function lastModified(path: string, built: string) {
-  if (path === '/' || dynamicIndexablePaths.includes(path)) return built;
-  const slug = path.replace(/^\/|\/$/g, '');
-  const page = pages.find(item => item.slug === slug);
-  if (page?.updated) return page.updated;
-  if (page?.festival) return festivalChecked;
-  return priorContentDate;
+
+// New editorial pages require explicit review of the intent, evidence, links
+// and rendered answer. A missing noindex flag is never an approval.
+const reviewedEditorial = new Set([
+  'calendar', 'festivals', 'festivals/2026', 'festivals/2027', 'holidays/2027',
+  'methodology', 'sources', 'about', 'contact', 'privacy', 'terms', 'disclaimer',
+]);
+const tools = { converter: 'tools/date-converter', birthday: 'tools/bengali-birthday', age: 'tools/age-calculator' };
+
+export function eligiblePage(page: Page): boolean {
+  if (page.noindex || page.kind === 'pending' || !page.title.trim() || !page.description.trim()) return false;
+  if (page.festival) {
+    const record = page.festival;
+    return page.slug === `festivals/${record.slug}/${record.date.slice(0,4)}` &&
+      verifiedFestivals.some(approved => approved.slug === record.slug && approved.date === record.date &&
+        approved.source === record.source && approved.bengaliDate === record.bengaliDate);
+  }
+  if (page.kind === 'text') return reviewedEditorial.has(page.slug);
+  if (page.kind === 'gregorian' || page.kind === 'bengali') {
+    const bengali = page.kind === 'bengali';
+    const { year, month } = page;
+    if (!year || !(bengali ? bdYears : years).includes(year)) return false;
+    const base = (bengali ? 'calendar/bengali-year/' : 'calendar/') + year;
+    if (month === undefined) return page.slug === base;
+    const slug = (bengali ? monthSlugs : gregorianSlugs)[month - 1];
+    return !!slug && page.slug === base + '/' + slug;
+  }
+  return tools[page.kind] === page.slug;
+}
+
+export const indexablePaths = ['/', ...dynamicIndexablePaths, ...pages.filter(eligiblePage).map(page => `/${page.slug}/`)];
+const eligiblePaths = new Set(indexablePaths);
+if (eligiblePaths.size !== indexablePaths.length) throw new Error('Duplicate sitemap path');
+export const eligiblePath = (path: string) => eligiblePaths.has(path);
+
+// Content revisions, never the wall clock or the date an observance occurs.
+// The December 14 revisions cover the new tools, calendar, evidence and answers.
+const revised = new Set([
+  '/', ...dynamicIndexablePaths, '/calendar/', '/festivals/', '/festivals/2026/',
+  '/festivals/2027/', '/methodology/', '/sources/', '/privacy/', '/about/', '/holidays/2027/',
+]);
+export function lastModified(path: string) {
+  if (!eligiblePath(path)) throw new Error('No public revision for ' + path);
+  const page = pages.find(item => path === '/' + item.slug + '/');
+  if (revised.has(path) || page?.festival || (page && page.kind !== 'text')) return '2026-12-14';
+  return page?.updated ?? '2026-11-27';
 }

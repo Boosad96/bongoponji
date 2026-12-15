@@ -55,8 +55,8 @@ export function verifiedCalendar(origin?: string) {
     'VERSION:2.0',
     'PRODID:-//Bongoponji//Verified observances//BN',
     'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    'X-WR-CALNAME:বঙ্গপঞ্জি · যাচাইকৃত উৎসব',
+    'X-WR-CALNAME:বঙ্গপঞ্জি · পশ্চিমবঙ্গের নির্বাচিত যাচাইকৃত উৎসব',
+    'X-WR-CALDESC:শুধু সারাদিনের তারিখ। পূর্ণ তালিকা বা পূজার সময় নয়।',
     ...events.flat(),
     'END:VCALENDAR',
   ];
@@ -64,7 +64,7 @@ export function verifiedCalendar(origin?: string) {
 }
 
 function escapeXml(value: string) {
-  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
 
 export function verifiedFeed(origin?: string) {
@@ -73,11 +73,12 @@ export function verifiedFeed(origin?: string) {
   const entries = verifiedFestivals.map(festival => {
     const path = `/festivals/${festival.slug}/2027/`;
     const href = origin ? new URL(path, origin).href : path;
-    return `<entry><title>${escapeXml(festival.title)} ২০২৭</title><link href="${escapeXml(href)}"/><id>${escapeXml(href)}</id><updated>${updated}</updated><summary>${escapeXml(`${festival.bengaliDate}। ${festival.rule}`)}</summary></entry>`;
+    const id = new URL(path, 'https://bongoponji.com').href;
+    return `<entry><title>${escapeXml(festival.title)} ২০২৭</title><link href="${escapeXml(href)}"/><id>${escapeXml(id)}</id><updated>${updated}</updated><summary>${escapeXml(`${festival.date} · সারাদিন · ${festival.bengaliDate}। ${festival.rule}`)}</summary></entry>`;
   });
   if (origin) {
     const list = new URL('/holidays/2027/', origin).href;
     entries.unshift(`<entry><title>২০২৭ সালের যাচাইকৃত উৎসব</title><link href="${escapeXml(list)}"/><id>${escapeXml(list)}</id><updated>2026-12-01T00:00:00Z</updated><summary>যে উৎসব কলকাতার দৈনিক যাচাই পেরিয়েছে, শুধু সেগুলি।</summary></entry>`);
   }
-  return `<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>বঙ্গপঞ্জি</title><author><name>বঙ্গপঞ্জি</name></author>${self ? `<link rel="self" href="${escapeXml(self)}"/>` : ''}${origin ? `<link href="${escapeXml(origin)}"/>` : ''}<updated>${origin ? '2026-12-01T00:00:00Z' : updated}</updated><id>${escapeXml(self || 'urn:bongoponji:feed')}</id>${entries.join('')}</feed>`;
+  return `<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>বঙ্গপঞ্জি</title><subtitle>পশ্চিমবঙ্গের নির্বাচিত যাচাইকৃত উৎসব। পূর্ণ তালিকা বা পূজার সময় নয়।</subtitle><author><name>বঙ্গপঞ্জি</name></author>${self ? `<link rel="self" href="${escapeXml(self)}"/>` : ''}${origin ? `<link href="${escapeXml(origin)}"/>` : ''}<updated>${origin ? '2026-12-01T00:00:00Z' : updated}</updated><id>${escapeXml(self || 'urn:bongoponji:feed')}</id>${entries.join('')}</feed>`;
 }

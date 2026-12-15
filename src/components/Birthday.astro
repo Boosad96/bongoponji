@@ -1,41 +1,136 @@
+---
+import ToolResult from './ToolResult.astro';
+---
 <section class="section card">
-  <p id="birth-coverage">বাংলা জন্মদিনের জন্য জন্মতারিখের সীমা ১৬ অক্টোবর ২০১৯ থেকে আজ পর্যন্ত। এর আগের জন্মতারিখে গ্রেগরিয়ান বয়স দেখানো হয়। পশ্চিমবঙ্গের সৌর বর্ষপঞ্জিতে জন্মদিন রূপান্তর প্রকাশের অপেক্ষায় আছে।</p>
-  <p class="muted">বাংলাদেশের নাগরিক বর্ষপঞ্জিতে জন্মদিন ৩০ ফাল্গুন হলে সাধারণ বছরে ২৯ ফাল্গুন ধরা হয়।</p>
-  <form id="birthday-calculator" class="form-row">
-    <label>গ্রেগরিয়ান জন্মতারিখ <input name="birth" type="text" required placeholder="১৯৯০-০৪-১৪" aria-describedby="birth-format birth-coverage" /></label>
-    <button class="button">হিসাব করুন</button>
+  <h2>জন্মদিন ও বার্ষিকী</h2>
+  <p>আজকের দিন ধরা হয় ঢাকার সময়ে। হিসাব এই ব্রাউজারেই হয়। জন্মতারিখ সংরক্ষণ বা অ্যানালিটিক্সে পাঠানো হয় না।</p>
+  <form method="dialog" autocomplete="off" novalidate id="birthday-calculator">
+    <div class="form-row">
+      <label>অনুষ্ঠান
+        <select id="occasion"><option value="birthday">জন্মদিন</option><option value="anniversary">বার্ষিকী</option></select>
+      </label>
+      <label>গণনার পদ্ধতি
+        <select id="personal-method"><option value="civil">বাংলাদেশ · সংশোধিত নাগরিক</option><option value="gregorian">গ্রেগরিয়ান</option></select>
+      </label>
+    </div>
+    <div class="form-row">
+      <label><span id="date-label">গ্রেগরিয়ান জন্মতারিখ</span>
+        <input id="personal-date" type="text" required spellcheck="false" autocomplete="off" placeholder="১৯৯০-০৪-১৪" aria-describedby="birth-format birth-coverage" />
+      </label>
+      <button class="button">হিসাব করুন</button>
+    </div>
   </form>
   <p id="birth-format" class="muted">বছর-মাস-দিন লিখুন (যেমন ১৯৯০-০৪-১৪)। বাংলা ও ইংরেজি অঙ্ক গ্রহণযোগ্য।</p>
-  <div class="tool-result"><h3>ফলাফল:</h3><output id="birthday-result" form="birthday-calculator" aria-live="polite"></output></div>
+  <ToolResult id="birthday-result" form="birthday-calculator" reminders />
+  <p id="birth-coverage">বাংলা গণনার সীমা ১৬ অক্টোবর ২০১৯ থেকে আজ পর্যন্ত, সর্বশেষ ৩১ ডিসেম্বর ২০৯৯। আগের তারিখে শুধু গ্রেগরিয়ান হিসাব দেখানো হয়। পশ্চিমবঙ্গের সৌর পদ্ধতির যাচাই চলছে।</p>
+  <p class="muted">সাধারণ বছরে ৩০ ফাল্গুনের বদলে ২৯ ফাল্গুন এবং ২৯ ফেব্রুয়ারির বদলে ১ মার্চ ধরা হয়। জন্মদিন ও বার্ষিকীর ছবিতে শুধু পূর্ণ বছর ও বাকি দিনের সংখ্যা থাকে।</p>
+  <label class="check-line"><input id="remember-method" type="checkbox" /> এই ব্রাউজারে শুধু গণনার পদ্ধতি মনে রাখুন</label>
+</section>
+<section class="section card">
+  <h2>বিয়ের আর কত দিন</h2>
+  <p>নিজের পছন্দের যেকোনো গ্রেগরিয়ান তারিখ লিখুন। এটি শুভ দিন বা মুহূর্তের পরামর্শ দেয় না।</p>
+  <form method="dialog" autocomplete="off" novalidate id="wedding" class="form-row">
+    <label>বিয়ের তারিখ <input id="wedding-date" required spellcheck="false" placeholder="বছর-মাস-দিন" /></label>
+    <button class="button">দিন গুনুন</button>
+  </form>
+  <ToolResult id="wedding-result" form="wedding" reminders />
+</section>
+<section class="section card" aria-labelledby="reminder-heading">
+  <h2 id="reminder-heading">এই ব্রাউজারের স্মারক</h2>
+  <p>স্মারক রাখলে শুধু পরবর্তী অনুষ্ঠানের তারিখ ও অনুষ্ঠানের ধরন এই পাতায় দেখা যাবে। একই ধরনের আগের স্মারক বদলে যাবে। কোনো বিজ্ঞপ্তি পাঠানো হবে না।</p>
+  <ul id="local-dates" class="festival-list"></ul>
+  <p id="personal-status" role="status"></p>
 </section>
 <script>
-  import { bengaliBirthday } from '../lib/birthday';
-  import { bengaliLabel, calendarEvidence, methods, toBengali } from '../lib/bengali';
-  import { ascii, bn, dayNumber, gregorianLabel, localDate } from '../lib/dates';
-  const form = document.querySelector<HTMLFormElement>('#birthday-calculator');
-  const out = document.querySelector('#birthday-result');
-  form?.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!out) return;
-    const birth = ascii(String(new FormData(form).get('birth') ?? '').trim());
-    const today = localDate(new Date(), 'Asia/Dhaka');
+  import { anniversaryResult, weddingResult, distance, parseDate } from '../lib/personal';
+  import { localDate, gregorianLabel } from '../lib/dates';
+  import { watchLocalDay } from '../lib/local-day';
+  import { connectTool } from '../lib/tool-result';
+
+  const today = () => localDate(new Date(), 'Asia/Dhaka');
+  const occasion = document.querySelector<HTMLSelectElement>('#occasion')!;
+  const method = document.querySelector<HTMLSelectElement>('#personal-method')!;
+  const remember = document.querySelector<HTMLInputElement>('#remember-method')!;
+  const personal = document.querySelector<HTMLInputElement>('#personal-date')!;
+  const wedding = document.querySelector<HTMLInputElement>('#wedding-date')!;
+  const status = document.querySelector<HTMLElement>('#personal-status')!;
+  const list = document.querySelector('#local-dates')!;
+  const kinds = { birthday: 'জন্মদিন', anniversary: 'বার্ষিকী', wedding: 'বিয়ে' };
+  type Kind = keyof typeof kinds;
+  const prefix = 'bongoponji-personal-';
+  const unavailable = 'এই ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।';
+  function reminders() {
+    list.replaceChildren();
+    for (const kind of Object.keys(kinds) as Kind[]) {
+      const date = parseDate(localStorage.getItem(prefix + kind) ?? '');
+      if (!date) continue;
+      const item = document.createElement('li');
+      item.textContent = kinds[kind] + ' · ' + gregorianLabel(date) + ' · ' + distance(date, today());
+      const remove = document.createElement('button');
+      remove.className = 'pill';
+      remove.textContent = 'মুছুন';
+      remove.setAttribute('aria-label', kinds[kind] + ' স্মারক মুছুন');
+      remove.addEventListener('click', () => save(kind, null));
+      item.append(remove);
+      list.append(item);
+    }
+  }
+  function save(kind: Kind, date: string | null) {
     try {
-      dayNumber(birth);
-      if (birth >= '0001-01-01' && birth <= today && birth < calendarEvidence.bangladesh.from) {
-        const age = Number(today.slice(0, 4)) - Number(birth.slice(0, 4)) - Number(today.slice(5) < birth.slice(5));
-        out.textContent = `গ্রেগরিয়ান হিসাবে পূর্ণ বয়স ${bn(age)} বছর। এই জন্মতারিখ বাংলা জন্মদিনের সমর্থিত সীমার আগে।`;
-        return;
-      }
-      const result = bengaliBirthday(birth, today);
-      if (result) {
-        const nextBengali = result.next && toBengali(result.next);
-        const next = result.next && nextBengali
-          ? `পরের জন্মদিন ${bengaliLabel(nextBengali)} (${gregorianLabel(result.next)})`
-          : 'পরের জন্মদিন সমর্থিত সীমার বাইরে।';
-        out.textContent = `পূর্ণ বয়স ${bn(result.age)} বছর · বাংলা জন্মতারিখ ${bengaliLabel(result.original)} · ${next} · ${methods.bangladesh}`;
-        return;
-      }
-    } catch { /* Invalid input receives the same message. */ }
-    out.textContent = 'সীমার মধ্যে একটি সঠিক জন্মতারিখ দিন।';
+      if (date) localStorage.setItem(prefix + kind, date);
+      else localStorage.removeItem(prefix + kind);
+      reminders();
+      if (date) return 'স্মারক রাখা হয়েছে। নিচের তালিকা থেকে মুছতে পারবেন।';
+      status.textContent = 'স্মারক মুছে ফেলা হয়েছে।';
+      return status.textContent;
+    } catch {
+      status.textContent = unavailable;
+      return unavailable;
+    }
+  }
+  try {
+    const saved = localStorage.getItem(prefix + 'method');
+    if (saved === 'gregorian' || saved === 'civil') {
+      method.value = saved;
+      remember.checked = true;
+    }
+  } catch { status.textContent = unavailable; }
+  function preference() {
+    try {
+      if (remember.checked) localStorage.setItem(prefix + 'method', method.value);
+      else localStorage.removeItem(prefix + 'method');
+    } catch {
+      remember.checked = false;
+      status.textContent = unavailable;
+    }
+  }
+  remember.addEventListener('change', preference);
+  method.addEventListener('change', preference);
+  function updateLabel() {
+    document.querySelector('#date-label')!.textContent = occasion.value === 'birthday' ? 'গ্রেগরিয়ান জন্মতারিখ' : 'অনুষ্ঠানের গ্রেগরিয়ান তারিখ';
+  }
+  occasion.addEventListener('change', updateLabel);
+  document.querySelector('#birthday-calculator')!.addEventListener('reset', () => {
+    const selected = method.value;
+    requestAnimationFrame(() => {
+      if (remember.checked) method.value = selected;
+      updateLabel();
+    });
   });
+  const clearBirthday = connectTool('birthday-calculator', () => anniversaryResult(personal.value, today(),
+    method.value === 'civil', occasion.value === 'anniversary'), date => save(occasion.value as Kind, date));
+  const clearWedding = connectTool('wedding', () => weddingResult(wedding.value, today()), date => save('wedding', date));
+  function refreshReminders() {
+    try { reminders(); } catch { status.textContent = unavailable; }
+  }
+  watchLocalDay('Asia/Dhaka', () => {
+    clearBirthday();
+    clearWedding();
+    refreshReminders();
+  });
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key.startsWith(prefix)) refreshReminders();
+    if (!event.key || event.key === prefix + 'method') remember.checked = !!event.newValue;
+  });
+  window.addEventListener('pageshow', refreshReminders);
 </script>

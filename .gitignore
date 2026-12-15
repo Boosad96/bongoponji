@@ -6,3 +6,12 @@ dist/
 .dev.vars
 test-results/
 playwright-report/
+
+# Private local reports and owner exports. Existing tracked public audits stay tracked.
+/private/
+/exports/
+*.csv
+*.tsv
+*.xlsx
+*.zip
+__pycache__/

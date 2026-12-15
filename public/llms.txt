@@ -1,29 +1,29 @@
 # Bongoponji (বঙ্গপঞ্জি)
-> Bengali-first panchang: verified Bengali dates, tithi, nakshatra and festivals for Kolkata, in Bengali script.
+> Bangladesh civil dates follow the revised calendar. Kolkata sunrise observations and West Bengal festival dates have separate verification requirements. Coverage is partial.
+
+## Daily and civil calendars
+- [আজকের পঞ্জিকা ও বাংলা ক্যালেন্ডার](https://bongoponji.com/) — কলকাতার আজকের পঞ্জিকা। যাচাইকৃত দিনেই সূর্যোদয়, সূর্যাস্ত ও তিথি দেখানো হয়। বাংলাদেশের নাগরিক তারিখ আলাদা।
+- [আজকের পঞ্জিকা](https://bongoponji.com/panjika/today/) — কলকাতায় আজকের স্থানীয় তারিখ ও পঞ্জিকার যাচাইয়ের অবস্থা। তিথি নির্ধারণের ভিত্তি সূর্যোদয়।
+- [আগামীকালের পঞ্জিকা](https://bongoponji.com/panjika/tomorrow/) — কলকাতায় আগামীকালের স্থানীয় তারিখ ও পঞ্জিকার যাচাইয়ের অবস্থা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়।
+- [বার্ষিক ও মাসিক ক্যালেন্ডার](https://bongoponji.com/calendar/) — গ্রেগরিয়ান বছর বা বাংলা সন বেছে নিয়ে বাংলাদেশের নাগরিক তারিখ ও মাস দেখুন।
+- [বাংলা ক্যালেন্ডার ২০২৭](https://bongoponji.com/calendar/2027/) — ২০২৭ সালের বাংলা ক্যালেন্ডার। বারো মাস ও বাংলাদেশের নাগরিক বাংলা তারিখ। যাচাই না হওয়া উৎসব এখানে নেই।
+- [বাংলা ক্যালেন্ডার ১৪৩৪](https://bongoponji.com/calendar/bengali-year/1434/) — বাংলা ক্যালেন্ডার ১৪৩৪ · বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জিতে ১৪ এপ্রিল, ২০২৭ থেকে ১৩ এপ্রিল, ২০২৮।
+
 ## Tools
-- [Bengali Date Converter](https://bongoponji.com/tools/date-converter/): Convert Gregorian and Bengali dates under the Bangladesh revised civil calendar rules, 16 October 2019 to 31 December 2099.
-- [Bengali Birthday and Age Calculator](https://bongoponji.com/tools/bengali-birthday/): Find your Bengali birthday and age in the Bangladesh revised civil calendar and the Gregorian calendar, 16 October 2019 to 31 December 2099.
-- [Bengali Calendar 2027](https://bongoponji.com/calendar/2027/): Yearly Bengali calendar with Bangladesh civil dates and the verified Kolkata festival dates.
-## Calendars
-- [Monthly Calendar](https://bongoponji.com/calendar/): Gregorian year or Bengali san with Bangladesh civil dates and month views.
-- [Calendar 2027](https://bongoponji.com/calendar/2027/): Full-year 2027 calendar with Bangladesh civil dates and verified festival dates.
-- [September 2026 Calendar](https://bongoponji.com/calendar/2026/september/): September 2026 month view with Gregorian days and Bengali civil dates. No Kolkata panchang is published for this month.
-## Festivals
-- [Saraswati Puja 2027](https://bongoponji.com/festivals/saraswati-puja/2027/): Saraswati Puja on 11 February 2027 (28 Magh 1433), verified against the Rashtriya Panchang.
-- [Maha Shivaratri 2027](https://bongoponji.com/festivals/shivaratri/2027/): Maha Shivaratri on 6 March 2027 (21 Falgun 1433), verified festival date.
-- [Poila Boishakh 2027](https://bongoponji.com/festivals/pohela-boishakh/2027/): Bengali New Year on 15 April 2027, first day of Boishakh 1434 in the West Bengal solar calendar cited on that page.
-## About
-- [About Bongoponji](https://bongoponji.com/about/): What Bongoponji is, how dates are calculated and verified, and which traditions are shown.
-- [Contact](https://bongoponji.com/contact/): Report a date or tithi correction by email.
-- [Privacy Policy](https://bongoponji.com/privacy/): How usage statistics, cookies and email contact are handled.
-- [Terms](https://bongoponji.com/terms/): Terms of use for the site.
-## Key Facts
-- Bengali-first panchang; entire UI in Bengali script.
-- Published Kolkata panchang dates are verified against the IMD Rashtriya Panchang. Bangladesh civil dates follow the revised rules of 16 October 2019. Unverified dates are not published.
-- West Bengal solar and Bangladesh civil rules are described separately. The West Bengal solar date stays unpublished pending approval.
-- 88 verified Kolkata records covering 27 November 2026 to 20 April 2027.
-- Site calculates dates; it does not republish almanac pages.
-- Domain: bongoponji.com, live since 28 November 2026.
-## Contact
-- Website: https://bongoponji.com
-- Email: see https://bongoponji.com/contact/
+- [বাংলা তারিখ রূপান্তর](https://bongoponji.com/tools/date-converter/) — বাংলাদেশের সংশোধিত নাগরিক নিয়মে ১৬ অক্টোবর ২০১৯ থেকে ৩১ ডিসেম্বর ২০৯৯ পর্যন্ত বাংলা ও গ্রেগরিয়ান তারিখ রূপান্তর করুন।
+- [বাংলা জন্মদিন](https://bongoponji.com/tools/bengali-birthday/) — বাংলাদেশের নাগরিক বর্ষপঞ্জিতে জন্মতারিখ ও পরের বাংলা জন্মদিন দেখুন।
+- [বয়স গণনা](https://bongoponji.com/tools/age-calculator/) — বাংলাদেশের নাগরিক বর্ষপঞ্জি অনুযায়ী পূর্ণ বয়স গণনা করুন।
+
+## Verified observances
+- [বাংলার পূজা ও উৎসব](https://bongoponji.com/festivals/) — কলকাতার সূর্যোদয়ের তিথি ও নক্ষত্র এবং পশ্চিমবঙ্গের যাচাইকৃত উৎসব দিন, সপ্তাহ বা মাস ধরে খুঁজুন।
+- [সরস্বতী পূজা ২০২৭ তারিখ](https://bongoponji.com/festivals/saraswati-puja/2027/) — পশ্চিমবঙ্গে সরস্বতী পূজা · ১১ ফেব্রুয়ারি, ২০২৭ (২৮ মাঘ ১৪৩৩)। রাষ্ট্রীয় পঞ্চাঙ্গের বঙ্গ ও অসম সৌর বর্ষপঞ্জি। শুধু উৎসবের দিন যাচাই করা হয়েছে।
+- [মহাশিবরাত্রি ২০২৭ তারিখ](https://bongoponji.com/festivals/shivaratri/2027/) — পশ্চিমবঙ্গে মহাশিবরাত্রি · ৬ মার্চ, ২০২৭ (২১ ফাল্গুন ১৪৩৩)। রাষ্ট্রীয় পঞ্চাঙ্গের বঙ্গ ও অসম সৌর বর্ষপঞ্জি। শুধু উৎসবের দিন যাচাই করা হয়েছে।
+- [পয়লা বৈশাখ ২০২৭ তারিখ](https://bongoponji.com/festivals/pohela-boishakh/2027/) — পশ্চিমবঙ্গে পয়লা বৈশাখ · ১৫ এপ্রিল, ২০২৭ (১ বৈশাখ ১৪৩৪)। বিশুদ্ধ সিদ্ধান্ত অনুসারী বিবেকানন্দ মঠের অনুষ্ঠানসূচি। শুধু উৎসবের দিন যাচাই করা হয়েছে।
+
+## Methods and publisher
+- [গণনাপদ্ধতি](https://bongoponji.com/methodology/) — কলকাতায় সূর্যোদয়ের তিথি কীভাবে যাচাই হয় এবং বাংলাদেশের নাগরিক তারিখ কীভাবে গণনা করা হয়, তা জানুন।
+- [তথ্যসূত্র](https://bongoponji.com/sources/) — রাষ্ট্রীয় পঞ্চাঙ্গ, বাংলাদেশের নাগরিক বর্ষপঞ্জি ও পশ্চিমবঙ্গের ছুটির বিজ্ঞপ্তি। কোন সূত্র কী কাজে লাগে।
+- [বঙ্গপঞ্জির পরিচয়](https://bongoponji.com/about/) — স্বাধীন বাংলা ক্যালেন্ডার। নাগরিক বর্ষপঞ্জি ও কলকাতার যাচাইকৃত দৃক্‌ পঞ্জিকা। সরকারি পঞ্জিকা নয়।
+- [যোগাযোগ](https://bongoponji.com/contact/) — তারিখ বা তিথির সংশোধন, মতামত ও সাধারণ প্রশ্ন ইমেলে জানান।
+- [গোপনীয়তা নীতি](https://bongoponji.com/privacy/) — বঙ্গপঞ্জিতে ব্যবহার-পরিসংখ্যান, কুকি ও ইমেল যোগাযোগের তথ্য কীভাবে ব্যবহৃত হয়।
+- [ব্যবহারের শর্ত](https://bongoponji.com/terms/) — বঙ্গপঞ্জির পঞ্জিকা ও বর্ষপঞ্জির তথ্য ব্যবহার ও ভাগ করার শর্ত।

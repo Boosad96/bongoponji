@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+import type { Card } from '../lib/cards';
+interface Props { card: Card; festival?: boolean }
+const { card, festival } = Astro.props;
+---
+<button type="button" class="button enhanced" id={festival ? 'share-festival' : 'share-daily'} data-card={JSON.stringify(card)}>শেয়ার করুন</button>
+<dialog id="share-options" aria-labelledby="share-title">
+  <div class="section-head">
+    <h2 id="share-title">{festival ? 'উৎসবের তথ্য' : 'দিনের তথ্য'} শেয়ার করুন</h2>
+    <form method="dialog"><button class="icon-button" aria-label="বন্ধ করুন"><Icon name="close" /></button></form>
+  </div>
+  <div data-preview role="img" aria-label={[card.region, card.title, card.subtitle, card.note].join(' · ')}></div>
+  <div class="actions">
+    <button class="button" data-save disabled>ছবি নিন · PNG</button>
+    <button class="pill" data-square aria-pressed="false">বর্গাকার</button>
+    <button class="pill" data-share hidden>অন্য অ্যাপে পাঠান</button>
+  </div>
+  <label>{festival ? 'পাতার ঠিকানা' : 'মূল পাতার লিংক · বাছাই করা তারিখ বা শহর ছাড়া'}<input readonly /></label>
+  <button class="pill" data-copy-url>লিংক কপি করুন</button>
+  <p role="status"></p>
+</dialog>
+<script>
+  import { measure } from '../lib/measurement';
+  import { cardCanvas } from '../lib/card-canvas';
+  import { encode, download } from '../lib/canvas';
+  import type { Card } from '../lib/cards';
+  const dialog = document.querySelector<HTMLDialogElement>('#share-options')!;
+  const trigger = document.querySelector<HTMLButtonElement>('[data-card]')!;
+  const card: Card = JSON.parse(trigger.dataset.card!);
+  const input = dialog.querySelector('input')!;
+  const status = dialog.querySelector('[role=status]')!;
+  const preview = dialog.querySelector('[data-preview]')!;
+  const save = dialog.querySelector<HTMLButtonElement>('[data-save]')!;
+  const square = dialog.querySelector<HTMLButtonElement>('[data-square]')!;
+  const share = dialog.querySelector<HTMLButtonElement>('[data-share]')!;
+  // Share only the public path, even when the card is opened on a preview.
+  const url = 'https://bongoponji.com' + location.pathname;
+  let file: File | undefined;
+  async function render() {
+    save.disabled = square.disabled = share.disabled = true;
+    status.textContent = '';
+    file = undefined;
+    preview.replaceChildren();
+    try {
+      const portrait = square.getAttribute('aria-pressed') === 'true';
+      const canvas = await cardCanvas(card, portrait);
+      file = new File([await encode(canvas)], 'bongoponji-' + card.date + '.png', { type: 'image/png' });
+      preview.append(canvas);
+      save.disabled = false;
+    } catch {
+      preview.textContent = preview.getAttribute('aria-label');
+      status.textContent = 'ছবি তৈরি হয়নি। লিংক কপি করতে পারেন।';
+    } finally {
+      square.disabled = share.disabled = false;
+    }
+  }
+  trigger.addEventListener('click', () => {
+    input.value = url;
+    dialog.showModal();
+    measure('share_intent');
+    render();
+  });
+  square.addEventListener('click', () => {
+    square.setAttribute('aria-pressed', String(square.getAttribute('aria-pressed') !== 'true'));
+    render();
+  });
+  save.addEventListener('click', () => file && download(file, file.name));
+  dialog.querySelector('[data-copy-url]')!.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'পাতার ঠিকানা কপি হয়েছে।';
+    } catch {
+      input.select();
+      status.textContent = 'নির্বাচিত ঠিকানা কপি করুন।';
+    }
+  });
+  if (typeof navigator.share === 'function') {
+    share.hidden = false;
+    share.addEventListener('click', async () => {
+      try {
+        const text = preview.getAttribute('aria-label')!;
+        await navigator.share(file && navigator.canShare?.({ files: [file] }) ? { files: [file], text } : { text, url });
+        dialog.close();
+      } catch { status.textContent = 'পাঠানো হয়নি। লিংক কপি করুন বা ছবি নিন।'; }
+    });
+  }
+</script>

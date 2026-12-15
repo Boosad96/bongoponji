@@ -1,5 +1,7 @@
 ---
 import '../styles/site.css';
+import { publicationMeta } from '../lib/metadata';
+import Navigation from './Navigation.astro';
 import GoogleAnalytics from './GoogleAnalytics.astro';
 import latinFont from '@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-latin-wght-normal.woff2?url';
 import bengaliFont from '@fontsource-variable/noto-sans-bengali/files/noto-sans-bengali-bengali-wght-normal.woff2?url';
@@ -9,19 +11,17 @@ import { organizationLd } from '../lib/organization';
 import { publicEmail } from '../lib/site';
 interface FaqItem { question: string; answer: string }
 interface ListItem { name: string; path: string }
-interface Props { title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; faq?: readonly FaqItem[]; listItems?: readonly ListItem[] }
-const { title, description, noindex = false, noCanonical = false, home = false, preloadBengali = false, stableFont = false, festival, faq, listItems } = Astro.props;
-const canonical = !noCanonical && Astro.site && new URL(Astro.url.pathname, Astro.site);
-const indexable = canonical && !noindex && !Astro.url.search;
-const fullTitle = `${title} | বঙ্গপঞ্জি`;
-const image = canonical && new URL('/og-default.png', canonical);
-const imageAlt = 'বঙ্গপঞ্জি — bongoponji.com';
+import type { Card } from '../lib/cards';
+interface Props { locale?: 'bn_BD' | 'bn_IN'; privateTool?: boolean; card?: Card; title: string; description: string; noindex?: boolean; noCanonical?: boolean; home?: boolean; preloadBengali?: boolean; stableFont?: boolean; festival?: typeof verifiedFestivals[number]; faq?: readonly FaqItem[]; listItems?: readonly ListItem[] }
+const { title, description, home = false, preloadBengali = false, stableFont = false, festival, faq, listItems } = Astro.props;
+const { canonical, indexable, image, imageAlt, fullTitle, language } = publicationMeta(Astro.site, Astro.url, Astro.props);
+const installable = import.meta.env.PROD && Astro.site?.origin === 'https://bongoponji.com';
 const webApplication = canonical && Astro.url.pathname === '/tools/date-converter/' && {
   '@context': 'https://schema.org', '@type': 'WebApplication', name: title, url: canonical.href,
   inLanguage: 'bn', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
-  offers: { '@type': 'Offer', price: 0, priceCurrency: 'BDT' },
+  description,
 };
-const schemaOrigin = Astro.site?.origin ?? 'https://bongoponji.pages.dev';
+const schemaOrigin = Astro.site?.origin ?? 'https://bongoponji.com';
 const schemaUrl = new URL(Astro.url.pathname, schemaOrigin).href;
 const crumbs = home ? [] : breadcrumbs(Astro.url.pathname, title).filter(crumb => crumb.name.trim());
 const publisher = home && organizationLd(schemaOrigin);
@@ -43,11 +43,11 @@ const schema = home
     };
 const festivalPage = festival && {
   '@context': 'https://schema.org', '@type': 'WebPage', url: schemaUrl, name: title,
-  description: festival.note, inLanguage: 'bn', temporalCoverage: festival.date, citation: festival.source,
+  description, inLanguage: 'bn', temporalCoverage: festival.date, citation: festival.source,
   spatialCoverage: { '@type': 'Place', name: 'পশ্চিমবঙ্গ' },
 };
 const faqSchema = faq && faq.length > 0 && {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
+  '@context': 'https://schema.org', '@type': 'FAQPage', url: schemaUrl, inLanguage: language,
   mainEntity: faq.map(item => ({
     '@type': 'Question', name: item.question,
     acceptedAnswer: { '@type': 'Answer', text: item.answer },
@@ -62,10 +62,9 @@ const itemList = listItems && listItems.length > 0 && {
 };
 const jsonLd = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
 const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, itemList].filter(Boolean);
-const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জিকা'],['/calendar/','ক্যালেন্ডার'],['/festivals/','উৎসব'],['/tools/date-converter/','তারিখ রূপান্তর']];
 ---
 <!doctype html>
-<html lang="bn" class:list={{ 'stable-font': stableFont }}>
+<html lang={language} class:list={{ 'stable-font': stableFont }}>
 <head>
   <meta charset="UTF-8" />
   {preloadBengali && <link rel="preload" href={bengaliFont} as="font" type="font/woff2" crossorigin="anonymous" />}
@@ -73,17 +72,19 @@ const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জি
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
   <meta name="robots" content={indexable ? 'index,follow' : 'noindex,follow'} />
-  <meta name="theme-color" content="#8d342a" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1d1715" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#781f32" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15221f" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" sizes="192x192" href="/icon-192.png" type="image/png" />
+  {installable && <link rel="manifest" href="/manifest.webmanifest" />}
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {canonical && <link rel="canonical" href={canonical} />}
   {indexable && canonical && <link rel="alternate" hreflang="bn" href={canonical} />}
   {indexable && canonical && <link rel="alternate" hreflang="x-default" href={canonical} />}
   {indexable && canonical && <link rel="alternate" type="application/atom+xml" title="বঙ্গপঞ্জি" href={new URL('/feed.xml', canonical)} />}
   <meta property="og:type" content="website" />
-  <meta property="og:locale" content="bn_IN" />
+  <meta property="og:locale" content={Astro.props.locale ?? 'bn_IN'} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   {canonical && <meta property="og:url" content={canonical} />}
@@ -97,19 +98,20 @@ const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জি
   {image && <meta name="twitter:image" content={image.href} />}
   {image && <meta name="twitter:image:alt" content={imageAlt} />}
   <title>{fullTitle}</title>
-  <GoogleAnalytics />
+  {Astro.props.privateTool && <meta name="referrer" content="no-referrer" />}
+  <GoogleAnalytics privateTool={Astro.props.privateTool} notFound={Astro.props.noCanonical} verifiedFestival={Boolean(festival)} />
   {blocks.map(block => <script type="application/ld+json" set:html={jsonLd(block)} />)}
   <script is:inline>
-    try { document.documentElement.dataset.theme = localStorage.getItem('bongoponji-theme') || ''; } catch {}
+    document.documentElement.classList.add('js');
+    try {
+      const theme = localStorage.getItem('bongoponji-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
   </script>
 </head>
 <body>
   <a class="skip" href="#main">মূল অংশে যান</a>
-  <header class="top"><div class="wrap header-inner">
-    <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" /><span>বঙ্গপঞ্জি</span></a>
-    <nav aria-label="প্রধান মেনু">{links.map(([href,label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}</nav>
-    <button class="theme" id="theme" type="button" aria-label="আলো বা অন্ধকার রং বদলান">রং বদলান</button>
-  </div></header>
+  <Navigation />
   <main id="main" class="wrap">
     {crumbs.length > 0 && <nav class="crumb" aria-label="আপনি এখানে"><ol>{crumbs.map((crumb, index) => <li>
       {crumb.href && index < crumbs.length - 1 ? <a href={crumb.href}>{crumb.name}</a> : <span aria-current="page">{crumb.name}</span>}
@@ -117,8 +119,13 @@ const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জি
     <slot />
   </main>
   <footer><div class="wrap footer-inner">
-    <div><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" /><span>বঙ্গপঞ্জি</span></a><p>বাংলার প্রতিদিন, বাংলার সময়।</p></div>
+    <div><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" loading="lazy" decoding="async" /><span>বঙ্গপঞ্জি</span></a><p>বাংলার প্রতিদিন, বাংলার সময়।</p></div>
     <nav aria-label="সাইটের তথ্য"><a href="/holidays/2027/">২০২৭-এর তালিকা</a><a href="/widgets/">উইজেট</a><a href="/methodology/">গণনাপদ্ধতি</a><a href="/sources/">তথ্যসূত্র</a><a href="/corrections/">সংশোধন</a><a href="/about/">পরিচয়</a><a href="/contact/">যোগাযোগ</a><a href="/disclaimer/">দাবিত্যাগ</a><a href="/privacy/">গোপনীয়তা</a><a href="/terms/">ব্যবহারের শর্ত</a></nav>
+    {installable && <details>
+      <summary>অ্যাপ ইনস্টল ও অফলাইন ব্যবহার</summary>
+      <p>সমর্থিত ব্রাউজারের মেনুতে ইনস্টল বেছে নিন। আইফোনে সাফারির শেয়ার মেনু থেকে হোম স্ক্রিনে যোগ করুন। ব্রাউজার ও ডিভাইস অনুযায়ী সুবিধা বদলায়।</p>
+      <p>প্রথমবার অনলাইনে ফাইল সংরক্ষণ হলে অফলাইনে ২০২৭ সালের বাংলাদেশের নাগরিক ক্যালেন্ডার PDF পাবেন। দৈনিক পঞ্জিকা দেখতে সংযোগ লাগে।</p>
+    </details>}
     <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
   </div></footer>
   <script>
@@ -129,5 +136,11 @@ const links = [['/','প্রচ্ছদ'],['/panjika/today/','পঞ্জি
       try { localStorage.setItem('bongoponji-theme', root.dataset.theme); } catch {}
     });
   </script>
+  {installable && <script is:inline>
+    if (window.top === window && 'serviceWorker' in navigator &&
+        ['bongoponji.com', 'localhost', '127.0.0.1'].includes(location.hostname)) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    }
+  </script>}
 </body>
 </html>

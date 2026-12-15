@@ -1,7 +1,11 @@
 ---
+import Coverage from './Coverage.astro';
 import { bibliography } from '../data/bibliography';
 import { gregorianLabel } from '../lib/dates';
 ---
+<Coverage />
+<h2 class="section">তথ্যসূত্র ও ব্যবহারের সীমা</h2>
+<p>বঙ্গপঞ্জি একটি স্বাধীন সাইট। কোনো প্রতিষ্ঠানের সূত্র ব্যবহার করলে তা সেই প্রতিষ্ঠানের অনুমোদন বোঝায় না।</p>
 <ul class="section festival-list">{bibliography.map(source => <li>
   <span><a href={source.url}>{source.name}</a><small class="holiday-detail">{source.used} শেষ মিলিয়ে দেখা: {gregorianLabel(source.checked)}।</small></span>
 </li>)}</ul>

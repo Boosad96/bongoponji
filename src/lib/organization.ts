@@ -12,9 +12,10 @@ export function organizationLd(origin: string) {
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
     name: 'Bongoponji',
+    logo: new URL('/logo.png', origin).href,
     alternateName: 'বঙ্গপঞ্জি',
     url: `${origin}/`,
-    description: 'Bengali-first panchang: verified Bengali dates, tithi, nakshatra and festivals for Kolkata, in Bengali script.',
+    description: 'বাংলাদেশের নাগরিক বাংলা তারিখ, কলকাতার যাচাইকৃত দৈনিক পঞ্জিকা ও পশ্চিমবঙ্গের যাচাইকৃত উৎসব।',
     foundingDate: '2026-11-27',
     founder: {
       '@type': 'Person',
@@ -23,7 +24,7 @@ export function organizationLd(origin: string) {
       url: `${origin}/about/`,
     },
     knowsAbout: ['Bengali calendar', 'Panchang', 'Tithi', 'Nakshatra', 'Bengali festivals', 'Date conversion'],
-    inLanguage: 'bn',
+    knowsLanguage: 'bn',
     sameAs: [...organizationSameAs],
     email: publicEmail,
     contactPoint: {

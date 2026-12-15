@@ -1,7 +1,8 @@
+import { verifiedFestivals } from './verified-festivals';
 import { gregorianLabel } from './dates';
 
 export function homeAnswer(cityName: string, bengaliDate: string) {
-  return `আজ ${cityName}র স্থানীয় দিনে প্রকাশিত নাগরিক বাংলা তারিখ ${bengaliDate}। এই তারিখ বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি অনুসরণ করে। নিয়ম ১৬ অক্টোবর ২০১৯ থেকে ৩১ ডিসেম্বর ২০৯৯ পর্যন্ত। নববর্ষ ১৪ এপ্রিল। কলকাতার তিথি, নক্ষত্র, যোগ ও করণ এই নাগরিক তারিখ নয়। সেগুলি রাষ্ট্রীয় পঞ্চাঙ্গের সঙ্গে মিলে যাচাই হওয়া দিনে আলাদা করে প্রকাশিত হয়।`;
+  return `${cityName} · স্থানীয় সময় অনুযায়ী আজকের গ্রেগরিয়ান তারিখকে বাংলায় রূপান্তর করলে হয় ${bengaliDate}। এই হিসাব বাংলাদেশের সংশোধিত নাগরিক বর্ষপঞ্জি অনুসরণ করে। এই নিয়মে নববর্ষ ১৪ এপ্রিল। পশ্চিমবঙ্গের সৌর তারিখের হিসাব আলাদা। কলকাতার সূর্যোদয়ের তিথি ও নক্ষত্র তারিখ ধরে রাষ্ট্রীয় পঞ্চাঙ্গের সঙ্গে মিলিয়ে প্রকাশ করা হয়।`;
 }
 
 export function converterAnswer() {
@@ -9,6 +10,8 @@ export function converterAnswer() {
 }
 
 export function festivalAnswer(festival: { slug: string; date: string; bengaliDate: string }): string | null {
+  if (!verifiedFestivals.some(item => item.slug === festival.slug && item.date === festival.date &&
+    item.bengaliDate === festival.bengaliDate)) return null;
   const gregorian = gregorianLabel(festival.date);
   const bengali = festival.bengaliDate;
   if (festival.slug === 'saraswati-puja') {

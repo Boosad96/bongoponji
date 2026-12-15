@@ -1,48 +1,77 @@
 ---
+import ToolResult from './ToolResult.astro';
 import { months } from '../lib/bengali';
 import { bn } from '../lib/dates';
 ---
+<section class="section card">
+  <label>বর্ষপঞ্জির পদ্ধতি
+    <select id="conversion-method">
+      <option value="civil">বাংলাদেশ · সংশোধিত নাগরিক</option>
+      <option value="solar">পশ্চিমবঙ্গ · সৌর (যাচাই চলছে)</option>
+    </select>
+  </label>
+  <p id="conversion-scope" role="status">নিয়মভিত্তিক রূপান্তর · ১৬ অক্টোবর ২০১৯ থেকে ৩১ ডিসেম্বর ২০৯৯।</p>
+  <p class="muted">হিসাব ব্রাউজারেই হয়। ছবিতে উভয় তারিখ থাকবে।</p>
+</section>
+<div class="converter-grid">
 <section class="card">
   <h2>গ্রেগরিয়ান থেকে বাংলা</h2>
-  <form id="to-bengali" class="form-row">
+  <form method="dialog" novalidate spellcheck="false" autocomplete="off" id="to-bengali" class="form-row">
     <label>গ্রেগরিয়ান তারিখ <input name="date" value="2027-04-14" required aria-describedby="date-pattern" /></label>
     <button class="button">রূপান্তর করুন</button>
   </form>
   <p class="muted" id="date-pattern">বছর-মাস-দিন লিখুন (যেমন ২০২৭-০৪-১৪)। বাংলা ও ইংরেজি অঙ্ক গ্রহণযোগ্য।</p>
-  <div class="tool-result"><h3>ফলাফল:</h3><output id="bengali-result" form="to-bengali" aria-live="polite"></output></div>
+  <ToolResult id="bengali-result" form="to-bengali" />
 </section>
 <section class="card">
   <h2>বাংলা থেকে গ্রেগরিয়ান</h2>
-  <form id="to-gregorian" class="form-row">
-    <label>বাংলা বছর <input name="year" inputmode="numeric" maxlength="4" required placeholder="১৪৩৪" /></label>
+  <form method="dialog" novalidate spellcheck="false" autocomplete="off" id="to-gregorian" class="form-row">
+    <label>বাংলা বছর <input name="year" inputmode="numeric" required placeholder="১৪৩৪" /></label>
     <label>বাংলা মাস <select name="month">{months.map((month,i) => <option value={i+1}>{month}</option>)}</select></label>
-    <label>দিন <input name="day" inputmode="numeric" maxlength="2" required placeholder={bn(1)} /></label>
+    <label>দিন <input name="day" inputmode="numeric" required placeholder={bn(1)} /></label>
     <button class="button">রূপান্তর করুন</button>
   </form>
-  <div class="tool-result"><h3>ফলাফল:</h3><output id="gregorian-result" form="to-gregorian" aria-live="polite"></output></div>
+  <ToolResult id="gregorian-result" form="to-gregorian" />
 </section>
+</div>
 <script>
   import { bengaliLabel, methods, toBengali, toGregorian } from '../lib/bengali';
   import { ascii, gregorianLabel } from '../lib/dates';
+  import { parseDate } from '../lib/personal';
+  import { connectTool } from '../lib/tool-result';
+  const method = document.querySelector<HTMLSelectElement>('#conversion-method')!;
+  const scope = document.querySelector('#conversion-scope')!;
+  const grid = document.querySelector<HTMLElement>('.converter-grid')!;
+  const supported = scope.textContent;
   const invalid = 'তারিখটি সঠিক কি না এবং সমর্থিত সীমার মধ্যে আছে কি না দেখুন।';
-  document.querySelector<HTMLFormElement>('#to-bengali')?.addEventListener('submit', event => {
-    event.preventDefault();
-    const value = new FormData(event.currentTarget as HTMLFormElement).get('date');
-    let result = invalid;
-    try {
-      const date = toBengali(ascii(String(value).trim()));
-      if (date) result = `${bengaliLabel(date)} · ${methods.bangladesh}`;
-    } catch {}
-    document.getElementById('bengali-result')!.textContent = result;
-  });
-  document.querySelector<HTMLFormElement>('#to-gregorian')?.addEventListener('submit', event => {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget as HTMLFormElement);
+  const held = 'পশ্চিমবঙ্গের সৌর তারিখের যাচাই চলছে। এই পদ্ধতিতে রূপান্তর এখন বন্ধ।';
+  function result(iso: string | null, reverse: boolean) {
+    if (method.value !== 'civil') return { text: held };
+    const date = iso && toBengali(iso);
+    if (!iso || !date) return { text: invalid };
+    const bengali = bengaliLabel(date);
+    const gregorian = gregorianLabel(iso);
+    const [title, subtitle] = reverse ? [gregorian, bengali] : [bengali, gregorian];
+    return {
+      text: [title, subtitle, methods.bangladesh].join(' · '),
+      card: { region: 'বাংলাদেশ · নিয়মভিত্তিক রূপান্তর', title, subtitle, note: methods.bangladesh },
+    };
+  }
+  const clearBengali = connectTool('to-bengali', () =>
+    result(parseDate(document.querySelector<HTMLInputElement>('#to-bengali input')!.value), false));
+  const clearGregorian = connectTool('to-gregorian', () => {
+    const fields = new FormData(document.querySelector<HTMLFormElement>('#to-gregorian')!);
     const year = ascii(String(fields.get('year')).trim());
     const day = ascii(String(fields.get('day')).trim());
     const date = /^\d{4}$/.test(year) && /^\d{1,2}$/.test(day)
       ? toGregorian({year: Number(year), month: Number(fields.get('month')), day: Number(day)})
       : null;
-    document.getElementById('gregorian-result')!.textContent = date ? `${gregorianLabel(date)} · ${methods.bangladesh}` : invalid;
+    return result(date, true);
+  });
+  method.addEventListener('change', () => {
+    clearBengali();
+    clearGregorian();
+    grid.hidden = method.value !== 'civil';
+    scope.textContent = grid.hidden ? held : supported;
   });
 </script>

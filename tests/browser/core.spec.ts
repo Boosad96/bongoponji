@@ -30,7 +30,7 @@ test('city selector and daily dates work without JavaScript', async ({ browser }
   await page.getByRole('link', {name:'আগামীকালের পঞ্জিকা'}).click();
   const tomorrow = await page.locator('.hero time').getAttribute('datetime');
   expect(Date.parse(tomorrow!) - Date.parse(today!)).toBe(86400000);
-  await expect(page.getByText('প্রকাশ অপেক্ষমাণ', {exact:true})).toBeVisible();
+  await expect(page.getByText('স্থানীয় তথ্য নেই', {exact:true})).toBeVisible();
   await context.close();
 });
 
@@ -41,7 +41,7 @@ test('navigates dates and preserves the selected calendar', async ({ page }) => 
   await page.getByLabel('বর্ষপঞ্জি').selectOption('bangladesh');
   await page.getByRole('button', {name:'দেখুন',exact:true}).click();
   await expect(page.locator('.hero time').first()).toHaveAttribute('datetime','2026-12-03');
-  await expect(page.getByText('প্রকাশ অপেক্ষমাণ',{exact:true})).toBeVisible();
+  await expect(page.getByText('স্থানীয় তথ্য নেই',{exact:true})).toBeVisible();
   await expect(page.getByText('Asia/Kolkata')).toBeVisible();
 });
 

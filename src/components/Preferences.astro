@@ -1,0 +1,117 @@
+---
+import { cityFor } from '../lib/site';
+import { regionNames, type Region } from '../lib/bengali';
+import { gregorianLabel } from '../lib/dates';
+interface Props { city: string; region: Region; date: string }
+const { city, region, date } = Astro.props;
+---
+<details hidden id="preferences" data-city={city} data-region={region} data-date={date}>
+  <summary>আমার পঞ্জিকা · পছন্দ ও বুকমার্ক</summary>
+  <p>শুধু এই ব্রাউজারে রাখা হবে। একই ব্রাউজার ব্যবহার করলে অন্যরাও দেখতে পারেন। <a href="/privacy/">গোপনীয়তা</a></p>
+  <div class="actions">
+    <button class="button" id="save-calendar">{cityFor(city).name} · {regionNames[region]} মনে রাখুন</button>
+    <button class="pill" id="bookmark">{gregorianLabel(date)} বুকমার্ক করুন</button>
+    <a href="/tools/bengali-birthday/#reminder-heading">আমার স্মারক</a>
+  </div>
+  <p role="status"></p>
+  <ul class="festival-list"></ul>
+  <details>
+    <summary>সব পছন্দ মুছুন</summary>
+    <p>এই ব্রাউজার থেকে শহর, বর্ষপঞ্জি, রং, বুকমার্ক, জন্মদিন গণনার পদ্ধতি ও সব স্মারক মুছে যাবে।</p>
+    <button class="pill" id="reset-preferences">নিশ্চিত করুন ও মুছুন</button>
+  </details>
+</details>
+<script>
+  import { cityFor } from '../lib/site';
+  import { regionNames, type Region } from '../lib/bengali';
+  import { dayNumber, gregorianLabel } from '../lib/dates';
+
+  type Calendar = {city: string; region: Region};
+  type Bookmark = Calendar & {date: string};
+  const panel = document.querySelector<HTMLDetailsElement>('#preferences')!;
+  const current = {city: panel.dataset.city!, region: panel.dataset.region as Region};
+  const date = panel.dataset.date!;
+  const status = panel.querySelector('p[role=status]')!;
+  const list = panel.querySelector('ul')!;
+  const saved = document.createElement('a');
+  panel.before(saved);
+  const calendarKey = 'bongoponji-calendar';
+  const bookmarkKey = 'bongoponji-bookmarks';
+  const keys = [calendarKey, bookmarkKey, 'bongoponji-theme',
+    ...['method','birthday','anniversary','wedding'].map(key => 'bongoponji-personal-' + key)];
+
+  function read(key: string) {
+    const value = localStorage.getItem(key);
+    try { return value && JSON.parse(value); }
+    catch { return null; }
+  }
+  function valid(row: Partial<Calendar> | null): row is Calendar {
+    return !!row?.city && cityFor(row.city).id === row.city &&
+      (row.region === 'bangladesh' || row.region === 'west-bengal');
+  }
+  function bookmarks(): Bookmark[] {
+    const rows = read(bookmarkKey);
+    if (!Array.isArray(rows)) return [];
+    return rows.filter((row: Bookmark) => {
+      if (!valid(row) || typeof row.date !== 'string' || row.date < '2019-10-16' || row.date > '2099-12-31') return false;
+      try { dayNumber(row.date); return true; } catch { return false; }
+    });
+  }
+  const label = ({city, region}: Calendar) => cityFor(city).name + ' · ' + regionNames[region];
+  function path({city, region}: Calendar, day?: string) {
+    const params = new URLSearchParams({city, region});
+    if (day) params.set('date', day);
+    return '/panjika/today/?' + params;
+  }
+  function render() {
+    const preference = read(calendarKey);
+    saved.hidden = !valid(preference);
+    if (valid(preference)) {
+      saved.textContent = 'আমার পঞ্জিকা · ' + label(preference) + ' · আজ';
+      saved.href = path(preference);
+    } else saved.removeAttribute('href');
+    list.replaceChildren();
+    for (const entry of bookmarks()) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = path(entry, entry.date);
+      link.textContent = gregorianLabel(entry.date) + ' · ' + label(entry);
+      const remove = document.createElement('button');
+      remove.className = 'pill';
+      remove.textContent = 'মুছুন';
+      remove.setAttribute('aria-label', link.textContent + ' মুছুন');
+      remove.onclick = () => update(() => {
+        const rest = bookmarks().filter(row => path(row,row.date) !== path(entry,entry.date));
+        localStorage.setItem(bookmarkKey, JSON.stringify(rest));
+      }, 'বুকমার্ক মুছে ফেলা হয়েছে।');
+      item.append(link, remove);
+      list.append(item);
+    }
+  }
+  function update(action?: () => void, message = '') {
+    try {
+      action?.();
+      render();
+      status.textContent = message;
+    } catch {
+      status.textContent = 'এই ব্রাউজারে সংরক্ষিত পছন্দ পড়া বা বদলানো যাচ্ছে না।';
+    }
+  }
+  panel.hidden = false;
+  document.querySelector<HTMLButtonElement>('#save-calendar')!.onclick = () =>
+    update(() => localStorage.setItem(calendarKey, JSON.stringify(current)), 'পছন্দের পঞ্জিকা রাখা হয়েছে।');
+  document.querySelector<HTMLButtonElement>('#bookmark')!.onclick = () => update(() => {
+    const rows = bookmarks().filter(row => path(row,row.date) !== path(current,date));
+    localStorage.setItem(bookmarkKey, JSON.stringify([{...current, date}, ...rows]));
+  }, 'বুকমার্ক রাখা হয়েছে।');
+  document.querySelector<HTMLButtonElement>('#reset-preferences')!.onclick = () => update(() => {
+    for (const key of keys) localStorage.removeItem(key);
+    delete document.documentElement.dataset.theme;
+    panel.querySelector('details')!.open = false;
+  }, 'সব পছন্দ ও স্মারক মুছে ফেলা হয়েছে।');
+  window.addEventListener('storage', event => {
+    if (!event.key || keys.includes(event.key)) update();
+  });
+  window.addEventListener('pageshow', () => update());
+  update();
+</script>

@@ -1,13 +1,10 @@
 ---
-import { bengaliNote, differenceNote, gregorianNote, holidaySource } from '../lib/calendar-copy';
+import { differenceNote, holidaySource, type CalendarNote } from '../lib/calendar-copy';
 import { gregorianLabel } from '../lib/dates';
-interface Props { mode: 'gregorian' | 'bengali'; year: number; month?: number }
-const { mode, year, month } = Astro.props;
-const note = mode === 'gregorian' ? gregorianNote(year, month) : bengaliNote(year, month);
+interface Props { note: CalendarNote }
+const { note } = Astro.props;
 ---
 <section class="section card">
-  <h2>{note.heading}</h2>
-  <p>{note.intro}</p>
   <h2>সরকারি অফিস বন্ধ</h2>
   {note.holidays.length > 0 ? <ul class="festival-list">{note.holidays.map(item => <li>
     <span><time datetime={item.date}>{gregorianLabel(item.date)}</time> · {item.href ? <a href={item.href}>{item.label}</a> : item.label}</span>
@@ -22,5 +19,5 @@ const note = mode === 'gregorian' ? gregorianNote(year, month) : bengaliNote(yea
     </li>)}</ul>
   </>}
   <h2>পশ্চিমবঙ্গ ও বাংলাদেশ</h2>
-  <p>{differenceNote} <a href="/methodology/#pashchim-bangladesh">গণনাপদ্ধতি দেখুন</a>।</p>
+  <p>{differenceNote} <a href="/methodology/#pashchim-bangladesh">দুই অঞ্চলের নিয়ম দেখুন</a>। <a href="/tools/date-converter/">তারিখ রূপান্তর করুন</a>।</p>
 </section>

@@ -1,16 +1,56 @@
 ---
-const { origin } = Astro.props;
+import { verifiedFestivals } from '../lib/verified-festivals';
+const origin = 'https://bongoponji.com';
 const options = [
-  ['আজকের বাংলা তারিখ','?mode=today',150],
-  ['চলতি মাসের ক্যালেন্ডার','?mode=month',410],
-  ['পয়লা বৈশাখের দিন গণনা','?mode=festival&festival=pohela-boishakh',170],
-] as const;
+  { label: 'আজকের বাংলা তারিখ', query: '?mode=today', height: 190 },
+  { label: 'চলতি মাসের ক্যালেন্ডার', query: '?mode=month', height: 560 },
+  ...verifiedFestivals.map(row => ({
+    label: row.title + ' · দিন গণনা', query: '?mode=festival&festival=' + row.slug, height: 235,
+  })),
+];
 ---
-<p>আপনার ওয়েবসাইটে দেখাতে নিচের কোডটি কপি করুন। তারিখ ও মাসের উইজেট বাংলাদেশের নাগরিক বর্ষপঞ্জি অনুসরণ করে।</p>
-{options.map(([label,query,height]) => <section class="section card">
+<p>তারিখ ও মাস বাংলাদেশের নাগরিক বর্ষপঞ্জি অনুযায়ী। দিন গণনা শুধু পশ্চিমবঙ্গের যাচাইকৃত উৎসবের জন্য। উইজেটে অ্যানালিটিক্স নেই।</p>
+<label class="enhanced">উইজেটের রং
+  <select id="widget-theme">
+    <option value="auto">ডিভাইস অনুযায়ী</option>
+    <option value="light">হালকা</option>
+    <option value="dark">গাঢ়</option>
+  </select>
+</label>
+{options.map(({label,query,height}) => <section class="section card" data-widget>
   <h2>{label}</h2>
-  <a href={`/widgets/embed/${query}`}>উইজেট দেখুন</a>
-  <label>এম্বেড কোড
-    <textarea readonly rows="3" spellcheck="false">{`<iframe title="${label}" src="${origin}/widgets/embed/${query.replaceAll('&','&amp;')}" width="360" height="${height}" loading="lazy"></iframe>`}</textarea>
+  <a href={`/widgets/embed/${query}`} aria-label={label + ' · উইজেট দেখুন'}>উইজেট দেখুন</a>
+  <label>এম্বেড কোড · {label}
+    <textarea readonly rows="4" spellcheck="false">{`<iframe title="${label}" src="${origin}/widgets/embed/${query.replaceAll('&','&amp;')}" width="360" height="${height}" style="width:100%;border:0" referrerpolicy="no-referrer" loading="lazy"></iframe>`}</textarea>
   </label>
+  <button class="button enhanced" aria-label={label + ' · কোড কপি করুন'}>কোড কপি করুন</button>
+  <span role="status"></span>
 </section>)}
+<p>শুধু যাচাইকৃত সারাদিনের উৎসব, পূর্ণ তালিকা বা পূজার সময় নয়। <a href="/holidays/west-bengal.ics">ক্যালেন্ডার (ICS)</a> · <a href="/feed.xml">আপডেট (Atom)</a></p>
+<script>
+  import { measure } from '../lib/measurement';
+  const theme = document.querySelector<HTMLSelectElement>('#widget-theme')!;
+  for (const section of document.querySelectorAll('[data-widget]')) {
+    const link = section.querySelector('a')!;
+    const code = section.querySelector('textarea')!;
+    const status = section.querySelector('span')!;
+    const original = code.value;
+    theme.addEventListener('change', () => {
+      const suffix = theme.value === 'dark' || theme.value === 'light' ? '&theme=' + theme.value : '';
+      link.href = link.href.split('&theme=')[0] + suffix;
+      code.value = original.replace('" width=', suffix.replace('&','&amp;') + '" width=');
+      status.textContent = '';
+    });
+    section.querySelector('button')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.value);
+        measure('widget_copy');
+        status.textContent = 'কপি হয়েছে।';
+      } catch {
+        code.focus();
+        code.select();
+        status.textContent = 'নির্বাচিত কোডটি কপি করুন।';
+      }
+    });
+  }
+</script>

@@ -1,0 +1,128 @@
+---
+import { verifiedKolkataDays } from '../lib/verified-day';
+import { verifiedFestivals } from '../lib/verified-festivals';
+import { conflictDates } from '../lib/kolkata-policy.mjs';
+import { bn, gregorianLabel } from '../lib/dates';
+
+// The browser filters this public HTML. It never receives the source dataset.
+const days = verifiedKolkataDays().map(day => ({
+  ...day, name: day.tithi.split(' ').at(-1)!,
+  events: verifiedFestivals.filter(event => event.date === day.date),
+}));
+const names = [...new Set(days.map(day => day.name))];
+const stars = [...new Set(days.map(day => day.nakshatra).filter(Boolean))];
+const start = days[0]?.date, end = days.at(-1)?.date;
+---
+<section class="card section" id="discovery" aria-labelledby="discovery-title">
+  <h2 id="discovery-title">তিথি, নক্ষত্র ও উৎসব খুঁজুন</h2>
+  <p>কলকাতার সূর্যোদয়ে যাচাইকৃত তথ্য ও পশ্চিমবঙ্গের যাচাইকৃত উৎসব। তালিকা অসম্পূর্ণ।</p>
+  {start && end && <p class="muted">{gregorianLabel(start)} থেকে {gregorianLabel(end)} পর্যন্ত {bn(days.length)}টি দিনের তথ্য আছে। মাঝের সব দিন যাচাই হয়নি।</p>}
+  <p>পূর্ণিমা ও অমাবস্যা এখানে সূর্যোদয়ের তিথি। চাঁদের দশা বদলের নির্দিষ্ট মুহূর্ত জানতে আলাদা হিসাব লাগে। একাদশী তিথি থেকে উপবাসের দিন বা পূজার সময় ধরে নেবেন না। উৎসবের দিন আলাদা সূত্রে যাচাই করা হয়।</p>
+  <nav><a href="/sources/#coverage">যাচাইয়ের পরিধি</a><a href="/methodology/#verification">যাচাইয়ের নিয়ম</a></nav>
+  <form id="discover-filter" method="dialog" hidden data-held={conflictDates.join(',')}>
+    <div class="discovery-fields">
+      <label>সময়সীমা
+        <select id="discover-period">
+          <option value="all">সব দিন</option>
+          <option value="day">নির্দিষ্ট দিন</option>
+          <option value="week">সপ্তাহ · সোম–রবি</option>
+          <option value="month">মাস</option>
+        </select>
+      </label>
+      <label>গ্রেগরিয়ান তারিখ
+        <input id="discover-date" type="date" min="2019-10-16" max="2099-12-31" aria-describedby="discover-help" />
+      </label>
+      <label>সূর্যোদয়ের তিথি
+        <select id="discover-tithi"><option value="">সব তিথি</option>
+          {names.map(name => <option>{name}</option>)}
+        </select>
+      </label>
+      <label>সূর্যোদয়ের নক্ষত্র
+        <select id="discover-star"><option value="">সব নক্ষত্র</option>
+          {stars.map(star => <option>{star}</option>)}
+        </select>
+      </label>
+      <label>উৎসব
+        <select id="discover-event"><option value="">সব দিন</option>
+          <option value="only">শুধু যাচাইকৃত উৎসব</option>
+          {verifiedFestivals.map(event => <option value={event.slug}>{event.title}</option>)}
+        </select>
+      </label>
+      <button type="reset" class="pill">সব ছাঁকনি সরান</button>
+    </div>
+    <p id="discover-help" class="muted">তারিখ বাছলে সেই দিন, সপ্তাহ বা মাসের মিল দেখা যাবে। একাধিক শর্ত দিলে সবগুলি মিলতে হবে।</p>
+  </form>
+  <div role="status" aria-atomic="true">
+    <p id="discover-count"></p>
+    <p class="notice" id="discover-next" hidden></p>
+  </div>
+  <ul id="discover-days" aria-label="যাচাইকৃত দিনের তালিকা">
+    {days.map(day => <li data-iso={day.date} data-tithi={day.name} data-star={day.nakshatra}>
+      <a href={`/panjika/today/?city=kolkata&region=west-bengal&date=${day.date}`}><time datetime={day.date}>{gregorianLabel(day.date)}</time></a>
+      <span>{day.tithi}</span>
+      <span>{day.nakshatra ? 'নক্ষত্র · ' + day.nakshatra : 'নক্ষত্রের যাচাই বাকি'}</span>
+      {day.events.map(event => <a data-event={event.slug} href={`/festivals/${event.slug}/${event.date.slice(0,4)}/`}>{event.title}</a>)}
+    </li>)}
+  </ul>
+</section>
+<script>
+  import { bn, dayNumber, gregorianLabel, localDate } from '../lib/dates';
+  import { discoveryRange, type Period } from '../lib/discovery';
+  const form = document.querySelector<HTMLFormElement>('#discover-filter')!;
+  const period = document.querySelector<HTMLSelectElement>('#discover-period')!;
+  const date = document.querySelector<HTMLInputElement>('#discover-date')!;
+  const tithi = document.querySelector<HTMLSelectElement>('#discover-tithi')!;
+  const star = document.querySelector<HTMLSelectElement>('#discover-star')!;
+  const event = document.querySelector<HTMLSelectElement>('#discover-event')!;
+  const count = document.querySelector('#discover-count')!;
+  const next = document.querySelector<HTMLElement>('#discover-next')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('#discover-days li')];
+  const held = form.dataset.held!.split(',');
+  const today = () => localDate(new Date(), 'Asia/Kolkata');
+
+  let lastDay = today();
+  function filter() {
+    const invalid = period.value !== 'all' && (!date.value || !date.validity.valid);
+    const range = invalid ? null : discoveryRange(period.value as Period, date.value);
+    const current = today();
+    lastDay = current;
+    let matches = 0;
+    next.hidden = true;
+    next.textContent = '';
+    for (const row of rows) {
+      const iso = row.dataset.iso!;
+      const festivals = [...row.querySelectorAll<HTMLElement>('[data-event]')];
+      const selected = festivals.find(link => !event.value || event.value === 'only' || event.value === link.dataset.event);
+      row.hidden = invalid || !!(range && (iso < range.from || iso > range.to)) ||
+        !!(tithi.value && tithi.value !== row.dataset.tithi) ||
+        !!(star.value && star.value !== row.dataset.star) || !!(event.value && !selected);
+      if (row.hidden) continue;
+      matches++;
+      if (next.hidden && selected && iso >= current) {
+        const days = dayNumber(iso) - dayNumber(current);
+        next.textContent = 'ফলাফলে আসন্ন উৎসব · ' + selected.textContent + ' · ' + gregorianLabel(iso)
+          + ' · ' + (days ? 'আর ' + bn(days) + ' দিন' : 'আজ') + ' (কলকাতা)';
+        next.hidden = false;
+      }
+    }
+    const prefix = range ? gregorianLabel(range.from) + (range.to === range.from ? '' : ' – ' + gregorianLabel(range.to)) + ' · ' : '';
+    count.textContent = invalid ? 'একটি সঠিক তারিখ বেছে নিন।' : prefix + (
+      matches ? bn(matches) + 'টি যাচাইকৃত দিন' :
+      period.value === 'day' && held.includes(date.value) ? 'তথ্যে অমিল থাকায় এই দিনের প্রকাশ বন্ধ।' :
+      'যাচাইকৃত তালিকায় মিল নেই। এই সময়ে তথ্য অসম্পূর্ণ হতে পারে।');
+  }
+  form.hidden = false;
+  form.addEventListener('submit', e => e.preventDefault());
+  form.addEventListener('change', e => {
+    if (e.target === date && period.value === 'all') period.value = 'day';
+    if (e.target === period) {
+      if (period.value === 'all') date.value = '';
+      else if (!date.value) date.value = today();
+    }
+    filter();
+  });
+  form.addEventListener('reset', () => requestAnimationFrame(filter));
+  setInterval(() => { if (!document.hidden && lastDay !== today()) filter(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) filter(); });
+  filter();
+</script>
