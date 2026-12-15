@@ -1,5 +1,7 @@
 # Bongoponji 2.0 handoff
 
+**Phase H · HOLD.** Start with the [release report](docs/v2/FINAL_RELEASE_REPORT.md) and [owner checklist](LAUNCH_CHECKLIST.md). Earlier phase-specific next steps are historical.
+
 ## Phase 0 · 2026-12-14
 
 Created `bongoponji-v2` from the verified tip of `Boosad96/bongoponji` on
@@ -291,3 +293,14 @@ Local checks passed for 59 unit cases, 125-file diagnostics, 44 browser
 cases, two Pages packages, route and asset matrices, mocked measurement,
 offline behavior, headers and JS size. Next finish §9 documentation and
 review the mobile results. The security and owner holds remain in force.
+
+## Phase H · §9 owner handoff · 15 December 2026 UTC
+
+Implementation `ebe7523a589e5a70252ee88206f601304ec45619` follows Phase G on
+`bongoponji-v2`. The report commit adds the [24-run comparison](docs/v2/phase-h/mobile.csv)
+and reconciles README, PROGRESS, KNOWN_LIMITATIONS, SEO_REPORT, LAUNCH_CHECKLIST
+and docs/v2/STATUS.md. See the release report for test commands, gate outcomes
+and rollback. Verify the current PR head with `gh pr view 7 --json headRefOid,headRefName,state`.
+The owner must check candidate CI, the hosted preview, security sign-off,
+consent, data limitations and the last good deployment before any release.
+No live changes made. Stop here without new authorization.

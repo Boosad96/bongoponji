@@ -1,5 +1,15 @@
 # Project progress
 
+## Current decision · Phase H · 15 December 2026 UTC
+
+**HOLD.** [Final release report](docs/v2/FINAL_RELEASE_REPORT.md) · [Owner checklist](LAUNCH_CHECKLIST.md) · [PR #7](https://github.com/Boosad96/bongoponji/pull/7). This decision supersedes the dated history below.
+
+From `38cf026` to tested implementation `ebe7523`, fixed host-dependent share links and copied widget code, added exact-origin clipboard, preview and Web Share checks and changed only the share dialog palette. Public links use the HTTPS apex without private selections. No data, route, dependency or production configuration change. Updated README, search review, limitations, launch steps, status and handoff.
+
+Passed 59 unit and 44 Chromium tests, Astro diagnostics, static and Worker checks in both modes, 187 inventory rows per build and 12 dialog accessibility checks. Mobile Performance medians were 96–100. Evidence is under [phase-h](docs/v2/phase-h/). Independent security review, current CI and hosted verification remain open. Owner action starts with preview review and a known-good rollback record. No merge or deployment.
+
+## Earlier milestones
+
 ## Phase 1
 
 Created the local Git repository and established an Astro, TypeScript and Tailwind baseline. Built civil and West Bengal source-check engines, an Astronomy Engine wrapper and a publication gate. Documented PAC, RKM and Bangladesh evidence, tolerances and rule boundaries. The first milestone tests passed. Full traditional validation and source table reuse clearance are open.

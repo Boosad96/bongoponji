@@ -1,3 +1,11 @@
+# Phase H · 15 December 2026 UTC · HOLD
+
+Use [the release report](FINAL_RELEASE_REPORT.md) and [owner checklist](../../LAUNCH_CHECKLIST.md). Earlier checkpoints below are historical. Candidate `ebe7523` on `bongoponji-v2` fixes ShareCard and WidgetGuide destinations, scopes the dialog theme in site.css and adds browser, mock and dialog checks. The reporting commit updates the six root documents, this status and [mobile results](phase-h/mobile.csv).
+
+Local checks passed for 59 unit and 44 browser cases, Astro diagnostics, paired packages, search inventory, response policy, offline fallback, mock analytics, JS budget and 12 open-dialog scans. 24 mobile observations were collected. The held query stays noindex. No new data or account access. Next obtain owner-reviewed CI, hosted preview, rights, privacy and security evidence. Keep PR #7 open and unmerged pending explicit approval.
+
+---
+
 # Phase F checkpoint · 14 December 2026 UTC
 
 Branch `bongoponji-v2` · [PR #7](https://github.com/Boosad96/bongoponji/pull/7) · started at `b18d3d0792fcfafe17651817873a908edcdc9776`.
