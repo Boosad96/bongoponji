@@ -68,3 +68,7 @@ The cloud proxy denied new PAC, RKM, Math and search requests. Current 1949 Saka
 - Calculator actions are observed only when a subsequent eligible page can relay the fixed event name in the same tab within 30 minutes. Calculator page views remain excluded. Ordinary browser downloads have no reliable completion signal. Confirmed saves cover only the optional file picker. Manual installs can be missed.
 - The local report accepts the [documented CSV schemas](docs/v2/MEASUREMENT.md) and known paths only. Keep source and report files outside the public checkout. Counts and targets are not verified growth or earnings.
 - No publisher or affiliate program was confirmed. Placements remain disabled. The proxy blocked current policy references with CONNECT 403. Review the [regional and publisher checklist](docs/v2/MONETIZATION.md) before any activation.
+
+## Phase G
+
+Local packages do not validate production redirects, real analytics ingestion or device-specific behavior. See docs/v2/PHASE_G.md.

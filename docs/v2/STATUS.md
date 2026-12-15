@@ -185,3 +185,7 @@ npm run preview:pages -- --port 8790
 37/37 unit tests, zero Astro diagnostics across 79 files, both preview audits (0 entries / 142 pages), apex audit (125 / 142) and packaged workerd test passed. The browser suite used the existing example-origin dev service on port 4321 and the cloud environment's local Playwright adapter for system Chromium. `npm run test:e2e -- --config node_modules/bongoponji-cloud.config.mjs` passed 11/11. The adapter lives outside tracked source. On a standard installation use the README's Playwright setup. These functional tests do not clear the separate axe findings.
 
 For later review, compare the inventory against newly packaged responses before changing route policy. Store private exports separately. Only audit documentation and screenshots changed in this phase, plus the root progress, limitations and handoff entries. No release or account changes.
+
+## Phase G · Verify both packages and festival countdown
+
+From 9da34a02 on PR #7. See docs/v2/PHASE_G.md and tests/browser/experience.spec.ts. Passed 59 unit, 41 existing browser and one new countdown case, type, static, Worker, route, offline and mock measurement checks. Hosted redirects unverified. Next run accessibility and visual checks.

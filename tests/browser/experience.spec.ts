@@ -107,3 +107,18 @@ test('the date picker preserves location and uses a noindex query', async ({ pag
   await expect(page.locator('.civil-label')).toContainText('১ বৈশাখ ১৪৩৪');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content',/noindex/);
 });
+
+test('verified countdown follows Kolkata midnight even after a suspended tab resumes', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-02-10T18:29:00Z'));
+  await page.goto('/festivals/saraswati-puja/2027/');
+  const countdown = page.locator('[data-festival-countdown]');
+  await expect(countdown).toHaveText('আর ১ দিন');
+  for (const [instant, label] of [
+    ['2027-02-10T18:30:00Z', 'উৎসব আজ'],
+    ['2027-02-11T18:30:00Z', 'এই বছরের উৎসব হয়ে গেছে।'],
+  ]) {
+    await page.clock.setFixedTime(new Date(instant));
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(countdown).toHaveText(label);
+  }
+});

@@ -266,3 +266,7 @@ The [checkpoint](docs/v2/STATUS.md) records the changed components, 57 unit and 
 Kept the GA4 property and added runtime host, frame and privacy checks. Implemented fixed-name utility events, optional confirmed file saves, local CSV reporting and a [7/28/90-day measurement plan](docs/v2/MEASUREMENT.md). Updated Bengali privacy and terms and added disabled placement components. The [owner checklist](docs/v2/MONETIZATION.md) records consent, AdSense, affiliate and payment gates.
 
 Passed 59 unit and 41 browser tests, Astro diagnostics, both builds, Worker and route checks, mocked measurement and offline checks. See [the checkpoint](docs/v2/STATUS.md). No live property results or advertising activation. Verify the PR head before further authorized work. No merge or deployment.
+
+## Phase G · Verify both packages and festival countdown
+
+From 9da34a02 on PR #7. See docs/v2/PHASE_G.md and tests/browser/experience.spec.ts. Passed 59 unit, 41 existing browser and one new countdown case, type, static, Worker, route, offline and mock measurement checks. Hosted redirects unverified. Next run accessibility and visual checks.

@@ -250,3 +250,7 @@ Stop at Phase F until separately authorized. No merge or deployment.
    with changed files, actual checks, blockers and the next command or task.
    Maintain `KNOWN_LIMITATIONS.md` per `AGENTS.md`. Run `npm test`,
    `npm run check` and `npm run build` for each releasable milestone.
+
+## Phase G · Verify both packages and festival countdown
+
+From 9da34a02 on PR #7. See docs/v2/PHASE_G.md and tests/browser/experience.spec.ts. Passed 59 unit, 41 existing browser and one new countdown case, type, static, Worker, route, offline and mock measurement checks. Hosted redirects unverified. Next run accessibility and visual checks.
