@@ -1,3 +1,4 @@
+import { checkMcp } from './check-mcp.mjs';
 import mode from './build-mode.mjs';
 import worker from './index.js';
 
@@ -7,6 +8,7 @@ function check(condition, message) {
 
 export default {
   async test(_controller, env, ctx) {
+    await checkMcp(worker, ctx, check);
     const origin = 'https://bongoponji.example';
     const request = path => worker.fetch(new Request(origin + path), env, ctx);
     const RealDate = Date;

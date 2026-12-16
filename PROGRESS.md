@@ -1,5 +1,16 @@
 # Project progress
 
+## MCP Phase B · 16 December 2026 UTC · Owner and Muse review
+
+The owner approved [Phase A](docs/mcp-audit.md), pushed as `fa43302b2b4020e2cfda81e48a251cf7e9a566d7` on `bongoponji-mcp`. [Phase B](docs/mcp-server.md) adds the official SDK, five read-only tools, three prompts, two resources and direct verification routes for OpenAI and Google. The runtime identity comes from `metadata/listing.json`. No changes to calendar records, site eligibility, GA4 or sharing.
+
+- A clean lockfile install and `npm run check` passed. `npm test` passed 84 tests in 14 files, including 25 new MCP cases.
+- `node scripts/verify-builds.mjs` reproduced 88 Kolkata approvals and passed static and workerd checks on both builds. Each checked 142 static pages. The preview sitemap was empty. All 125 production URLs matched the route inventory.
+- `npm run test:e2e -- --config .astro/cloud-playwright.ts --workers=1` passed all 44 site tests using the workspace Chromium executable. The ignored local config only selects the browser and resolves the existing test paths.
+- `node scripts/test-mcp-client.mjs` passed against local Wrangler Pages. Verified all five tools, three prompts, two resources and direct challenge responses with disposable bindings. Missing bindings returned 404.
+- `npm audit --omit=dev --audit-level=high` exited successfully with the same five moderate findings as Phase A. The ws override remains in place.
+- Stop here for owner and Muse review. No Phase C listing packages, external submissions, Cloudflare changes, merge or deployment.
+
 ## Current decision · Phase H · 15 December 2026 UTC
 
 **HOLD.** [Final release report](docs/v2/FINAL_RELEASE_REPORT.md) · [Owner checklist](LAUNCH_CHECKLIST.md) · [PR #7](https://github.com/Boosad96/bongoponji/pull/7). This decision supersedes the dated history below.

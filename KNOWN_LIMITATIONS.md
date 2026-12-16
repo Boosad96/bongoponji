@@ -1,5 +1,12 @@
 # Known limitations
 
+## MCP Phase B · local Pages package only
+
+- The [server](docs/mcp-server.md) has 88 discontinuous Kolkata days and three eligible West Bengal festivals. Six Ekadashi, three Purnima and one Amavasya records describe sunrise observations only. Other cities, general West Bengal solar conversion, ritual timings and withheld dates remain unavailable. Bangladesh civil conversion is rule-based from 2019-10-16 through 2099-12-31.
+- Only local Pages and workerd verification has run. Real challenge bindings, Google preview access, third-party client approval and hosted limits are unverified. Wrangler's local emulator skips the existing two absolute-host redirect rules. It does exercise the exact MCP and challenge paths. No production host behavior is inferred.
+- Both the Phase A and Phase B production dependency audits report five moderate findings through `css-what`, `css-select`, `svgo`, `astro` and `@astrojs/cloudflare`, with no high or critical findings. No forced framework downgrade was applied.
+- A usage meter was unavailable in the workspace. Review the display spellings and data boundaries before moving to Phase C.
+
 ## Phase H · 15 December 2026 UTC · HOLD
 
 The [release report](docs/v2/FINAL_RELEASE_REPORT.md) supersedes earlier launch assumptions. Independent security clearance, current CI evidence and owner approval are missing. Package signature verification was blocked during Phase G. A matching dependency tree alone cannot clear the advisory gate. No Phase H deployment, live rollback test, GA4 property report or Search Console inspection was performed.

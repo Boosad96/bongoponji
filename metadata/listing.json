@@ -1,0 +1,13 @@
+{
+  "serverInfo": {
+    "name": "bongoponji-panjika",
+    "title": "Bongoponji — বাংলা পঞ্জিকা",
+    "version": "1.0.0",
+    "websiteUrl": "https://bongoponji.com",
+    "icons": [
+      { "src": "https://bongoponji.com/icon-192.png", "mimeType": "image/png", "sizes": ["192x192"] }
+    ]
+  },
+  "instructions": "বাংলা পঞ্জিকা ও বাংলা তারিখ। শুধু যাচাইকৃত তথ্য দিন। বাংলাদেশের নাগরিক তারিখ নিয়মভিত্তিক। অযাচাইকৃত উৎসব, শুভ মুহূর্ত ও বিয়ের সময় জানাবেন না। Use only verified records and cite source_url. Label Bangladesh civil dates as rule-based. Refuse withheld data and ritual timings. Never infer fasting dates from sunrise tithis.",
+  "listingTargets": ["OpenAI", "Claude", "Google Gemini"]
+}
