@@ -1,11 +1,16 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { instructions, serverInfo } from '../../metadata/listing.json';
+import { instructions, serverInfo, tools } from '../../metadata/listing.json';
 import { calendarEvidence } from '../lib/bengali';
 import { monthNames } from './names';
 import { convert, daily, festival, publicFestivals, upcoming } from './readers';
 import * as schemas from './schemas';
 
+function copy(key: keyof typeof tools) {
+  const { title, description } = tools[key];
+  const { from, to } = calendarEvidence.bangladesh;
+  return { title, description: description.replace('{from}', from).replace('{to}', to) };
+}
 const annotations = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
 function answer(structuredContent: Record<string, unknown>) {
   return { structuredContent, content: [{ type: 'text' as const, text: JSON.stringify(structuredContent) }] };
@@ -26,29 +31,23 @@ function createServer() {
   // Closed-world readers only: approved day, bounded civil rule, eligible events,
   // filtered discovery index and the two public solar fields respectively.
   server.registerTool('get_panjika_for_date', {
-    title: 'দিনের বাংলা পঞ্জিকা — Bengali panjika for a date',
-    description: 'আজ তিথি কী? Use for “ajke tithi ki” or “What is today’s tithi?” Give a local Gregorian date and optional city (Kolkata only, default). Returns verified sunrise tithi, paksha, nakshatra, yoga, karana, end times, sunrise and sunset, with a separate Bangladesh civil date. Coverage has gaps. No ritual timings.',
+    ...copy('get_panjika_for_date'),
     annotations, inputSchema: schemas.dailyInput, outputSchema: schemas.dailyOutput,
   }, input => answer(daily(input, true)));
-  const { from, to } = calendarEvidence.bangladesh;
   server.registerTool('convert_to_bengali_date', {
-    title: 'বাংলা তারিখ রূপান্তর — Convert to a Bengali date',
-    description: `আজকের বাংলা তারিখ কত? Use for “ajker bangla tarikh” or “What is the Bengali date today?” Give a Gregorian date and optional convention. Returns Bangabda day, month and year under Bangladesh’s rule-based civil calendar by default (${from} through ${to}). West Bengal solar conversion is unavailable.`,
+    ...copy('convert_to_bengali_date'),
     annotations, inputSchema: schemas.conversionInput, outputSchema: schemas.conversionOutput,
   }, input => answer(convert(input)));
   server.registerTool('get_festival_date', {
-    title: 'উৎসবের তারিখ — Bengali festival dates',
-    description: 'সরস্বতী পূজা কবে? Use for “ekadashi kobe” or “When is Durga Puja?” Give a name and Gregorian year. Returns approved West Bengal festival dates or Kolkata sunrise matches for Ekadashi, Purnima or Amavasya. Withheld festivals return no date. No fasting dates or worship times.',
+    ...copy('get_festival_date'),
     annotations, inputSchema: schemas.festivalInput, outputSchema: schemas.festivalOutput,
   }, input => answer(festival(input)));
   server.registerTool('get_upcoming_observances', {
-    title: 'আসন্ন উৎসব ও তিথি — Upcoming festivals and sunrise tithis',
-    description: 'আগামী সপ্তাহে কোন উৎসব আছে? Use for “samne purnima kobe” or “Which festivals are coming up?” Give a start date and 1–31 days. Returns published West Bengal festivals and Kolkata sunrise Ekadashi, Purnima and Amavasya separately, with coverage gaps. No ritual schedule.',
+    ...copy('get_upcoming_observances'),
     annotations, inputSchema: schemas.rangeInput, outputSchema: schemas.rangeOutput,
   }, input => answer(upcoming(input)));
   server.registerTool('get_sunrise_sunset', {
-    title: 'সূর্যোদয় ও সূর্যাস্ত — Kolkata sunrise and sunset',
-    description: 'আজ সূর্যোদয় কখন? Use for “surjoday surjasto” or “When is sunset in Kolkata?” Give a Gregorian date and optional city (Kolkata only, default). Returns local sunrise and sunset times on verified days only. Other cities and gaps are unavailable.',
+    ...copy('get_sunrise_sunset'),
     annotations, inputSchema: schemas.dailyInput, outputSchema: schemas.solarOutput,
   }, input => answer(daily(input, false)));
 

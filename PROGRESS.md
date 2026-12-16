@@ -1,5 +1,15 @@
 # Project progress
 
+## MCP Phase C · 16 December 2026 UTC · Owner and Muse review
+
+The [server and listing guide](docs/mcp-server.md) covers the shared metadata, OpenAI ZIP, Claude and Google console materials, Registry, discovery routes and Origin policy. [SUBMISSION.md](SUBMISSION.md) is for later owner use. Phase D has not started.
+
+- `npm run generate:mcp` and `npm run check:mcp` passed, including all 61 phrases, five positive cases and reproducible two-file ZIP (SHA-256 `26d47424a8272e9034a237d91819ffc2c7e565f3403717d9b4e82234815be54d`).
+- `npm run check` returned zero diagnostics. `npm test` passed 84 tests. `npm run test:e2e -- --config .astro/cloud-playwright.ts --workers=1` passed 45 Chromium tests including keyboard setup and endpoint copying.
+- `node scripts/verify-builds.mjs` passed both static and workerd checks. Each build checked 143 static HTML pages. The preview had zero sitemap entries and the apex retained exactly the same 125 URLs. No robots or calendar data changes.
+- `node scripts/test-mcp-client.mjs` passed on local Pages, including all five mapped submission cases. The landing page, both llms files, catalog, card, icon and OpenAPI returned HTTP 200 without redirects. All five request examples and five responses validated against their OpenAPI schema branches.
+- The local origin matrix covers omitted, same-origin, approved foreign and rejected foreign Origin values. Hosted client tests remain outstanding. No merge, deployment, submission or Cloudflare action.
+
 ## MCP Phase B · 16 December 2026 UTC · Owner and Muse review
 
 The owner approved [Phase A](docs/mcp-audit.md), pushed as `fa43302b2b4020e2cfda81e48a251cf7e9a566d7` on `bongoponji-mcp`. [Phase B](docs/mcp-server.md) adds the official SDK, five read-only tools, three prompts, two resources and direct verification routes for OpenAI and Google. The runtime identity comes from `metadata/listing.json`. No changes to calendar records, site eligibility, GA4 or sharing.

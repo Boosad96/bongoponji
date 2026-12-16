@@ -27,7 +27,12 @@ try {
     assert.equal(result.structuredContent?.status, status, name);
     assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent);
   }
-  console.log('Passed local Pages MCP negotiation, 5 tool calls, 3 prompts and 2 resources.');
+  for (const [name, example] of Object.entries(listing.cases)) {
+    const result = await client.callTool({ name, arguments: example.arguments });
+    assert.partialDeepStrictEqual(result.structuredContent, example.expected);
+    assert.equal(new URL(result.structuredContent.source_url).origin, listing.serverInfo.websiteUrl);
+  }
+  console.log('Passed local Pages MCP negotiation, 5 boundary checks, 5 listing examples, 3 prompts and 2 resources.');
 } finally {
   await client.close();
 }

@@ -1,3 +1,4 @@
+import { discoveryText } from './mcp-listing';
 import { indexablePaths, pages } from './routes';
 import { dailyCopy, pageMetadata, type Copy } from './metadata';
 import { verifiedFestivals } from './verified-festivals';
@@ -13,18 +14,13 @@ function directory(paths: string[], origin: string) {
   });
 }
 
-const intro = [
-  '# Bongoponji (বঙ্গপঞ্জি)',
-  '> Bangladesh civil dates follow the revised calendar. Kolkata sunrise observations and West Bengal festival dates have separate verification requirements. Coverage is partial.',
-];
-
 export function llmsFull(origin = 'https://bongoponji.com') {
-  return [...intro, '', ...directory(indexablePaths, origin), ''].join('\n');
+  return [...discoveryText(true), '', ...directory(indexablePaths, origin), ''].join('\n');
 }
 
 export function llmsShort(origin = 'https://bongoponji.com') {
   const links = (paths: string[]) => directory(paths, origin);
-  return [...intro, '', '## Daily and civil calendars',
+  return [...discoveryText(false), '', '## Daily and civil calendars',
     ...links([...Object.keys(dailyCopy), '/calendar/', '/calendar/2027/', '/calendar/bengali-year/1434/']),
     '', '## Tools', ...links(['/tools/date-converter/', '/tools/bengali-birthday/', '/tools/age-calculator/']),
     '', '## Verified observances',

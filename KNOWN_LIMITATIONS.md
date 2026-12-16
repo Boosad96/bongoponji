@@ -1,5 +1,11 @@
 # Known limitations
 
+## MCP Phase C · review materials only
+
+- The Registry manifest passed the [official repository draft schema](https://github.com/modelcontextprotocol/registry/blob/58bd856d19abef0dee5322dfafbeff9395b0e229/docs/reference/server-json/draft/server.schema.json). The versioned schema host and OpenAI submission documentation returned HTTP 403 in this workspace. Portal acceptance, supported category values, geographic availability and the permanent Claude slug require confirmation. No provider account was used.
+- [Origin checks](docs/mcp-server.md) simulate client headers locally. The hosted providers' actual Origin values and assistant routing are unverified. Only approved origins and absent headers pass. No wildcard CORS or OAuth was added.
+- The bilingual page remains noindex pending approval. The sitemap would grow from 125 to 126 with that page alone. The workspace did not expose a usage meter. No live checks, Phase D report or submission took place.
+
 ## MCP Phase B · local Pages package only
 
 - The [server](docs/mcp-server.md) has 88 discontinuous Kolkata days and three eligible West Bengal festivals. Six Ekadashi, three Purnima and one Amavasya records describe sunrise observations only. Other cities, general West Bengal solar conversion, ritual timings and withheld dates remain unavailable. Bangladesh civil conversion is rule-based from 2019-10-16 through 2099-12-31.

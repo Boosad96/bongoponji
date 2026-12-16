@@ -25,7 +25,18 @@ export async function checkMcp(worker, ctx, check) {
   const rpc = (method, params, id) => post(JSON.stringify({ jsonrpc: '2.0', id, method, params }));
   const get = await fetchLocal('/mcp');
   check(get.status === 405 && get.headers.get('Allow') === 'POST', 'No standalone event stream');
-  check((await post('{}', { Origin: 'https://other.example' })).status === 403, 'Unexpected Origin');
+  const request = JSON.stringify({ jsonrpc: '2.0', id: 7, method: 'tools/call',
+    params: { name: 'get_sunrise_sunset', arguments: { date: '2027-02-11' } } });
+  for (const Origin of [undefined, base, 'https://chatgpt.com', 'https://claude.ai', 'https://gemini.google.com',
+    'https://platform.openai.com', 'https://api.openai.com', 'https://api.anthropic.com', 'https://generativelanguage.googleapis.com']) {
+    const answer = await post(request, Origin ? { Origin } : {});
+    check(answer.status === 200 && (await answer.json()).result.structuredContent.verified, 'Client Origin ' + Origin);
+    check(!answer.headers.has('Access-Control-Allow-Origin'), 'No browser CORS grant');
+  }
+  for (const Origin of ['null', '', 'https://other.example', 'https://chatgpt.com.example', 'http://claude.ai',
+    'https://gemini.google.com:8443', 'https://gemini.google.com, https://other.example']) {
+    check((await post(request, { Origin })).status === 403, 'Unexpected Origin ' + Origin);
+  }
   check((await post('{}', { Accept: 'text/plain' })).status === 406, 'Unexpected accept type');
   check((await post('{}', { 'Content-Type': 'text/plain' })).status === 415, 'Unexpected content type');
   check((await post('{')).status === 400, 'Malformed JSON');

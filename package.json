@@ -16,7 +16,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "build:workers": "astro build",
-    "preview:pages": "node scripts/preview-pages.mjs"
+    "preview:pages": "node scripts/preview-pages.mjs",
+    "generate:mcp": "node scripts/generate-mcp.mjs",
+    "check:mcp": "node scripts/generate-mcp.mjs --check"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.9",

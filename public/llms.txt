@@ -1,5 +1,32 @@
-# Bongoponji (বঙ্গপঞ্জি)
-> Bangladesh civil dates follow the revised calendar. Kolkata sunrise observations and West Bengal festival dates have separate verification requirements. Coverage is partial.
+# Bongoponji — বাংলা পঞ্জিকা
+
+কলকাতার তিথি, সূর্যোদয় ও উৎসবের যাচাইকৃত তথ্য এবং বাংলাদেশের নাগরিক বাংলা তারিখ। Bengali calendar answers with source links.
+Ask in Bengali, romanised Bengali or English. Get published Kolkata sunrise records and West Bengal festival dates with citations. Bangladesh civil dates follow a calendar rule. A missing record means the answer is unavailable.
+
+## বাংলা পঞ্জিকা · Read-only MCP
+বাংলা পঞ্জিকা ও বাংলা তারিখ। শুধু যাচাইকৃত তথ্য দিন। বাংলাদেশের নাগরিক তারিখ নিয়মভিত্তিক। অযাচাইকৃত উৎসব, শুভ মুহূর্ত ও বিয়ের সময় জানাবেন না। Use only verified records and cite source_url. Label Bangladesh civil dates as rule-based. Refuse withheld data and ritual timings. Never infer fasting dates from sunrise tithis.
+Streamable HTTP · https://bongoponji.com/mcp · no authentication
+Documentation · https://bongoponji.com/mcp-server/
+
+- get_panjika_for_date — দিনের বাংলা পঞ্জিকা — Bengali panjika for a date · ২৭ নভেম্বর ২০২৬ কলকাতায় সূর্যোদয়ের তিথি কী?
+- convert_to_bengali_date — বাংলা তারিখ রূপান্তর — Convert to a Bengali date · What is 14 April 2027 in the Bangladesh civil calendar?
+- get_festival_date — উৎসবের তারিখ — Bengali festival dates · 2027 e Saraswati Puja kobe?
+- get_upcoming_observances — আসন্ন উৎসব ও তিথি — Upcoming festivals and sunrise tithis · ১১ ফেব্রুয়ারি ২০২৭ থেকে সাত দিনে কোন উৎসব ও তিথি আছে?
+- get_sunrise_sunset — সূর্যোদয় ও সূর্যাস্ত — Kolkata sunrise and sunset · When are sunrise and sunset in Kolkata on 11 February 2027?
+
+২০২৭ সালে সরস্বতী পূজা কবে?
+2027 e ekadashi kobe?
+What is the Bengali date for 14 April 2027 in Bangladesh?
+
+## সংযোগ · Installation
+- ChatGPT — তালিকাভুক্ত হলে Plugins থেকে Bongoponji নির্বাচন করুন। After approval, find Bongoponji in Plugins and enable it. For developer testing, add the endpoint in Developer Mode.
+- Claude — Connectors থেকে Bongoponji যোগ করুন অথবা কাস্টম কানেক্টরে ঠিকানাটি দিন। Use the directory after listing or add the endpoint under Settings → Connectors → Add custom connector.
+- Cursor — MCP সেটিংসে এই কনফিগারেশন যোগ করুন। Merge this server into your Cursor MCP settings.
+  `{"mcpServers":{"bongoponji":{"url":"https://bongoponji.com/mcp"}}}`
+- Gemini — তালিকাভুক্ত হলে Gemini অ্যাপে @Bongoponji লিখে প্রশ্ন করুন। After public listing, mention @Bongoponji in the Gemini app.
+- Gemini CLI — টার্মিনালে এই নির্দেশটি চালান। Run the command in your terminal.
+  `gemini mcp add --transport http bongoponji https://bongoponji.com/mcp`
+- Gemini Enterprise — প্রশাসক কাস্টম MCP সার্ভার হিসেবে ঠিকানাটি যোগ করবেন। An admin can add a custom MCP server with the endpoint and select no authentication.
 
 ## Daily and civil calendars
 - [আজকের পঞ্জিকা ও বাংলা ক্যালেন্ডার](https://bongoponji.com/) — কলকাতার আজকের পঞ্জিকা। যাচাইকৃত দিনেই সূর্যোদয়, সূর্যাস্ত ও তিথি দেখানো হয়। বাংলাদেশের নাগরিক তারিখ আলাদা।
