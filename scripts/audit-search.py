@@ -89,7 +89,7 @@ def check(port, preview, rows):
         private = path in ('/tools/date-converter/', '/tools/age-calculator/', '/tools/bengali-birthday/')
         assert page.analytics == (0 if preview or private else int(row['ga4_loaders'])), path
         if path in expected:
-            assert page.status == 200 and page.canonical == APEX + path and page.robots == 'index,follow', path
+            assert page.status == 200 and page.canonical == APEX + path and page.robots == 'index,follow,max-image-preview:large', path
             assert page.headings == 1 and page.meta.get('description'), path
             assert page.meta['og:url'] == page.canonical, path
             assert page.alternates == {'bn': page.canonical, 'x-default': page.canonical}, path
