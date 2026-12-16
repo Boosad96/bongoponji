@@ -71,7 +71,7 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
   {stableFont && <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin="anonymous" />}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
-  <meta name="robots" content={indexable ? 'index,follow' : 'noindex,follow'} />
+  <meta name="robots" content={indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'} />
   <meta name="theme-color" content="#781f32" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#15221f" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
