@@ -72,7 +72,7 @@ assert.equal(new Set(locs.map(url=>url.href)).size,locs.length);
 for (const url of locs) {
   if (url.pathname === '/' || dynamicPaths.has(url.pathname)) continue;
   const html = await readFile(join(root,url.pathname,'index.html'),'utf8');
-  assert.ok(html.includes('content="index,follow"'));
+  assert.ok(html.includes('content="index,follow,max-image-preview:large"'));
   assert.ok(html.includes(`rel="canonical" href="${url.href}"`), url.href);
   if (!preview) {
     assert.ok(html.includes('property="og:image"'), `${url.pathname} needs an og:image`);
@@ -123,7 +123,7 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   assert.ok(description?.trim() && !descriptions.has(description), 'Empty or duplicate description ' + path);
   descriptions.add(description);
   const listed = locs.some(url => url.pathname === path);
-  assert.equal(html.includes('content="index,follow"'), listed, path);
+  assert.equal(html.includes('content="index,follow,max-image-preview:large"'), listed, path);
   assert.equal((html.match(/rel="canonical"/g) ?? []).length, preview ? 0 : 1, path);
   assert.equal((html.match(/hreflang="/g) ?? []).length, listed ? (mcp ? 3 : 2) : 0, path);
   if (!preview) {
@@ -282,7 +282,7 @@ assert.ok(holidayPage.includes('পূর্ণ ছুটির তালিক�
 if (!preview) assert.ok(holidayPage.includes('hreflang="bn"'));
 assert.ok(!holidayPage.includes('2026-10-17'));
 const disclaimer = await readFile(join(root, 'disclaimer/index.html'), 'utf8');
-assert.ok(disclaimer.includes('দাবিত্যাগ') && disclaimer.includes('content="index,follow"') !== preview);
+assert.ok(disclaimer.includes('দাবিত্যাগ') && disclaimer.includes('content="index,follow,max-image-preview:large"') !== preview);
 function dayCell(html, iso) {
   const match = html.match(new RegExp(`<td>\\s*<time datetime="${iso}"[^>]*>[\\s\\S]*?</td>`));
   assert.ok(match, `Missing day cell for ${iso}`);
