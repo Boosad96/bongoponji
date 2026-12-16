@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const date = z.iso.date().refine(value => !value.startsWith('0000-'));
 const requestedDate = date.meta({ description: 'Local Gregorian date, YYYY-MM-DD.', examples: ['2027-02-11'] });
-const city = z.string().trim().max(50).regex(/^[\p{L}\p{M}]+(?:[ -][\p{L}\p{M}]+)*$/u).default('Kolkata')
+const city = z.string().trim().max(50).regex(/^[A-Za-z\u0980-\u09FF]+(?:[ -][A-Za-z\u0980-\u09FF]+)*$/).default('Kolkata')
   .meta({ description: 'City name only. Only Kolkata (কলকাতা) is supported.', examples: ['Kolkata'] });
 export const dailyInput = z.strictObject({ date: requestedDate, city });
 const convention = z.enum(['bangladesh_civil', 'west_bengal']);
@@ -14,7 +14,7 @@ export const conversionInput = z.strictObject({
   }),
 });
 export const festivalInput = z.strictObject({
-  name: z.string().trim().max(80).regex(/^[\p{L}\p{M}]+(?:[ -][\p{L}\p{M}]+)*$/u).meta({
+  name: z.string().trim().max(80).regex(/^[A-Za-z\u0980-\u09FF]+(?:[ -][A-Za-z\u0980-\u09FF]+)*$/).meta({
     description: 'Festival or sunrise tithi name, in Bengali or Latin script.', examples: ['সরস্বতী পূজা', 'Ekadashi'],
   }),
   year: z.int().min(1000).max(9999).meta({ description: 'Four-digit Gregorian year.', examples: [2027] }),
