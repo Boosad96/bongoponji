@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import listing from '../metadata/listing.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 import { conflictDates } from '../src/lib/kolkata-policy.mjs';
 import assert from 'node:assert/strict';
@@ -45,7 +46,8 @@ if (preview) {
   assert.equal(locs.length,0,'Review builds must have an empty sitemap.');
   assert.equal(robots,'User-agent: *\nDisallow: /\n','Review builds must block crawling.');
 } else {
-  assert.ok(locs.length > 70);
+  assert.equal(locs.length, 126);
+  assert.ok(locs.some(url => url.pathname === '/mcp-server/'));
   const origin = locs[0].origin;
   if (process.env.SITE_URL) assert.equal(origin, process.env.SITE_URL, 'Wrong static build origin');
   assert.equal(robots,`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
@@ -123,13 +125,13 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   const listed = locs.some(url => url.pathname === path);
   assert.equal(html.includes('content="index,follow"'), listed, path);
   assert.equal((html.match(/rel="canonical"/g) ?? []).length, preview ? 0 : 1, path);
-  assert.equal((html.match(/hreflang="/g) ?? []).length, listed || (mcp && !preview) ? 2 : 0, path);
+  assert.equal((html.match(/hreflang="/g) ?? []).length, listed ? (mcp ? 3 : 2) : 0, path);
   if (!preview) {
     const canonical = new URL(path, locs[0]).href;
     assert.ok(html.includes(`rel="canonical" href="${canonical}"`), path);
     assert.ok(html.includes(`property="og:url" content="${canonical}"`), path);
-    for (const locale of mcp ? ['bn','en'] : ['bn','x-default']) {
-      assert.equal(html.includes(`hreflang="${locale}" href="${canonical}"`), listed || mcp, path);
+    for (const locale of mcp ? ['bn','en','x-default'] : ['bn','x-default']) {
+      assert.equal(html.includes(`hreflang="${locale}" href="${canonical}"`), listed, path);
     }
     for (const tag of ['property="og:image:alt"', 'name="twitter:image:alt"']) {
       assert.ok(html.includes(tag + ' content="'), path);
@@ -185,11 +187,14 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
     assert.ok(structuredData.every(block => !('temporalCoverage' in block) && block['@type'] !== 'Event'));
   }
   if (mcp) {
-    assert.ok(!listed && html.includes('content="noindex,follow"'));
+    assert.equal(listed, !preview);
     const software = structuredData.filter(block => block['@type'] === 'SoftwareApplication');
     assert.equal(software.length, 1);
     assert.deepEqual(software[0].inLanguage, ['bn', 'en']);
+    assert.equal(software[0].name, listing.serverInfo.title);
+    assert.equal(description, listing.oneLiner);
     assert.equal(software[0].description, description);
+    assert.deepEqual(software[0].keywords, Object.values(listing.keywords).flat());
     assert.ok(html.includes('gemini mcp add --transport http bongoponji https://bongoponji.com/mcp'));
   }
   if (mcp || path === '/methodology/') {

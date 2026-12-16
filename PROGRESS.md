@@ -1,5 +1,11 @@
 # Project progress
 
+## MCP Phase D · 16 December 2026 UTC · Local verification passed
+
+The [verification report](docs/mcp-verification.md) records 86 unit and 45 Chromium passes, zero Astro diagnostics, both build modes, five positive and three negative local SDK cases, package checks and three local page comparisons. The versioned Registry schema passed. Muse will check live values separately. OpenAI portal validation remains unconfirmed.
+
+The owner approved making /mcp-server/ indexable on deployment. Production-origin builds retain all 125 prior sitemap entries and add only that URL, for 126. Robots is unchanged and the preview stays isolated. [Owner steps](SUBMISSION.md) prioritize OpenAI and Google. The Claude directory submission is deferred. Claude compatibility and the package remain intact. No merge, deployment, settings changes or submissions.
+
 ## MCP Phase C · 16 December 2026 UTC · Owner and Muse review
 
 The [server and listing guide](docs/mcp-server.md) covers the shared metadata, OpenAI ZIP, Claude and Google console materials, Registry, discovery routes and Origin policy. [SUBMISSION.md](SUBMISSION.md) is for later owner use. Phase D has not started.

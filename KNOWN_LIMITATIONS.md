@@ -1,5 +1,11 @@
 # Known limitations
 
+## MCP Phase D · local scope
+
+The [Phase D report](docs/mcp-verification.md) supersedes Phase C status. Muse will perform the live cross-check separately. No hosted assistant routing, portal acceptance or live deployment was tested. OpenAI manifests passed the owner's documented fields locally. Independent confirmation against the current OpenAI portal remains blocked. Registry validation passed against the official versioned schema from GitHub.
+
+Claude directory submission is deferred until a paid plan and separate approval are available. The local production build now indexes /mcp-server/ with 126 sitemap entries. Nothing has been deployed by this checkpoint.
+
 ## MCP Phase C · review materials only
 
 - The Registry manifest passed the [official repository draft schema](https://github.com/modelcontextprotocol/registry/blob/58bd856d19abef0dee5322dfafbeff9395b0e229/docs/reference/server-json/draft/server.schema.json). The versioned schema host and OpenAI submission documentation returned HTTP 403 in this workspace. Portal acceptance, supported category values, geographic availability and the permanent Claude slug require confirmation. No provider account was used.

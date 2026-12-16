@@ -40,13 +40,6 @@ Require an apex source_url for every response. The local check runs the mapped a
 - 55–70 s · Ask for wedding timings and a day outside coverage. Show the refusal without a guessed date.
 - 70–75 s · Show support and privacy links. End on the cited sources.
 
-## Claude
-
-1. Sign in with a paid Claude plan at https://claude.ai/directory/manage and select Submit new → MCP connector.
-2. Copy [all prepared fields](claude/LISTING.md). Confirm the permanent slug bongoponji, endpoint https://bongoponji.com/mcp, Streamable HTTP, no authentication and the shared icon.
-3. Sync five tools, three prompts and two resources. Inspect the titles and annotations and run the examples above.
-4. Add the reviewer notes, verify the public support and privacy links and send for review after approval.
-
 ## Google Gemini
 
 1. Apply for the Connected Apps Platform preview. After access is granted, create a public app in Connected Console using [the prepared fields](google/LISTING.md). Personal custom apps are currently US/English-only. Use public listing for Indian users and recheck regional eligibility at submission.
@@ -63,13 +56,17 @@ Require an apex source_url for every response. The local check runs the mapped a
 
 Follow [REGISTRY.md](REGISTRY.md) to prove ownership of bongoponji.com, validate server.json, publish and check the Registry response.
 
+## Claude directory · DEFERRED
+
+No paid Claude plan is available yet. Keep [the prepared listing](claude/LISTING.md) and Claude compatibility. Do not submit during this release. If the owner later opts in, use a paid plan at https://claude.ai/directory/manage → Submit new → MCP connector. Confirm the permanent slug bongoponji, select Streamable HTTP without authentication and sync five tools, three prompts and two resources. Run the reviewer examples before seeking approval.
+
 ## Ordered owner checklist
 
-1. Approve the reviewed branch and Phase D evidence. Confirm OpenAI identity, paid Claude access and Google preview application.
-2. Prepare and approve the Registry apex TXT record. Verify DNS propagation.
-3. Obtain challenge values from the consoles. Approve and configure the two runtime bindings outside Git.
-4. Separately authorize merge and production build. Verify the live endpoint, both challenge URLs, canonical, crawler access, approved sitemap count and sample citations.
-5. Record the demo, validate the manifests against the current portal and submit the OpenAI ZIP.
-6. Submit the Claude connector after checking the slug and synced tools.
-7. Complete Google Connected Console tester checks and submit for review. Publish only on approval.
-8. Publish server.json and verify the Registry response.
+1. Review Phase D evidence and resolve outstanding live checks. Only the owner approves merge and production deployment. Verify the resulting endpoint, apex canonical, 126 sitemap URLs, unchanged robots and withheld pages after deployment.
+2. Obtain both console tokens as access becomes available. Set OPENAI_APPS_CHALLENGE_TOKEN and GOOGLE_CONNECTED_APPS_TOKEN in the production runtime only. Check both paths return direct 200 responses with the expected bodies. Keep tokens out of Git.
+3. Add the Registry ownership TXT record at the apex following [REGISTRY.md](REGISTRY.md). Verify DNS propagation.
+4. Complete OpenAI identity and domain verification. Confirm current manifest fields and submit plugin/bongoponji.zip with the eight cases, release notes and demo. Record the demo before upload if required.
+5. Apply for the Google Connected Apps Platform preview. After access, create the public app, complete token verification, sync tools, test in Gemini Developer Mode and submit in Connected Console. Publish only after approval.
+6. Validate and publish server.json with mcp-publisher and verify the Registry response.
+7. Record the 75-second demo if still pending and attach it to the reviews that require it.
+8. Claude directory submission is **DEFERRED** pending a paid plan and separate owner approval. Keep the package and server compatibility.

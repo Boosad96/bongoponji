@@ -1,9 +1,11 @@
+import listing from '../../metadata/listing.json';
 import { discoveryText } from './mcp-listing';
 import { indexablePaths, pages } from './routes';
 import { dailyCopy, pageMetadata, type Copy } from './metadata';
 import { verifiedFestivals } from './verified-festivals';
 
 const descriptions = new Map<string, Copy>(Object.entries(dailyCopy));
+descriptions.set(listing.urls.documentation, { title: listing.serverInfo.title, description: listing.oneLiner });
 for (const page of pages) descriptions.set('/' + page.slug + '/', pageMetadata(page));
 
 function directory(paths: string[], origin: string) {

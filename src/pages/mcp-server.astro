@@ -15,7 +15,7 @@ const application = {
 ---
 <Layout title={serverInfo.title + ' · MCP'} description={listing.oneLiner} faq={listing.faq} preloadBengali>
   <Fragment slot="head">
-    {canonical && !Astro.url.search && listing.languages.map(language =>
+    {canonical && !Astro.url.search && listing.languages.filter(language => language !== 'bn').map(language =>
       <link rel="alternate" hreflang={language} href={canonical} />)}
     <script type="application/ld+json" set:html={JSON.stringify(application).replaceAll('<', '\\u003c')} />
   </Fragment>
