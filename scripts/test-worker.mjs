@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { cp, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,6 +8,11 @@ const fixture = await mkdtemp(join(tmpdir(),'bongoponji-worker-'));
 try {
   await cp(new URL('../dist/client/_worker.js/',import.meta.url),fixture,{recursive:true});
   await cp(new URL('../tests/runtime/worker.mjs',import.meta.url),join(fixture,'test.mjs'));
+  await cp(new URL('../tests/runtime/check-mcp.mjs', import.meta.url), join(fixture, 'check-mcp.mjs'));
+  const routes = JSON.parse(await readFile(new URL('../dist/client/_routes.json', import.meta.url), 'utf8'));
+  for (const path of ['/mcp', '/.well-known/openai-apps-challenge', '/.well-known/google-connected-apps']) {
+    assert.ok(routes.include.includes(path) && !routes.exclude.includes(path), 'Missing Pages route ' + path);
+  }
   const preview = process.argv.includes('--preview');
   const expected = { preview, origin: preview ? null : process.env.SITE_URL };
   await writeFile(join(fixture, 'build-mode.mjs'), 'export default ' + JSON.stringify(expected) + ';');

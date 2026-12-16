@@ -1,0 +1,105 @@
+---
+import Layout from '../components/Layout.astro';
+import listing from '../../metadata/listing.json';
+import { examples, install, keywords, serverInfo, url, urls } from '../lib/mcp-listing';
+
+const endpoint = url('endpoint');
+const canonical = Astro.site && new URL(urls.documentation, Astro.site);
+const application = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+  name: serverInfo.title, url: url('documentation'), description: listing.oneLiner,
+  softwareVersion: serverInfo.version, image: serverInfo.icons[0].src,
+  inLanguage: listing.languages, keywords, applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any', featureList: listing.capabilities,
+};
+---
+<Layout title={serverInfo.title + ' · MCP'} description={listing.oneLiner} faq={listing.faq} preloadBengali>
+  <Fragment slot="head">
+    {canonical && !Astro.url.search && listing.languages.filter(language => language !== 'bn').map(language =>
+      <link rel="alternate" hreflang={language} href={canonical} />)}
+    <script type="application/ld+json" set:html={JSON.stringify(application).replaceAll('<', '\\u003c')} />
+  </Fragment>
+  <section class="intro">
+    <div>
+      <div class="mark"><img src={serverInfo.icons[0].src.replace(serverInfo.websiteUrl, '')} width="52" height="52" alt="" /> MCP · v{serverInfo.version}</div>
+      <h1>{serverInfo.title}</h1>
+      <p>{listing.oneLiner.split('।')[0]}।</p>
+      <nav aria-label="এই পাতায়"><a href="#install">যোগ করার নিয়ম ↓</a><a href="#english" lang="en">Read in English</a></nav>
+    </div>
+    <aside>
+      <h2>এভাবে প্রশ্ন করুন</h2>
+      {listing.examples.map((text, i) => <p lang={['bn', 'bn-Latn', 'en'][i]}>{text}</p>)}
+    </aside>
+  </section>
+  <section class="connect card">
+    <div><h2>সার্ভারের ঠিকানা</h2><span lang="en">Streamable HTTP · Read only · No sign-in</span></div>
+    <code id="endpoint">{endpoint}</code>
+    <button class="button" id="copy-endpoint" hidden>কপি করুন</button>
+    <span role="status" id="copy-status"></span>
+  </section>
+  <div class="columns section">
+    <section class="card" id="install">
+      <h2>আপনার অ্যাপে যোগ করুন</h2>
+      <p class="muted">অ্যাপের তালিকায় প্রকাশিত হলে সরাসরি যোগ করতে পারবেন। কাস্টম সংযোগের জন্য উপরের ঠিকানা ব্যবহার করুন।</p>
+      {install.map(item => <details>
+        <summary>{item.client}</summary>
+        <p>{item.bn}</p><p lang="en">{item.en}</p>
+        {item.code && <code>{item.code}</code>}
+      </details>)}
+    </section>
+    <section class="card">
+      <h2>কী জানতে পারবেন</h2>
+      {examples.map(item => <div class="tool">
+        <h3>{item.title.split(' — ')[0]}</h3>
+        <code>{item.name}</code>
+      </div>)}
+      <nav aria-label="তথ্যসূত্র"><a href={urls.today}>আজকের পঞ্জিকা</a><a href={urls.converter}>বাংলা তারিখ</a><a href={urls.festivals}>উৎসব</a></nav>
+    </section>
+  </div>
+  <section class="card section" id="english" lang="en">
+    <h2>Bengali calendar for AI assistants</h2>
+    <p>{listing.english}</p>
+    <p>Use the server address above in a compatible MCP client. Open your client’s <a href="#install">setup instructions</a> for details.</p>
+    <nav aria-label="Developer references"><a href={urls.card}>MCP server card</a><a href={urls.catalog}>AI catalog</a><a href={urls.openapi}>OpenAPI</a></nav>
+  </section>
+  <section class="card section answers">
+    <h2>সাধারণ প্রশ্ন</h2>
+    {listing.faq.map(item => <article><h3>{item.question}</h3><p>{item.answer}</p></article>)}
+  </section>
+</Layout>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-endpoint')!;
+  if (navigator.clipboard?.writeText) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const status = document.querySelector('#copy-status')!;
+      try {
+        await navigator.clipboard.writeText(document.querySelector('#endpoint')!.textContent!);
+        status.textContent = 'কপি হয়েছে';
+      } catch {
+        status.textContent = 'ঠিকানাটি বেছে কপি করুন।';
+      }
+    });
+  }
+</script>
+<style>
+  .intro, .columns { display:grid; gap:var(--gap); grid-template-columns:1.25fr 1fr }
+  .intro { align-items:center; background:var(--hero); color:#fff6e4; border-radius:var(--radius); padding:clamp(1.3rem,4vw,3.2rem); gap:2rem }
+  .intro h1 { text-wrap:pretty }
+  .intro a, .mark, aside h2 { color:#ffdc93 }
+  .intro a:focus-visible { outline-color:#ffdc93 }
+  .mark { display:flex; align-items:center; gap:.8rem; margin-bottom:1.2rem; letter-spacing:.07em }
+  .mark img { border:1px solid #f7cf8080; border-radius:14px }
+  aside { background:#390d1c55; border:1px solid #f7cf8055; padding:var(--pad); border-radius:var(--radius) }
+  aside p { padding-top:.7rem; border-top:1px solid #f7cf8040 }
+  .connect { margin-top:var(--gap); display:flex; gap:1rem; align-items:center; flex-wrap:wrap }
+  .connect div { margin-right:auto }
+  .connect span, .tool code { font-size:.9rem; color:var(--muted) }
+  .connect span:empty, button[hidden] { display:none }
+  .connect code, details code { background:var(--soft); color:var(--brand); border-radius:.5rem; padding:.7rem; display:block; user-select:all; min-width:0; overflow-wrap:anywhere }
+  details,.tool,article { border-top:1px solid var(--line); padding-top:.75rem; margin-top:.75rem }
+  details summary { display:list-item }
+  .tool h3 { font-size:1rem }
+  .columns nav { margin-top:1rem }
+  @media (max-width: 48rem) { .intro, .columns { grid-template-columns:minmax(0,1fr) } .intro { gap:1rem } }
+</style>

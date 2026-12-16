@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import listing from '../metadata/listing.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 import { conflictDates } from '../src/lib/kolkata-policy.mjs';
 import assert from 'node:assert/strict';
@@ -45,7 +46,8 @@ if (preview) {
   assert.equal(locs.length,0,'Review builds must have an empty sitemap.');
   assert.equal(robots,'User-agent: *\nDisallow: /\n','Review builds must block crawling.');
 } else {
-  assert.ok(locs.length > 70);
+  assert.equal(locs.length, 126);
+  assert.ok(locs.some(url => url.pathname === '/mcp-server/'));
   const origin = locs[0].origin;
   if (process.env.SITE_URL) assert.equal(origin, process.env.SITE_URL, 'Wrong static build origin');
   assert.equal(robots,`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
@@ -105,6 +107,7 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   assert.ok(title && !titles.has(title),`Missing or duplicate title in ${file}`);
   titles.add(title);
   const path = `/${file.slice(0,-10)}`;
+  const mcp = path === '/mcp-server/';
   const privateTool = ['/tools/age-calculator/', '/tools/bengali-birthday/', '/tools/date-converter/'].includes(path);
   assert.equal((html.match(/data-ga4="G-WYKF4P7K3L"/g) ?? []).length, preview || privateTool ? 0 : 1, path);
   assert.equal(html.includes('name="bongoponji-measurement"'), !preview, path);
@@ -122,12 +125,12 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   const listed = locs.some(url => url.pathname === path);
   assert.equal(html.includes('content="index,follow"'), listed, path);
   assert.equal((html.match(/rel="canonical"/g) ?? []).length, preview ? 0 : 1, path);
-  assert.equal((html.match(/hreflang="/g) ?? []).length, listed ? 2 : 0, path);
+  assert.equal((html.match(/hreflang="/g) ?? []).length, listed ? (mcp ? 3 : 2) : 0, path);
   if (!preview) {
     const canonical = new URL(path, locs[0]).href;
     assert.ok(html.includes(`rel="canonical" href="${canonical}"`), path);
     assert.ok(html.includes(`property="og:url" content="${canonical}"`), path);
-    for (const locale of ['bn','x-default']) {
+    for (const locale of mcp ? ['bn','en','x-default'] : ['bn','x-default']) {
       assert.equal(html.includes(`hreflang="${locale}" href="${canonical}"`), listed, path);
     }
     for (const tag of ['property="og:image:alt"', 'name="twitter:image:alt"']) {
@@ -136,8 +139,8 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   }
   const structuredData = schemaBlocks(html);
   assert.equal(structuredData.length, (html.match(/application\/ld\+json/g) ?? []).length);
-  assert.ok(structuredData.every(block => allowedTypes.has(block['@type'])), path);
-  assert.equal(structuredData.filter(block => block['@type'] === 'FAQPage').length, Number(path === '/methodology/'));
+  assert.ok(structuredData.every(block => allowedTypes.has(block['@type']) || (mcp && block['@type'] === 'SoftwareApplication')), path);
+  assert.equal(structuredData.filter(block => block['@type'] === 'FAQPage').length, Number(mcp || path === '/methodology/'));
   const app = structuredData.find(block => block['@type'] === 'WebApplication');
   assert.equal(!!app, !preview && path === '/tools/date-converter/');
   if (app) {
@@ -183,14 +186,26 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   } else {
     assert.ok(structuredData.every(block => !('temporalCoverage' in block) && block['@type'] !== 'Event'));
   }
-  if (path === '/methodology/') {
+  if (mcp) {
+    assert.equal(listed, !preview);
+    const software = structuredData.filter(block => block['@type'] === 'SoftwareApplication');
+    assert.equal(software.length, 1);
+    assert.deepEqual(software[0].inLanguage, ['bn', 'en']);
+    assert.equal(software[0].name, listing.serverInfo.title);
+    assert.equal(description, listing.oneLiner);
+    assert.equal(software[0].description, description);
+    assert.deepEqual(software[0].keywords, Object.values(listing.keywords).flat());
+    assert.ok(html.includes('gemini mcp add --transport http bongoponji https://bongoponji.com/mcp'));
+  }
+  if (mcp || path === '/methodology/') {
     const faq = structuredData.find(block => block['@type'] === 'FAQPage');
-    assert.ok(faq?.mainEntity?.length >= 4, 'Methodology needs a visible FAQ');
+    assert.ok(faq?.mainEntity?.length >= 4, path + ' needs a visible FAQ');
+    const content = html.replace(/ data-astro-cid-[a-z0-9]+/g, '');
     for (const question of faq.mainEntity) {
       assert.equal(question['@type'], 'Question');
       assert.equal(question.acceptedAnswer['@type'], 'Answer');
-      assert.ok(html.includes(`<h3>${question.name}</h3>`));
-      assert.ok(question.acceptedAnswer.text && html.includes(`<p>${question.acceptedAnswer.text}</p>`));
+      assert.ok(content.includes(`<h3>${question.name}</h3>`));
+      assert.ok(question.acceptedAnswer.text && content.includes(`<p>${question.acceptedAnswer.text}</p>`));
     }
   }
   for (const block of structuredData) {

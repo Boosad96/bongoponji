@@ -1,9 +1,62 @@
-# Bongoponji (বঙ্গপঞ্জি)
-> Bangladesh civil dates follow the revised calendar. Kolkata sunrise observations and West Bengal festival dates have separate verification requirements. Coverage is partial.
+# Bongoponji — বাংলা পঞ্জিকা
+
+কলকাতার তিথি, সূর্যোদয় ও উৎসবের যাচাইকৃত তথ্য এবং বাংলাদেশের নাগরিক বাংলা তারিখ। Bengali calendar answers with source links.
+Ask in Bengali, romanised Bengali or English. Get published Kolkata sunrise records and West Bengal festival dates with citations. Bangladesh civil dates follow a calendar rule. A missing record means the answer is unavailable.
+
+বঙ্গপঞ্জি থেকে আজকের তিথি জানতে শহর ও তারিখ দিন। “আজ তিথি কী?” বা “ajke tithi ki” লিখলে কলকাতায় সূর্যোদয়ের সময়ের তিথি, নক্ষত্র ও শেষ সময় জানতে পারবেন, যদি সেই দিনের তথ্য যাচাই হয়ে থাকে। বাংলা ক্যালেন্ডার দেখে আজকের বাংলা তারিখ জানতে চাইলে বাংলাদেশের নিয়মভিত্তিক নাগরিক তারিখ আলাদা করে দেখানো হয়।
+
+“সরস্বতী পূজা কবে?” প্রশ্নটির সঙ্গে সাল দিন। “দুর্গাপূজা কবে?” বা “কালীপূজা কবে?” জানতে চাইলে যাচাই বাকি থাকলে তারিখ বা সময় দেওয়া হবে না। বিয়ের শুভ দিন বা পূজার মুহূর্ত নির্ধারণ করা হয় না।
+
+Use this Bengali panjika to check Kolkata sunrise and sunset, look up Bengali festival dates in West Bengal or explore up to 31 days at a time. Ekadashi dates and Purnima dates indicate observations at sunrise. They cannot establish fasting days. For the Bengali new year, distinguish the Bangladesh civil rule from each separately verified Poila Boishakh festival entry. General West Bengal solar conversion is unavailable. Follow the source link for each answer. Coverage has gaps.
+
+বাংলা মাসের নাম জানতে মাসের তালিকা দেখুন। “পঞ্জিকা ২০২৬” বা “পঞ্জিকা ২০২৭” খুঁজলে নির্দিষ্ট দিনও লিখুন। তিথি নক্ষত্র বা সূর্যোদয় সূর্যাস্ত জানতে কলকাতার তারিখ দিন।
+For a Bangla calendar query such as “ajker bangla tarikh”, specify the convention. “Bangladesh panjika” here covers civil dates only. For a West Bengal panjika or Bengali Hindu calendar question such as “ajker tithi”, specify the Kolkata date.
+For “purnima kobe”, include a year. If you ask “durga puja kobe”, the Durga Puja date stays unavailable until verified. A Saraswati Puja date is separate from a worship time.
+For “Bengali date today” or “tithi today”, resolve the local date before using a tool. If a bangla panjika query asks for “surjoday surjasto” or “sunrise sunset Kolkata”, use the solar lookup for that date.
+
+## বাংলা পঞ্জিকা · Read-only MCP
+বাংলা পঞ্জিকা ও বাংলা তারিখ। শুধু যাচাইকৃত তথ্য দিন। বাংলাদেশের নাগরিক তারিখ নিয়মভিত্তিক। অযাচাইকৃত উৎসব, শুভ মুহূর্ত ও বিয়ের সময় জানাবেন না। Use only verified records and cite source_url. Label Bangladesh civil dates as rule-based. Refuse withheld data and ritual timings. Never infer fasting dates from sunrise tithis.
+Streamable HTTP · https://bongoponji.com/mcp · no authentication
+Documentation · https://bongoponji.com/mcp-server/
+
+- get_panjika_for_date — দিনের বাংলা পঞ্জিকা — Bengali panjika for a date · ২৭ নভেম্বর ২০২৬ কলকাতায় সূর্যোদয়ের তিথি কী?
+- convert_to_bengali_date — বাংলা তারিখ রূপান্তর — Convert to a Bengali date · What is 14 April 2027 in the Bangladesh civil calendar?
+- get_festival_date — উৎসবের তারিখ — Bengali festival dates · 2027 e Saraswati Puja kobe?
+- get_upcoming_observances — আসন্ন উৎসব ও তিথি — Upcoming festivals and sunrise tithis · ১১ ফেব্রুয়ারি ২০২৭ থেকে সাত দিনে কোন উৎসব ও তিথি আছে?
+- get_sunrise_sunset — সূর্যোদয় ও সূর্যাস্ত — Kolkata sunrise and sunset · When are sunrise and sunset in Kolkata on 11 February 2027?
+
+২০২৭ সালে সরস্বতী পূজা কবে?
+2027 e ekadashi kobe?
+What is the Bengali date for 14 April 2027 in Bangladesh?
+
+## সংযোগ · Installation
+- ChatGPT — তালিকাভুক্ত হলে Plugins থেকে Bongoponji নির্বাচন করুন। After approval, find Bongoponji in Plugins and enable it. For developer testing, add the endpoint in Developer Mode.
+- Claude — Connectors থেকে Bongoponji যোগ করুন অথবা কাস্টম কানেক্টরে ঠিকানাটি দিন। Use the directory after listing or add the endpoint under Settings → Connectors → Add custom connector.
+- Cursor — MCP সেটিংসে এই কনফিগারেশন যোগ করুন। Merge this server into your Cursor MCP settings.
+  `{"mcpServers":{"bongoponji":{"url":"https://bongoponji.com/mcp"}}}`
+- Gemini — তালিকাভুক্ত হলে Gemini অ্যাপে @Bongoponji লিখে প্রশ্ন করুন। After public listing, mention @Bongoponji in the Gemini app.
+- Gemini CLI — টার্মিনালে এই নির্দেশটি চালান। Run the command in your terminal.
+  `gemini mcp add --transport http bongoponji https://bongoponji.com/mcp`
+- Gemini Enterprise — প্রশাসক কাস্টম MCP সার্ভার হিসেবে ঠিকানাটি যোগ করবেন। An admin can add a custom MCP server with the endpoint and select no authentication.
+
+## বাংলা মাস · Month names
+বৈশাখ · জ্যৈষ্ঠ · আষাঢ় · শ্রাবণ · ভাদ্র · আশ্বিন · কার্তিক · অগ্রহায়ণ · পৌষ · মাঘ · ফাল্গুন · চৈত্র
+
+## সাধারণ প্রশ্ন
+কোন শহরের পঞ্জিকা পাব? শুধু কলকাতার যাচাইকৃত দিনের তথ্য পাওয়া যায়। অন্য শহরের জন্য কলকাতার সময় দেখানো হয় না।
+একাদশী কবে, পূর্ণিমা কবে বা অমাবস্যা কবে জানতে পারি? হ্যাঁ। সাল দিয়ে খুঁজুন। এখানে সূর্যোদয়ের তিথি দেখানো হয়। তা থেকে ব্রতের দিন নির্ধারণ করা যায় না।
+পয়লা বৈশাখের তারিখ কেন আলাদা হতে পারে? বাংলাদেশের নাগরিক বর্ষপঞ্জি ও পশ্চিমবঙ্গের সৌর পঞ্জিকার নিয়ম আলাদা। পশ্চিমবঙ্গের ক্ষেত্রে কেবল যাচাইকৃত উৎসবের তারিখ দেওয়া হয়।
+বিয়ের শুভ দিন কি জানা যাবে? না। শুভ মুহূর্ত, কুণ্ডলী বা রাশিফল দেওয়া হয় না। যাচাই বাকি থাকলে উৎসবের দিনও প্রকাশ করা হয় না।
+
+## References
+https://bongoponji.com/.well-known/mcp/server-card.json
+https://bongoponji.com/.well-known/ai-catalog.json
+https://bongoponji.com/openapi.json
 
 - [আজকের পঞ্জিকা ও বাংলা ক্যালেন্ডার](https://bongoponji.com/) — কলকাতার আজকের পঞ্জিকা। যাচাইকৃত দিনেই সূর্যোদয়, সূর্যাস্ত ও তিথি দেখানো হয়। বাংলাদেশের নাগরিক তারিখ আলাদা।
 - [আজকের পঞ্জিকা](https://bongoponji.com/panjika/today/) — কলকাতায় আজকের স্থানীয় তারিখ ও পঞ্জিকার যাচাইয়ের অবস্থা। তিথি নির্ধারণের ভিত্তি সূর্যোদয়।
 - [আগামীকালের পঞ্জিকা](https://bongoponji.com/panjika/tomorrow/) — কলকাতায় আগামীকালের স্থানীয় তারিখ ও পঞ্জিকার যাচাইয়ের অবস্থা। যাচাই হলে সূর্যোদয়, সূর্যাস্ত ও তিথি দেখা যায়।
+- [Bongoponji — বাংলা পঞ্জিকা](https://bongoponji.com/mcp-server/) — কলকাতার তিথি, সূর্যোদয় ও উৎসবের যাচাইকৃত তথ্য এবং বাংলাদেশের নাগরিক বাংলা তারিখ। Bengali calendar answers with source links.
 - [বার্ষিক ও মাসিক ক্যালেন্ডার](https://bongoponji.com/calendar/) — গ্রেগরিয়ান বছর বা বাংলা সন বেছে নিয়ে বাংলাদেশের নাগরিক তারিখ ও মাস দেখুন।
 - [বাংলা ক্যালেন্ডার ২০২৬](https://bongoponji.com/calendar/2026/) — ২০২৬ সালের বাংলা ক্যালেন্ডার। বারো মাস ও বাংলাদেশের নাগরিক বাংলা তারিখ। যাচাই না হওয়া উৎসব এখানে নেই।
 - [২০২৬ সালের জানুয়ারি মাসের ক্যালেন্ডার](https://bongoponji.com/calendar/2026/january/) — ২০২৬ সালের জানুয়ারি মাস। গ্রেগরিয়ান দিন ও বাংলাদেশের নাগরিক বাংলা তারিখ।

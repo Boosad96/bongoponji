@@ -1,0 +1,1945 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bongoponji — বাংলা পঞ্জিকা",
+    "version": "1.0.0",
+    "description": "বঙ্গপঞ্জি থেকে আজকের তিথি জানতে শহর ও তারিখ দিন। “আজ তিথি কী?” বা “ajke tithi ki” লিখলে কলকাতায় সূর্যোদয়ের সময়ের তিথি, নক্ষত্র ও শেষ সময় জানতে পারবেন, যদি সেই দিনের তথ্য যাচাই হয়ে থাকে। বাংলা ক্যালেন্ডার দেখে আজকের বাংলা তারিখ জানতে চাইলে বাংলাদেশের নিয়মভিত্তিক নাগরিক তারিখ আলাদা করে দেখানো হয়।\n\n“সরস্বতী পূজা কবে?” প্রশ্নটির সঙ্গে সাল দিন। “দুর্গাপূজা কবে?” বা “কালীপূজা কবে?” জানতে চাইলে যাচাই বাকি থাকলে তারিখ বা সময় দেওয়া হবে না। বিয়ের শুভ দিন বা পূজার মুহূর্ত নির্ধারণ করা হয় না।\n\nUse this Bengali panjika to check Kolkata sunrise and sunset, look up Bengali festival dates in West Bengal or explore up to 31 days at a time. Ekadashi dates and Purnima dates indicate observations at sunrise. They cannot establish fasting days. For the Bengali new year, distinguish the Bangladesh civil rule from each separately verified Poila Boishakh festival entry. General West Bengal solar conversion is unavailable. Follow the source link for each answer. Coverage has gaps."
+  },
+  "servers": [
+    {
+      "url": "https://bongoponji.com"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "operationId": "callBongoponjiTool",
+        "summary": "কলকাতার তিথি, সূর্যোদয় ও উৎসবের যাচাইকৃত তথ্য এবং বাংলাদেশের নাগরিক বাংলা তারিখ। Bengali calendar answers with source links.",
+        "description": "After MCP initialization send JSON-RPC tools/call. Accept both application/json and text/event-stream. Use the negotiated MCP-Protocol-Version.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/get_panjika_for_date"
+                  },
+                  {
+                    "$ref": "#/components/schemas/convert_to_bengali_date"
+                  },
+                  {
+                    "$ref": "#/components/schemas/get_festival_date"
+                  },
+                  {
+                    "$ref": "#/components/schemas/get_upcoming_observances"
+                  },
+                  {
+                    "$ref": "#/components/schemas/get_sunrise_sunset"
+                  }
+                ]
+              },
+              "examples": {
+                "get_panjika_for_date": {
+                  "summary": "২৭ নভেম্বর ২০২৬ কলকাতায় সূর্যোদয়ের তিথি কী?",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_panjika_for_date",
+                      "arguments": {
+                        "date": "2026-11-27"
+                      }
+                    }
+                  }
+                },
+                "convert_to_bengali_date": {
+                  "summary": "What is 14 April 2027 in the Bangladesh civil calendar?",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "convert_to_bengali_date",
+                      "arguments": {
+                        "date": "2027-04-14"
+                      }
+                    }
+                  }
+                },
+                "get_festival_date": {
+                  "summary": "2027 e Saraswati Puja kobe?",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_festival_date",
+                      "arguments": {
+                        "name": "Saraswati Puja",
+                        "year": 2027
+                      }
+                    }
+                  }
+                },
+                "get_upcoming_observances": {
+                  "summary": "১১ ফেব্রুয়ারি ২০২৭ থেকে সাত দিনে কোন উৎসব ও তিথি আছে?",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_upcoming_observances",
+                      "arguments": {
+                        "from_date": "2027-02-11",
+                        "days": 7
+                      }
+                    }
+                  }
+                },
+                "get_sunrise_sunset": {
+                  "summary": "When are sunrise and sunset in Kolkata on 11 February 2027?",
+                  "value": {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {
+                      "name": "get_sunrise_sunset",
+                      "arguments": {
+                        "date": "2027-02-11",
+                        "city": "Kolkata"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Read-only result, refusal or JSON-RPC error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/get_panjika_for_dateResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/convert_to_bengali_dateResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/get_festival_dateResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/get_upcoming_observancesResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/get_sunrise_sunsetResult"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "jsonrpc": {
+                          "const": "2.0"
+                        },
+                        "id": {
+                          "type": [
+                            "integer",
+                            "string"
+                          ]
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "isError": {
+                              "const": true
+                            }
+                          },
+                          "required": [
+                            "isError"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "jsonrpc",
+                        "id",
+                        "result"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "jsonrpc": {
+                          "const": "2.0"
+                        },
+                        "id": {
+                          "type": [
+                            "integer",
+                            "string"
+                          ]
+                        },
+                        "error": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "jsonrpc",
+                        "id",
+                        "error"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "get_panjika_for_date": {
+                    "summary": "Krishna Paksha Tritiya at sunrise.",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 1,
+                      "result": {
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"status\":\"verified\",\"verified\":true,\"source_url\":\"https://bongoponji.com/panjika/today/?city=kolkata&region=west-bengal&date=2026-11-27\",\"date\":\"2026-11-27\",\"city\":\"Kolkata\",\"timezone\":\"Asia/Kolkata\",\"sunrise\":\"05:57\",\"sunset\":\"16:51\",\"reference_id\":\"PAC 2026–27 · agrahayana · tables\",\"paksha\":{\"bn\":\"কৃষ্ণপক্ষ\",\"latin\":\"Krishna Paksha\"},\"tithi\":{\"name\":{\"bn\":\"তৃতীয়া\",\"latin\":\"Tritiya\"},\"ends_at\":\"2026-11-27T04:20:00.000Z\"},\"nakshatra\":{\"name\":{\"bn\":\"আর্দ্রা\",\"latin\":\"Ardra\"},\"ends_at\":\"2026-11-27T15:08:00+05:30\"},\"yoga\":{\"name\":{\"bn\":\"শুভ\",\"latin\":\"Shubha\"},\"ends_at\":\"2026-11-27T23:51:00+05:30\"},\"karana\":{\"name\":{\"bn\":\"বিষ্টি\",\"latin\":\"Vishti\"},\"ends_at\":\"2026-11-27T09:50:00+05:30\"},\"bengali_date\":{\"status\":\"rule_based_civil\",\"verified\":false,\"source_url\":\"https://bongoponji.com/tools/date-converter/\",\"date\":\"2026-11-27\",\"convention\":\"bangladesh_civil\",\"method\":\"বাংলা একাডেমির সংশোধিত নাগরিক বর্ষপঞ্জি\",\"year\":1433,\"month\":8,\"day\":12,\"month_name\":{\"bn\":\"অগ্রহায়ণ\",\"latin\":\"Agrahayan\"},\"formatted\":{\"bn\":\"১২ অগ্রহায়ণ ১৪৩৩\",\"en\":\"12 Agrahayan 1433\"},\"summary\":{\"bn\":\"১২ অগ্রহায়ণ ১৪৩৩ (বাংলাদেশের নিয়মভিত্তিক নাগরিক তারিখ)।\",\"en\":\"12 Agrahayan 1433 (Bangladesh rule-based civil calendar).\"}},\"summary\":{\"bn\":\"কলকাতায় সূর্যোদয়ে কৃষ্ণপক্ষ তৃতীয়া।\",\"en\":\"Krishna Paksha Tritiya at sunrise in Kolkata.\"}}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "status": "verified",
+                          "verified": true,
+                          "source_url": "https://bongoponji.com/panjika/today/?city=kolkata&region=west-bengal&date=2026-11-27",
+                          "date": "2026-11-27",
+                          "city": "Kolkata",
+                          "timezone": "Asia/Kolkata",
+                          "sunrise": "05:57",
+                          "sunset": "16:51",
+                          "reference_id": "PAC 2026–27 · agrahayana · tables",
+                          "paksha": {
+                            "bn": "কৃষ্ণপক্ষ",
+                            "latin": "Krishna Paksha"
+                          },
+                          "tithi": {
+                            "name": {
+                              "bn": "তৃতীয়া",
+                              "latin": "Tritiya"
+                            },
+                            "ends_at": "2026-11-27T04:20:00.000Z"
+                          },
+                          "nakshatra": {
+                            "name": {
+                              "bn": "আর্দ্রা",
+                              "latin": "Ardra"
+                            },
+                            "ends_at": "2026-11-27T15:08:00+05:30"
+                          },
+                          "yoga": {
+                            "name": {
+                              "bn": "শুভ",
+                              "latin": "Shubha"
+                            },
+                            "ends_at": "2026-11-27T23:51:00+05:30"
+                          },
+                          "karana": {
+                            "name": {
+                              "bn": "বিষ্টি",
+                              "latin": "Vishti"
+                            },
+                            "ends_at": "2026-11-27T09:50:00+05:30"
+                          },
+                          "bengali_date": {
+                            "status": "rule_based_civil",
+                            "verified": false,
+                            "source_url": "https://bongoponji.com/tools/date-converter/",
+                            "date": "2026-11-27",
+                            "convention": "bangladesh_civil",
+                            "method": "বাংলা একাডেমির সংশোধিত নাগরিক বর্ষপঞ্জি",
+                            "year": 1433,
+                            "month": 8,
+                            "day": 12,
+                            "month_name": {
+                              "bn": "অগ্রহায়ণ",
+                              "latin": "Agrahayan"
+                            },
+                            "formatted": {
+                              "bn": "১২ অগ্রহায়ণ ১৪৩৩",
+                              "en": "12 Agrahayan 1433"
+                            },
+                            "summary": {
+                              "bn": "১২ অগ্রহায়ণ ১৪৩৩ (বাংলাদেশের নিয়মভিত্তিক নাগরিক তারিখ)।",
+                              "en": "12 Agrahayan 1433 (Bangladesh rule-based civil calendar)."
+                            }
+                          },
+                          "summary": {
+                            "bn": "কলকাতায় সূর্যোদয়ে কৃষ্ণপক্ষ তৃতীয়া।",
+                            "en": "Krishna Paksha Tritiya at sunrise in Kolkata."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "convert_to_bengali_date": {
+                    "summary": "1 Baishakh 1434, labelled rule-based Bangladesh civil.",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 1,
+                      "result": {
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"status\":\"rule_based_civil\",\"verified\":false,\"source_url\":\"https://bongoponji.com/tools/date-converter/\",\"date\":\"2027-04-14\",\"convention\":\"bangladesh_civil\",\"method\":\"বাংলা একাডেমির সংশোধিত নাগরিক বর্ষপঞ্জি\",\"year\":1434,\"month\":1,\"day\":1,\"month_name\":{\"bn\":\"বৈশাখ\",\"latin\":\"Baishakh\"},\"formatted\":{\"bn\":\"১ বৈশাখ ১৪৩৪\",\"en\":\"1 Baishakh 1434\"},\"summary\":{\"bn\":\"১ বৈশাখ ১৪৩৪ (বাংলাদেশের নিয়মভিত্তিক নাগরিক তারিখ)।\",\"en\":\"1 Baishakh 1434 (Bangladesh rule-based civil calendar).\"}}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "status": "rule_based_civil",
+                          "verified": false,
+                          "source_url": "https://bongoponji.com/tools/date-converter/",
+                          "date": "2027-04-14",
+                          "convention": "bangladesh_civil",
+                          "method": "বাংলা একাডেমির সংশোধিত নাগরিক বর্ষপঞ্জি",
+                          "year": 1434,
+                          "month": 1,
+                          "day": 1,
+                          "month_name": {
+                            "bn": "বৈশাখ",
+                            "latin": "Baishakh"
+                          },
+                          "formatted": {
+                            "bn": "১ বৈশাখ ১৪৩৪",
+                            "en": "1 Baishakh 1434"
+                          },
+                          "summary": {
+                            "bn": "১ বৈশাখ ১৪৩৪ (বাংলাদেশের নিয়মভিত্তিক নাগরিক তারিখ)।",
+                            "en": "1 Baishakh 1434 (Bangladesh rule-based civil calendar)."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "get_festival_date": {
+                    "summary": "11 February 2027, West Bengal, date only.",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 1,
+                      "result": {
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"status\":\"verified\",\"verified\":true,\"source_url\":\"https://bongoponji.com/festivals/saraswati-puja/2027/\",\"summary\":{\"bn\":\"যাচাইকৃত মিল ১টি। তালিকা অসম্পূর্ণ হতে পারে। সূর্যোদয়ের তিথি থেকে ব্রতের দিন নির্ধারণ করবেন না।\",\"en\":\"1 verified matches. Coverage may be incomplete. Sunrise tithis do not establish fasting dates.\"},\"kind\":\"festival\",\"matches\":[{\"kind\":\"festival\",\"name\":{\"bn\":\"সরস্বতী পূজা\",\"latin\":\"Saraswati Puja\"},\"date\":\"2027-02-11\",\"region\":\"west-bengal\",\"bengali_label\":\"২৮ মাঘ ১৪৩৩\",\"calendar\":\"রাষ্ট্রীয় পঞ্চাঙ্গের বঙ্গ ও অসম সৌর বর্ষপঞ্জি\",\"source_url\":\"https://bongoponji.com/festivals/saraswati-puja/2027/\"}],\"coverage\":{\"verified_days\":57,\"requested_days\":365}}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "status": "verified",
+                          "verified": true,
+                          "source_url": "https://bongoponji.com/festivals/saraswati-puja/2027/",
+                          "summary": {
+                            "bn": "যাচাইকৃত মিল ১টি। তালিকা অসম্পূর্ণ হতে পারে। সূর্যোদয়ের তিথি থেকে ব্রতের দিন নির্ধারণ করবেন না।",
+                            "en": "1 verified matches. Coverage may be incomplete. Sunrise tithis do not establish fasting dates."
+                          },
+                          "kind": "festival",
+                          "matches": [
+                            {
+                              "kind": "festival",
+                              "name": {
+                                "bn": "সরস্বতী পূজা",
+                                "latin": "Saraswati Puja"
+                              },
+                              "date": "2027-02-11",
+                              "region": "west-bengal",
+                              "bengali_label": "২৮ মাঘ ১৪৩৩",
+                              "calendar": "রাষ্ট্রীয় পঞ্চাঙ্গের বঙ্গ ও অসম সৌর বর্ষপঞ্জি",
+                              "source_url": "https://bongoponji.com/festivals/saraswati-puja/2027/"
+                            }
+                          ],
+                          "coverage": {
+                            "verified_days": 57,
+                            "requested_days": 365
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "get_upcoming_observances": {
+                    "summary": "Saraswati Puja on 11 February and sunrise Ekadashi on 17 February. Five of seven days verified.",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 1,
+                      "result": {
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"status\":\"verified\",\"verified\":true,\"source_url\":\"https://bongoponji.com/festivals/#discovery\",\"summary\":{\"bn\":\"যাচাইকৃত মিল ২টি। তালিকা অসম্পূর্ণ হতে পারে। সূর্যোদয়ের তিথি থেকে ব্রতের দিন নির্ধারণ করবেন না।\",\"en\":\"2 verified matches. Coverage may be incomplete. Sunrise tithis do not establish fasting dates.\"},\"from_date\":\"2027-02-11\",\"days\":7,\"coverage\":{\"verified_days\":5,\"requested_days\":7},\"festivals\":[{\"kind\":\"festival\",\"name\":{\"bn\":\"সরস্বতী পূজা\",\"latin\":\"Saraswati Puja\"},\"date\":\"2027-02-11\",\"region\":\"west-bengal\",\"bengali_label\":\"২৮ মাঘ ১৪৩৩\",\"calendar\":\"রাষ্ট্রীয় পঞ্চাঙ্গের বঙ্গ ও অসম সৌর বর্ষপঞ্জি\",\"source_url\":\"https://bongoponji.com/festivals/saraswati-puja/2027/\"}],\"sunrise_tithis\":[{\"kind\":\"sunrise_tithi\",\"date\":\"2027-02-17\",\"name\":{\"bn\":\"একাদশী\",\"latin\":\"Ekadashi\"},\"city\":\"Kolkata\",\"source_url\":\"https://bongoponji.com/panjika/today/?city=kolkata&region=west-bengal&date=2027-02-17\"}]}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "status": "verified",
+                          "verified": true,
+                          "source_url": "https://bongoponji.com/festivals/#discovery",
+                          "summary": {
+                            "bn": "যাচাইকৃত মিল ২টি। তালিকা অসম্পূর্ণ হতে পারে। সূর্যোদয়ের তিথি থেকে ব্রতের দিন নির্ধারণ করবেন না।",
+                            "en": "2 verified matches. Coverage may be incomplete. Sunrise tithis do not establish fasting dates."
+                          },
+                          "from_date": "2027-02-11",
+                          "days": 7,
+                          "coverage": {
+                            "verified_days": 5,
+                            "requested_days": 7
+                          },
+                          "festivals": [
+                            {
+                              "kind": "festival",
+                              "name": {
+                                "bn": "সরস্বতী পূজা",
+                                "latin": "Saraswati Puja"
+                              },
+                              "date": "2027-02-11",
+                              "region": "west-bengal",
+                              "bengali_label": "২৮ মাঘ ১৪৩৩",
+                              "calendar": "রাষ্ট্রীয় পঞ্চাঙ্গের বঙ্গ ও অসম সৌর বর্ষপঞ্জি",
+                              "source_url": "https://bongoponji.com/festivals/saraswati-puja/2027/"
+                            }
+                          ],
+                          "sunrise_tithis": [
+                            {
+                              "kind": "sunrise_tithi",
+                              "date": "2027-02-17",
+                              "name": {
+                                "bn": "একাদশী",
+                                "latin": "Ekadashi"
+                              },
+                              "city": "Kolkata",
+                              "source_url": "https://bongoponji.com/panjika/today/?city=kolkata&region=west-bengal&date=2027-02-17"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "get_sunrise_sunset": {
+                    "summary": "06:11 and 17:31 local time in Kolkata.",
+                    "value": {
+                      "jsonrpc": "2.0",
+                      "id": 1,
+                      "result": {
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "{\"status\":\"verified\",\"verified\":true,\"source_url\":\"https://bongoponji.com/panjika/today/?city=kolkata&region=west-bengal&date=2027-02-11\",\"date\":\"2027-02-11\",\"city\":\"Kolkata\",\"timezone\":\"Asia/Kolkata\",\"sunrise\":\"06:11\",\"sunset\":\"17:31\",\"reference_id\":\"PAC 2026–27 · magha · tables\",\"summary\":{\"bn\":\"কলকাতায় সূর্যোদয় ০৬:১১, সূর্যাস্ত ১৭:৩১।\",\"en\":\"Kolkata sunrise 06:11, sunset 17:31 (local time).\"}}"
+                          }
+                        ],
+                        "structuredContent": {
+                          "status": "verified",
+                          "verified": true,
+                          "source_url": "https://bongoponji.com/panjika/today/?city=kolkata&region=west-bengal&date=2027-02-11",
+                          "date": "2027-02-11",
+                          "city": "Kolkata",
+                          "timezone": "Asia/Kolkata",
+                          "sunrise": "06:11",
+                          "sunset": "17:31",
+                          "reference_id": "PAC 2026–27 · magha · tables",
+                          "summary": {
+                            "bn": "কলকাতায় সূর্যোদয় ০৬:১১, সূর্যাস্ত ১৭:৩১।",
+                            "en": "Kolkata sunrise 06:11, sunset 17:31 (local time)."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid origin, request, protocol version, size or media type."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "get_panjika_for_date": {
+        "title": "দিনের বাংলা পঞ্জিকা — Bengali panjika for a date",
+        "description": "আজ তিথি কী? Use for “ajke tithi ki” or “What is today’s tithi?” Give a local Gregorian date and optional city (Kolkata only, default). Returns verified sunrise tithi, paksha, nakshatra, yoga, karana, end times, sunrise and sunset, with a separate Bangladesh civil date. Coverage has gaps. No ritual timings.",
+        "x-operationId": "get_panjika_for_date",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "get_panjika_for_date"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "description": "Local Gregorian date, YYYY-MM-DD.",
+                    "examples": [
+                      "2027-02-11"
+                    ]
+                  },
+                  "city": {
+                    "default": "Kolkata",
+                    "description": "City name only. Only Kolkata (কলকাতা) is supported.",
+                    "examples": [
+                      "Kolkata"
+                    ],
+                    "type": "string",
+                    "maxLength": 50,
+                    "pattern": "^[\\p{L}\\p{M}]+(?:[ -][\\p{L}\\p{M}]+)*$"
+                  }
+                },
+                "required": [
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "method",
+          "params"
+        ]
+      },
+      "get_panjika_for_dateResult": {
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "structuredContent": {
+                "type": "object",
+                "properties": {
+                  "verified": {
+                    "type": "boolean",
+                    "description": "True only for published facts, never a guarantee of continuous coverage."
+                  },
+                  "summary": {
+                    "type": "object",
+                    "properties": {
+                      "bn": {
+                        "type": "string"
+                      },
+                      "en": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bn",
+                      "en"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "verified",
+                      "not_available"
+                    ]
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "city": {
+                    "type": "string",
+                    "const": "Kolkata"
+                  },
+                  "sunrise": {
+                    "type": "string",
+                    "pattern": "^\\d{2}:\\d{2}$"
+                  },
+                  "sunset": {
+                    "type": "string",
+                    "pattern": "^\\d{2}:\\d{2}$"
+                  },
+                  "timezone": {
+                    "type": "string",
+                    "const": "Asia/Kolkata"
+                  },
+                  "reference_id": {
+                    "type": "string"
+                  },
+                  "paksha": {
+                    "type": "object",
+                    "properties": {
+                      "bn": {
+                        "type": "string"
+                      },
+                      "latin": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bn",
+                      "latin"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "tithi": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "object",
+                        "properties": {
+                          "bn": {
+                            "type": "string"
+                          },
+                          "latin": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "bn",
+                          "latin"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "ends_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "ends_at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "nakshatra": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "object",
+                            "properties": {
+                              "bn": {
+                                "type": "string"
+                              },
+                              "latin": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "bn",
+                              "latin"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "ends_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "ends_at"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "verified": {
+                            "type": "boolean",
+                            "const": false
+                          },
+                          "summary": {
+                            "type": "object",
+                            "properties": {
+                              "bn": {
+                                "type": "string"
+                              },
+                              "en": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "bn",
+                              "en"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "source_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "const": "not_available"
+                          }
+                        },
+                        "required": [
+                          "verified",
+                          "summary",
+                          "source_url",
+                          "reason",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "yoga": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "object",
+                            "properties": {
+                              "bn": {
+                                "type": "string"
+                              },
+                              "latin": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "bn",
+                              "latin"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "ends_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "ends_at"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "verified": {
+                            "type": "boolean",
+                            "const": false
+                          },
+                          "summary": {
+                            "type": "object",
+                            "properties": {
+                              "bn": {
+                                "type": "string"
+                              },
+                              "en": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "bn",
+                              "en"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "source_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "const": "not_available"
+                          }
+                        },
+                        "required": [
+                          "verified",
+                          "summary",
+                          "source_url",
+                          "reason",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "karana": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "object",
+                            "properties": {
+                              "bn": {
+                                "type": "string"
+                              },
+                              "latin": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "bn",
+                              "latin"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "ends_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "ends_at"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "verified": {
+                            "type": "boolean",
+                            "const": false
+                          },
+                          "summary": {
+                            "type": "object",
+                            "properties": {
+                              "bn": {
+                                "type": "string"
+                              },
+                              "en": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "bn",
+                              "en"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "source_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "const": "not_available"
+                          }
+                        },
+                        "required": [
+                          "verified",
+                          "summary",
+                          "source_url",
+                          "reason",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "bengali_date": {
+                    "type": "object",
+                    "properties": {
+                      "verified": {
+                        "type": "boolean",
+                        "const": false
+                      },
+                      "summary": {
+                        "type": "object",
+                        "properties": {
+                          "bn": {
+                            "type": "string"
+                          },
+                          "en": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "bn",
+                          "en"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "source_url": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "date": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "year": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "day": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "month_name": {
+                        "type": "object",
+                        "properties": {
+                          "bn": {
+                            "type": "string"
+                          },
+                          "latin": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "bn",
+                          "latin"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "formatted": {
+                        "type": "object",
+                        "properties": {
+                          "bn": {
+                            "type": "string"
+                          },
+                          "en": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "bn",
+                          "en"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "convention": {
+                        "type": "string",
+                        "enum": [
+                          "bangladesh_civil",
+                          "west_bengal"
+                        ]
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "rule_based_civil",
+                          "not_available"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "verified",
+                      "summary",
+                      "source_url",
+                      "convention",
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "verified",
+                  "summary",
+                  "source_url",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "structuredContent"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "result"
+        ]
+      },
+      "convert_to_bengali_date": {
+        "title": "বাংলা তারিখ রূপান্তর — Convert to a Bengali date",
+        "description": "আজকের বাংলা তারিখ কত? Use for “ajker bangla tarikh” or “What is the Bengali date today?” Give a Gregorian date and optional convention. Returns Bangabda day, month and year under Bangladesh’s rule-based civil calendar by default (2019-10-16 through 2099-12-31). West Bengal solar conversion is unavailable.",
+        "x-operationId": "convert_to_bengali_date",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "convert_to_bengali_date"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "description": "Local Gregorian date, YYYY-MM-DD.",
+                    "examples": [
+                      "2027-02-11"
+                    ]
+                  },
+                  "convention": {
+                    "default": "bangladesh_civil",
+                    "description": "Bangladesh civil by default. West Bengal solar conversion is pending.",
+                    "examples": [
+                      "bangladesh_civil",
+                      "west_bengal"
+                    ],
+                    "type": "string",
+                    "enum": [
+                      "bangladesh_civil",
+                      "west_bengal"
+                    ]
+                  }
+                },
+                "required": [
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "method",
+          "params"
+        ]
+      },
+      "convert_to_bengali_dateResult": {
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "structuredContent": {
+                "type": "object",
+                "properties": {
+                  "verified": {
+                    "type": "boolean",
+                    "const": false
+                  },
+                  "summary": {
+                    "type": "object",
+                    "properties": {
+                      "bn": {
+                        "type": "string"
+                      },
+                      "en": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bn",
+                      "en"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "year": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "day": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "month_name": {
+                    "type": "object",
+                    "properties": {
+                      "bn": {
+                        "type": "string"
+                      },
+                      "latin": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bn",
+                      "latin"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "formatted": {
+                    "type": "object",
+                    "properties": {
+                      "bn": {
+                        "type": "string"
+                      },
+                      "en": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bn",
+                      "en"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "convention": {
+                    "type": "string",
+                    "enum": [
+                      "bangladesh_civil",
+                      "west_bengal"
+                    ]
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "rule_based_civil",
+                      "not_available"
+                    ]
+                  }
+                },
+                "required": [
+                  "verified",
+                  "summary",
+                  "source_url",
+                  "convention",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "structuredContent"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "result"
+        ]
+      },
+      "get_festival_date": {
+        "title": "উৎসবের তারিখ — Bengali festival dates",
+        "description": "সরস্বতী পূজা কবে? Use for “ekadashi kobe” or “When is Durga Puja?” Give a name and Gregorian year. Returns approved West Bengal festival dates or Kolkata sunrise matches for Ekadashi, Purnima or Amavasya. Withheld festivals return no date. No fasting dates or worship times.",
+        "x-operationId": "get_festival_date",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "get_festival_date"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "pattern": "^[\\p{L}\\p{M}]+(?:[ -][\\p{L}\\p{M}]+)*$",
+                    "description": "Festival or sunrise tithi name, in Bengali or Latin script.",
+                    "examples": [
+                      "সরস্বতী পূজা",
+                      "Ekadashi"
+                    ]
+                  },
+                  "year": {
+                    "type": "integer",
+                    "minimum": 1000,
+                    "maximum": 9999,
+                    "description": "Four-digit Gregorian year.",
+                    "examples": [
+                      2027
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "year"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "method",
+          "params"
+        ]
+      },
+      "get_festival_dateResult": {
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "structuredContent": {
+                "type": "object",
+                "properties": {
+                  "verified": {
+                    "type": "boolean",
+                    "description": "True only for published facts, never a guarantee of continuous coverage."
+                  },
+                  "summary": {
+                    "type": "object",
+                    "properties": {
+                      "bn": {
+                        "type": "string"
+                      },
+                      "en": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bn",
+                      "en"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "verified",
+                      "not_available"
+                    ]
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "festival",
+                      "sunrise_tithi"
+                    ]
+                  },
+                  "coverage": {
+                    "type": "object",
+                    "properties": {
+                      "verified_days": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "requested_days": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "verified_days",
+                      "requested_days"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Kolkata sunrise records in the interval. Festival approvals are separate."
+                  },
+                  "matches": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "festival"
+                            },
+                            "date": {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            "name": {
+                              "type": "object",
+                              "properties": {
+                                "bn": {
+                                  "type": "string"
+                                },
+                                "latin": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "bn",
+                                "latin"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "region": {
+                              "type": "string",
+                              "const": "west-bengal"
+                            },
+                            "bengali_label": {
+                              "type": "string"
+                            },
+                            "calendar": {
+                              "type": "string"
+                            },
+                            "source_url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "date",
+                            "name",
+                            "region",
+                            "bengali_label",
+                            "calendar",
+                            "source_url"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "sunrise_tithi"
+                            },
+                            "date": {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            "name": {
+                              "type": "object",
+                              "properties": {
+                                "bn": {
+                                  "type": "string"
+                                },
+                                "latin": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "bn",
+                                "latin"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "city": {
+                              "type": "string",
+                              "const": "Kolkata"
+                            },
+                            "source_url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "date",
+                            "name",
+                            "city",
+                            "source_url"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "verified",
+                  "summary",
+                  "source_url",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "structuredContent"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "result"
+        ]
+      },
+      "get_upcoming_observances": {
+        "title": "আসন্ন উৎসব ও তিথি — Upcoming festivals and sunrise tithis",
+        "description": "আগামী সপ্তাহে কোন উৎসব আছে? Use for “samne purnima kobe” or “Which festivals are coming up?” Give a start date and 1–31 days. Returns published West Bengal festivals and Kolkata sunrise Ekadashi, Purnima and Amavasya separately, with coverage gaps. No ritual schedule.",
+        "x-operationId": "get_upcoming_observances",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "get_upcoming_observances"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "from_date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "description": "First Kolkata date, inclusive (YYYY-MM-DD).",
+                    "examples": [
+                      "2027-02-01"
+                    ]
+                  },
+                  "days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 31,
+                    "description": "Number of consecutive days, 1 to 31.",
+                    "examples": [
+                      14
+                    ]
+                  }
+                },
+                "required": [
+                  "from_date",
+                  "days"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "method",
+          "params"
+        ]
+      },
+      "get_upcoming_observancesResult": {
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "structuredContent": {
+                "type": "object",
+                "properties": {
+                  "verified": {
+                    "type": "boolean",
+                    "description": "True only for published facts, never a guarantee of continuous coverage."
+                  },
+                  "summary": {
+                    "type": "object",
+                    "properties": {
+                      "bn": {
+                        "type": "string"
+                      },
+                      "en": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bn",
+                      "en"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "verified",
+                      "not_available"
+                    ]
+                  },
+                  "from_date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "days": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "coverage": {
+                    "type": "object",
+                    "properties": {
+                      "verified_days": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "requested_days": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "verified_days",
+                      "requested_days"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Kolkata sunrise records in the interval. Festival approvals are separate."
+                  },
+                  "festivals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "festival"
+                        },
+                        "date": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "name": {
+                          "type": "object",
+                          "properties": {
+                            "bn": {
+                              "type": "string"
+                            },
+                            "latin": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "bn",
+                            "latin"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "region": {
+                          "type": "string",
+                          "const": "west-bengal"
+                        },
+                        "bengali_label": {
+                          "type": "string"
+                        },
+                        "calendar": {
+                          "type": "string"
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "date",
+                        "name",
+                        "region",
+                        "bengali_label",
+                        "calendar",
+                        "source_url"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "sunrise_tithis": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "sunrise_tithi"
+                        },
+                        "date": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "name": {
+                          "type": "object",
+                          "properties": {
+                            "bn": {
+                              "type": "string"
+                            },
+                            "latin": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "bn",
+                            "latin"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "city": {
+                          "type": "string",
+                          "const": "Kolkata"
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "date",
+                        "name",
+                        "city",
+                        "source_url"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "verified",
+                  "summary",
+                  "source_url",
+                  "status",
+                  "from_date",
+                  "days",
+                  "coverage",
+                  "festivals",
+                  "sunrise_tithis"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "structuredContent"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "result"
+        ]
+      },
+      "get_sunrise_sunset": {
+        "title": "সূর্যোদয় ও সূর্যাস্ত — Kolkata sunrise and sunset",
+        "description": "আজ সূর্যোদয় কখন? Use for “surjoday surjasto” or “When is sunset in Kolkata?” Give a Gregorian date and optional city (Kolkata only, default). Returns local sunrise and sunset times on verified days only. Other cities and gaps are unavailable.",
+        "x-operationId": "get_sunrise_sunset",
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "get_sunrise_sunset"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "description": "Local Gregorian date, YYYY-MM-DD.",
+                    "examples": [
+                      "2027-02-11"
+                    ]
+                  },
+                  "city": {
+                    "default": "Kolkata",
+                    "description": "City name only. Only Kolkata (কলকাতা) is supported.",
+                    "examples": [
+                      "Kolkata"
+                    ],
+                    "type": "string",
+                    "maxLength": 50,
+                    "pattern": "^[\\p{L}\\p{M}]+(?:[ -][\\p{L}\\p{M}]+)*$"
+                  }
+                },
+                "required": [
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "method",
+          "params"
+        ]
+      },
+      "get_sunrise_sunsetResult": {
+        "type": "object",
+        "properties": {
+          "jsonrpc": {
+            "const": "2.0"
+          },
+          "id": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "structuredContent": {
+                "type": "object",
+                "properties": {
+                  "verified": {
+                    "type": "boolean",
+                    "description": "True only for published facts, never a guarantee of continuous coverage."
+                  },
+                  "summary": {
+                    "type": "object",
+                    "properties": {
+                      "bn": {
+                        "type": "string"
+                      },
+                      "en": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "bn",
+                      "en"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "verified",
+                      "not_available"
+                    ]
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "city": {
+                    "type": "string",
+                    "const": "Kolkata"
+                  },
+                  "sunrise": {
+                    "type": "string",
+                    "pattern": "^\\d{2}:\\d{2}$"
+                  },
+                  "sunset": {
+                    "type": "string",
+                    "pattern": "^\\d{2}:\\d{2}$"
+                  },
+                  "timezone": {
+                    "type": "string",
+                    "const": "Asia/Kolkata"
+                  },
+                  "reference_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "verified",
+                  "summary",
+                  "source_url",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "structuredContent"
+            ]
+          }
+        },
+        "required": [
+          "jsonrpc",
+          "id",
+          "result"
+        ]
+      }
+    }
+  }
+}

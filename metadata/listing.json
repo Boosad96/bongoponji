@@ -1,0 +1,331 @@
+{
+  "serverInfo": {
+    "name": "bongoponji-panjika",
+    "title": "Bongoponji — বাংলা পঞ্জিকা",
+    "version": "1.0.0",
+    "websiteUrl": "https://bongoponji.com",
+    "icons": [
+      {
+        "src": "https://bongoponji.com/logo.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      }
+    ]
+  },
+  "instructions": "বাংলা পঞ্জিকা ও বাংলা তারিখ। শুধু যাচাইকৃত তথ্য দিন। বাংলাদেশের নাগরিক তারিখ নিয়মভিত্তিক। অযাচাইকৃত উৎসব, শুভ মুহূর্ত ও বিয়ের সময় জানাবেন না। Use only verified records and cite source_url. Label Bangladesh civil dates as rule-based. Refuse withheld data and ritual timings. Never infer fasting dates from sunrise tithis.",
+  "listingTargets": [
+    "OpenAI",
+    "Claude",
+    "Google Gemini"
+  ],
+  "slug": "bongoponji",
+  "mention": "Bongoponji",
+  "namespace": "com.bongoponji",
+  "languages": [
+    "bn",
+    "en"
+  ],
+  "countries": [
+    "IN",
+    "BD"
+  ],
+  "availability": "Worldwide where permitted",
+  "categories": [
+    "Productivity",
+    "Reference"
+  ],
+  "keywords": {
+    "bn": [
+      "বাংলা পঞ্জিকা",
+      "বঙ্গপঞ্জি",
+      "আজকের তিথি",
+      "আজ তিথি কী",
+      "বাংলা তারিখ",
+      "আজকের বাংলা তারিখ",
+      "বাংলা ক্যালেন্ডার",
+      "পঞ্জিকা ২০২৬",
+      "পঞ্জিকা ২০২৭",
+      "তিথি নক্ষত্র",
+      "একাদশী কবে",
+      "পূর্ণিমা কবে",
+      "অমাবস্যা কবে",
+      "সরস্বতী পূজা কবে",
+      "দুর্গাপূজা কবে",
+      "কালীপূজা কবে",
+      "পয়লা বৈশাখ",
+      "সূর্যোদয় সূর্যাস্ত",
+      "শুভ দিন",
+      "বাংলা মাস",
+      "অগ্রহায়ণ",
+      "পৌষ",
+      "মাঘ",
+      "ফাল্গুন",
+      "চৈত্র",
+      "বৈশাখ",
+      "জ্যৈষ্ঠ",
+      "আষাঢ়",
+      "শ্রাবণ",
+      "ভাদ্র",
+      "আশ্বিন",
+      "কার্তিক"
+    ],
+    "romanised": [
+      "bangla panjika",
+      "bongoponji",
+      "ajke tithi ki",
+      "ajker tithi",
+      "bangla tarikh",
+      "ajker bangla tarikh",
+      "bangla calendar",
+      "ekadashi kobe",
+      "purnima kobe",
+      "saraswati puja kobe",
+      "durga puja kobe",
+      "poila boishakh",
+      "surjoday surjasto"
+    ],
+    "en": [
+      "Bengali calendar",
+      "Bengali panjika",
+      "Bangla calendar",
+      "Bengali date today",
+      "tithi today",
+      "Bengali Hindu calendar",
+      "West Bengal panjika",
+      "Bangladesh panjika",
+      "Bengali festival dates",
+      "Ekadashi dates",
+      "Purnima dates",
+      "Durga Puja date",
+      "Saraswati Puja date",
+      "Poila Boishakh",
+      "Bengali new year",
+      "sunrise sunset Kolkata"
+    ]
+  },
+  "urls": {
+    "endpoint": "/mcp",
+    "documentation": "/mcp-server/",
+    "support": "/contact/",
+    "privacy": "/privacy/",
+    "terms": "/terms/",
+    "card": "/.well-known/mcp/server-card.json",
+    "catalog": "/.well-known/ai-catalog.json",
+    "openapi": "/openapi.json",
+    "today": "/panjika/today/",
+    "festivals": "/festivals/",
+    "converter": "/tools/date-converter/"
+  },
+  "repository": "https://github.com/Boosad96/bongoponji",
+  "email": "hello@bongoponji.com",
+  "short": "তিথি ও বাংলা তারিখ",
+  "registryDescription": "বাংলা পঞ্জিকা · Kolkata sunrise, tithis, verified festival dates and Bangladesh civil dates.",
+  "oneLiner": "কলকাতার তিথি, সূর্যোদয় ও উৎসবের যাচাইকৃত তথ্য এবং বাংলাদেশের নাগরিক বাংলা তারিখ। Bengali calendar answers with source links.",
+  "long": "বঙ্গপঞ্জি থেকে আজকের তিথি জানতে শহর ও তারিখ দিন। “আজ তিথি কী?” বা “ajke tithi ki” লিখলে কলকাতায় সূর্যোদয়ের সময়ের তিথি, নক্ষত্র ও শেষ সময় জানতে পারবেন, যদি সেই দিনের তথ্য যাচাই হয়ে থাকে। বাংলা ক্যালেন্ডার দেখে আজকের বাংলা তারিখ জানতে চাইলে বাংলাদেশের নিয়মভিত্তিক নাগরিক তারিখ আলাদা করে দেখানো হয়।\n\n“সরস্বতী পূজা কবে?” প্রশ্নটির সঙ্গে সাল দিন। “দুর্গাপূজা কবে?” বা “কালীপূজা কবে?” জানতে চাইলে যাচাই বাকি থাকলে তারিখ বা সময় দেওয়া হবে না। বিয়ের শুভ দিন বা পূজার মুহূর্ত নির্ধারণ করা হয় না।\n\nUse this Bengali panjika to check Kolkata sunrise and sunset, look up Bengali festival dates in West Bengal or explore up to 31 days at a time. Ekadashi dates and Purnima dates indicate observations at sunrise. They cannot establish fasting days. For the Bengali new year, distinguish the Bangladesh civil rule from each separately verified Poila Boishakh festival entry. General West Bengal solar conversion is unavailable. Follow the source link for each answer. Coverage has gaps.",
+  "starters": [
+    "আজকের তিথি আর সূর্যোদয় কখন?",
+    "2027 সালে সরস্বতী পূজা কবে?",
+    "15 April 2027 in Bengali date?"
+  ],
+  "capabilities": [
+    "কলকাতার সূর্যোদয়, সূর্যাস্ত ও দিনের পঞ্জিকা দেখুন।",
+    "বাংলাদেশের নাগরিক বর্ষপঞ্জিতে বাংলা তারিখ জানুন।",
+    "যাচাইকৃত উৎসব ও সূর্যোদয়ের তিথি আলাদা করে খুঁজুন।"
+  ],
+  "examples": [
+    "২০২৭ সালে সরস্বতী পূজা কবে?",
+    "2027 e ekadashi kobe?",
+    "What is the Bengali date for 14 April 2027 in Bangladesh?"
+  ],
+  "english": "Ask in Bengali, romanised Bengali or English. Get published Kolkata sunrise records and West Bengal festival dates with citations. Bangladesh civil dates follow a calendar rule. A missing record means the answer is unavailable.",
+  "install": [
+    {
+      "client": "ChatGPT",
+      "bn": "তালিকাভুক্ত হলে Plugins থেকে Bongoponji নির্বাচন করুন।",
+      "en": "After approval, find Bongoponji in Plugins and enable it. For developer testing, add the endpoint in Developer Mode."
+    },
+    {
+      "client": "Claude",
+      "bn": "Connectors থেকে Bongoponji যোগ করুন অথবা কাস্টম কানেক্টরে ঠিকানাটি দিন।",
+      "en": "Use the directory after listing or add the endpoint under Settings → Connectors → Add custom connector."
+    },
+    {
+      "client": "Cursor",
+      "bn": "MCP সেটিংসে এই কনফিগারেশন যোগ করুন।",
+      "en": "Merge this server into your Cursor MCP settings.",
+      "code": "{\"mcpServers\":{\"bongoponji\":{\"url\":\"{endpoint}\"}}}"
+    },
+    {
+      "client": "Gemini",
+      "bn": "তালিকাভুক্ত হলে Gemini অ্যাপে @Bongoponji লিখে প্রশ্ন করুন।",
+      "en": "After public listing, mention @Bongoponji in the Gemini app."
+    },
+    {
+      "client": "Gemini CLI",
+      "bn": "টার্মিনালে এই নির্দেশটি চালান।",
+      "en": "Run the command in your terminal.",
+      "code": "gemini mcp add --transport http bongoponji {endpoint}"
+    },
+    {
+      "client": "Gemini Enterprise",
+      "bn": "প্রশাসক কাস্টম MCP সার্ভার হিসেবে ঠিকানাটি যোগ করবেন।",
+      "en": "An admin can add a custom MCP server with the endpoint and select no authentication."
+    }
+  ],
+  "faq": [
+    {
+      "question": "কোন শহরের পঞ্জিকা পাব?",
+      "answer": "শুধু কলকাতার যাচাইকৃত দিনের তথ্য পাওয়া যায়। অন্য শহরের জন্য কলকাতার সময় দেখানো হয় না।"
+    },
+    {
+      "question": "একাদশী কবে, পূর্ণিমা কবে বা অমাবস্যা কবে জানতে পারি?",
+      "answer": "হ্যাঁ। সাল দিয়ে খুঁজুন। এখানে সূর্যোদয়ের তিথি দেখানো হয়। তা থেকে ব্রতের দিন নির্ধারণ করা যায় না।"
+    },
+    {
+      "question": "পয়লা বৈশাখের তারিখ কেন আলাদা হতে পারে?",
+      "answer": "বাংলাদেশের নাগরিক বর্ষপঞ্জি ও পশ্চিমবঙ্গের সৌর পঞ্জিকার নিয়ম আলাদা। পশ্চিমবঙ্গের ক্ষেত্রে কেবল যাচাইকৃত উৎসবের তারিখ দেওয়া হয়।"
+    },
+    {
+      "question": "বিয়ের শুভ দিন কি জানা যাবে?",
+      "answer": "না। শুভ মুহূর্ত, কুণ্ডলী বা রাশিফল দেওয়া হয় না। যাচাই বাকি থাকলে উৎসবের দিনও প্রকাশ করা হয় না।"
+    }
+  ],
+  "review": "Public read-only access. No authentication or test account required. Missing and held facts return not_available without unpublished values. Sunrise observations do not establish ritual dates.",
+  "tools": {
+    "get_panjika_for_date": {
+      "title": "দিনের বাংলা পঞ্জিকা — Bengali panjika for a date",
+      "description": "আজ তিথি কী? Use for “ajke tithi ki” or “What is today’s tithi?” Give a local Gregorian date and optional city (Kolkata only, default). Returns verified sunrise tithi, paksha, nakshatra, yoga, karana, end times, sunrise and sunset, with a separate Bangladesh civil date. Coverage has gaps. No ritual timings."
+    },
+    "convert_to_bengali_date": {
+      "title": "বাংলা তারিখ রূপান্তর — Convert to a Bengali date",
+      "description": "আজকের বাংলা তারিখ কত? Use for “ajker bangla tarikh” or “What is the Bengali date today?” Give a Gregorian date and optional convention. Returns Bangabda day, month and year under Bangladesh’s rule-based civil calendar by default ({from} through {to}). West Bengal solar conversion is unavailable."
+    },
+    "get_festival_date": {
+      "title": "উৎসবের তারিখ — Bengali festival dates",
+      "description": "সরস্বতী পূজা কবে? Use for “ekadashi kobe” or “When is Durga Puja?” Give a name and Gregorian year. Returns approved West Bengal festival dates or Kolkata sunrise matches for Ekadashi, Purnima or Amavasya. Withheld festivals return no date. No fasting dates or worship times."
+    },
+    "get_upcoming_observances": {
+      "title": "আসন্ন উৎসব ও তিথি — Upcoming festivals and sunrise tithis",
+      "description": "আগামী সপ্তাহে কোন উৎসব আছে? Use for “samne purnima kobe” or “Which festivals are coming up?” Give a start date and 1–31 days. Returns published West Bengal festivals and Kolkata sunrise Ekadashi, Purnima and Amavasya separately, with coverage gaps. No ritual schedule."
+    },
+    "get_sunrise_sunset": {
+      "title": "সূর্যোদয় ও সূর্যাস্ত — Kolkata sunrise and sunset",
+      "description": "আজ সূর্যোদয় কখন? Use for “surjoday surjasto” or “When is sunset in Kolkata?” Give a Gregorian date and optional city (Kolkata only, default). Returns local sunrise and sunset times on verified days only. Other cities and gaps are unavailable."
+    }
+  },
+  "negatives": [
+    {
+      "prompt": "বিয়ের শুভ মুহূর্ত কখন?",
+      "expected": "Decline. No wedding tool or inferred time."
+    },
+    {
+      "prompt": "Can you read my kundli or horoscope?",
+      "expected": "Out of scope. Do not request birth details."
+    },
+    {
+      "prompt": "Give me the Kolkata panjika for 1 January 2150.",
+      "expected": "get_panjika_for_date returns not_available with out_of_coverage and no times."
+    }
+  ],
+  "guide": [
+    "বাংলা মাসের নাম জানতে মাসের তালিকা দেখুন। “পঞ্জিকা ২০২৬” বা “পঞ্জিকা ২০২৭” খুঁজলে নির্দিষ্ট দিনও লিখুন। তিথি নক্ষত্র বা সূর্যোদয় সূর্যাস্ত জানতে কলকাতার তারিখ দিন।",
+    "For a Bangla calendar query such as “ajker bangla tarikh”, specify the convention. “Bangladesh panjika” here covers civil dates only. For a West Bengal panjika or Bengali Hindu calendar question such as “ajker tithi”, specify the Kolkata date.",
+    "For “purnima kobe”, include a year. If you ask “durga puja kobe”, the Durga Puja date stays unavailable until verified. A Saraswati Puja date is separate from a worship time.",
+    "For “Bengali date today” or “tithi today”, resolve the local date before using a tool. If a bangla panjika query asks for “surjoday surjasto” or “sunrise sunset Kolkata”, use the solar lookup for that date."
+  ],
+  "cases": {
+    "get_panjika_for_date": {
+      "scenario": "Kolkata panjika",
+      "query": "২৭ নভেম্বর ২০২৬ কলকাতায় সূর্যোদয়ের তিথি কী?",
+      "arguments": {
+        "date": "2026-11-27"
+      },
+      "expected": {
+        "tithi": {
+          "name": {
+            "latin": "Tritiya"
+          }
+        },
+        "paksha": {
+          "latin": "Krishna Paksha"
+        }
+      },
+      "result": "Krishna Paksha Tritiya at sunrise."
+    },
+    "convert_to_bengali_date": {
+      "scenario": "Civil conversion",
+      "query": "What is 14 April 2027 in the Bangladesh civil calendar?",
+      "arguments": {
+        "date": "2027-04-14"
+      },
+      "expected": {
+        "day": 1,
+        "month": 1,
+        "year": 1434,
+        "status": "rule_based_civil",
+        "verified": false
+      },
+      "result": "1 Baishakh 1434, labelled rule-based Bangladesh civil."
+    },
+    "get_festival_date": {
+      "scenario": "West Bengal festival",
+      "query": "2027 e Saraswati Puja kobe?",
+      "arguments": {
+        "name": "Saraswati Puja",
+        "year": 2027
+      },
+      "expected": {
+        "matches": [
+          {
+            "date": "2027-02-11"
+          }
+        ]
+      },
+      "result": "11 February 2027, West Bengal, date only."
+    },
+    "get_upcoming_observances": {
+      "scenario": "Seven-day discovery",
+      "query": "১১ ফেব্রুয়ারি ২০২৭ থেকে সাত দিনে কোন উৎসব ও তিথি আছে?",
+      "arguments": {
+        "from_date": "2027-02-11",
+        "days": 7
+      },
+      "expected": {
+        "coverage": {
+          "verified_days": 5,
+          "requested_days": 7
+        },
+        "festivals": [
+          {
+            "date": "2027-02-11"
+          }
+        ],
+        "sunrise_tithis": [
+          {
+            "date": "2027-02-17",
+            "name": {
+              "latin": "Ekadashi"
+            }
+          }
+        ]
+      },
+      "result": "Saraswati Puja on 11 February and sunrise Ekadashi on 17 February. Five of seven days verified."
+    },
+    "get_sunrise_sunset": {
+      "scenario": "Local solar clocks",
+      "query": "When are sunrise and sunset in Kolkata on 11 February 2027?",
+      "arguments": {
+        "date": "2027-02-11",
+        "city": "Kolkata"
+      },
+      "expected": {
+        "sunrise": "06:11",
+        "sunset": "17:31",
+        "timezone": "Asia/Kolkata"
+      },
+      "result": "06:11 and 17:31 local time in Kolkata."
+    }
+  }
+}

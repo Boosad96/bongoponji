@@ -1,3 +1,6 @@
+import { build } from 'esbuild';
+import { fileURLToPath } from 'node:url';
+import { mcpPaths } from '../src/mcp/routes.mjs';
 import { cp, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 
 const client = new URL('../dist/client/', import.meta.url);
@@ -18,9 +21,19 @@ for (const filename of await readdir(worker, { recursive: true })) {
   const source = await readFile(file, 'utf8');
   await writeFile(file, source.replace(/\n\/\/# sourceMappingURL=[^\r\n]+\s*$/, '\n'));
 }
-await writeFile(new URL('index.js', worker), 'export { default } from "./entry.mjs";\n');
+// Keep the SDK in a lazy server-only module. Do not change Astro's site routing.
+await build({
+  entryPoints: [fileURLToPath(new URL('../src/mcp/server.ts', import.meta.url))],
+  outfile: fileURLToPath(new URL('mcp.mjs', worker)), bundle: true, minify: true,
+  format: 'esm', platform: 'browser', target: 'es2022', conditions: ['workerd', 'worker'],
+});
+await cp(new URL('../src/mcp/routes.mjs', import.meta.url), new URL('routes.mjs', worker));
+await writeFile(new URL('index.js', worker), `import site from './entry.mjs';
+import { withMcp } from './routes.mjs';
+export default withMcp(site, () => import('./mcp.mjs'));
+`);
 await writeFile(new URL('_routes.json', client), JSON.stringify({
   version: 1,
-  include: ['/', '/today', '/today/', '/panjika/*', '/panchang/*', '/widgets', '/widgets/*'],
+  include: ['/', '/today', '/today/', '/panjika/*', '/panchang/*', '/widgets', '/widgets/*', ...mcpPaths],
   exclude: [],
 }, null, 2) + '\n');

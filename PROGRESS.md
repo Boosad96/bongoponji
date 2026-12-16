@@ -1,5 +1,32 @@
 # Project progress
 
+## MCP Phase D · 16 December 2026 UTC · Local verification passed
+
+The [verification report](docs/mcp-verification.md) records 86 unit and 45 Chromium passes, zero Astro diagnostics, both build modes, five positive and three negative local SDK cases, package checks and three local page comparisons. The versioned Registry schema passed. Muse will check live values separately. OpenAI portal validation remains unconfirmed.
+
+The owner approved making /mcp-server/ indexable on deployment. Production-origin builds retain all 125 prior sitemap entries and add only that URL, for 126. Robots is unchanged and the preview stays isolated. [Owner steps](SUBMISSION.md) prioritize OpenAI and Google. The Claude directory submission is deferred. Claude compatibility and the package remain intact. No merge, deployment, settings changes or submissions.
+
+## MCP Phase C · 16 December 2026 UTC · Owner and Muse review
+
+The [server and listing guide](docs/mcp-server.md) covers the shared metadata, OpenAI ZIP, Claude and Google console materials, Registry, discovery routes and Origin policy. [SUBMISSION.md](SUBMISSION.md) is for later owner use. Phase D has not started.
+
+- `npm run generate:mcp` and `npm run check:mcp` passed, including all 61 phrases, five positive cases and reproducible two-file ZIP (SHA-256 `26d47424a8272e9034a237d91819ffc2c7e565f3403717d9b4e82234815be54d`).
+- `npm run check` returned zero diagnostics. `npm test` passed 84 tests. `npm run test:e2e -- --config .astro/cloud-playwright.ts --workers=1` passed 45 Chromium tests including keyboard setup and endpoint copying.
+- `node scripts/verify-builds.mjs` passed both static and workerd checks. Each build checked 143 static HTML pages. The preview had zero sitemap entries and the apex retained exactly the same 125 URLs. No robots or calendar data changes.
+- `node scripts/test-mcp-client.mjs` passed on local Pages, including all five mapped submission cases. The landing page, both llms files, catalog, card, icon and OpenAPI returned HTTP 200 without redirects. All five request examples and five responses validated against their OpenAPI schema branches.
+- The local origin matrix covers omitted, same-origin, approved foreign and rejected foreign Origin values. Hosted client tests remain outstanding. No merge, deployment, submission or Cloudflare action.
+
+## MCP Phase B · 16 December 2026 UTC · Owner and Muse review
+
+The owner approved [Phase A](docs/mcp-audit.md), pushed as `fa43302b2b4020e2cfda81e48a251cf7e9a566d7` on `bongoponji-mcp`. [Phase B](docs/mcp-server.md) adds the official SDK, five read-only tools, three prompts, two resources and direct verification routes for OpenAI and Google. The runtime identity comes from `metadata/listing.json`. No changes to calendar records, site eligibility, GA4 or sharing.
+
+- A clean lockfile install and `npm run check` passed. `npm test` passed 84 tests in 14 files, including 25 new MCP cases.
+- `node scripts/verify-builds.mjs` reproduced 88 Kolkata approvals and passed static and workerd checks on both builds. Each checked 142 static pages. The preview sitemap was empty. All 125 production URLs matched the route inventory.
+- `npm run test:e2e -- --config .astro/cloud-playwright.ts --workers=1` passed all 44 site tests using the workspace Chromium executable. The ignored local config only selects the browser and resolves the existing test paths.
+- `node scripts/test-mcp-client.mjs` passed against local Wrangler Pages. Verified all five tools, three prompts, two resources and direct challenge responses with disposable bindings. Missing bindings returned 404.
+- `npm audit --omit=dev --audit-level=high` exited successfully with the same five moderate findings as Phase A. The ws override remains in place.
+- Stop here for owner and Muse review. No Phase C listing packages, external submissions, Cloudflare changes, merge or deployment.
+
 ## Current decision · Phase H · 15 December 2026 UTC
 
 **HOLD.** [Final release report](docs/v2/FINAL_RELEASE_REPORT.md) · [Owner checklist](LAUNCH_CHECKLIST.md) · [PR #7](https://github.com/Boosad96/bongoponji/pull/7). This decision supersedes the dated history below.

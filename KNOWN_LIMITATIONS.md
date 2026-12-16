@@ -1,5 +1,24 @@
 # Known limitations
 
+## MCP Phase D · local scope
+
+The [Phase D report](docs/mcp-verification.md) supersedes Phase C status. Muse will perform the live cross-check separately. No hosted assistant routing, portal acceptance or live deployment was tested. OpenAI manifests passed the owner's documented fields locally. Independent confirmation against the current OpenAI portal remains blocked. Registry validation passed against the official versioned schema from GitHub.
+
+Claude directory submission is deferred until a paid plan and separate approval are available. The local production build now indexes /mcp-server/ with 126 sitemap entries. Nothing has been deployed by this checkpoint.
+
+## MCP Phase C · review materials only
+
+- The Registry manifest passed the [official repository draft schema](https://github.com/modelcontextprotocol/registry/blob/58bd856d19abef0dee5322dfafbeff9395b0e229/docs/reference/server-json/draft/server.schema.json). The versioned schema host and OpenAI submission documentation returned HTTP 403 in this workspace. Portal acceptance, supported category values, geographic availability and the permanent Claude slug require confirmation. No provider account was used.
+- [Origin checks](docs/mcp-server.md) simulate client headers locally. The hosted providers' actual Origin values and assistant routing are unverified. Only approved origins and absent headers pass. No wildcard CORS or OAuth was added.
+- The bilingual page remains noindex pending approval. The sitemap would grow from 125 to 126 with that page alone. The workspace did not expose a usage meter. No live checks, Phase D report or submission took place.
+
+## MCP Phase B · local Pages package only
+
+- The [server](docs/mcp-server.md) has 88 discontinuous Kolkata days and three eligible West Bengal festivals. Six Ekadashi, three Purnima and one Amavasya records describe sunrise observations only. Other cities, general West Bengal solar conversion, ritual timings and withheld dates remain unavailable. Bangladesh civil conversion is rule-based from 2019-10-16 through 2099-12-31.
+- Only local Pages and workerd verification has run. Real challenge bindings, Google preview access, third-party client approval and hosted limits are unverified. Wrangler's local emulator skips the existing two absolute-host redirect rules. It does exercise the exact MCP and challenge paths. No production host behavior is inferred.
+- Both the Phase A and Phase B production dependency audits report five moderate findings through `css-what`, `css-select`, `svgo`, `astro` and `@astrojs/cloudflare`, with no high or critical findings. No forced framework downgrade was applied.
+- A usage meter was unavailable in the workspace. Review the display spellings and data boundaries before moving to Phase C.
+
 ## Phase H · 15 December 2026 UTC · HOLD
 
 The [release report](docs/v2/FINAL_RELEASE_REPORT.md) supersedes earlier launch assumptions. Independent security clearance, current CI evidence and owner approval are missing. Package signature verification was blocked during Phase G. A matching dependency tree alone cannot clear the advisory gate. No Phase H deployment, live rollback test, GA4 property report or Search Console inspection was performed.
