@@ -33,7 +33,7 @@ export default {
       const response = await request(path);
       const html = await response.text();
       check(response.status === 200 && html.includes('<html lang="bn"'), 'Missing Bengali HTML ' + path);
-      check(html.includes('content="index,follow"') === !mode.preview, 'Unexpected indexability ' + path);
+      check(html.includes('content="index,follow,max-image-preview:large"') === !mode.preview, 'Unexpected indexability ' + path);
       if (!mode.preview) {
         check(html.includes('rel="canonical" href="' + mode.origin + path + '"'), 'Wrong daily canonical ' + path);
         check(html.includes('property="og:url" content="' + mode.origin + path + '"'), 'Wrong OG URL ' + path);
@@ -111,7 +111,7 @@ export default {
     const cleanToday = await request('/panjika/today/');
     const cleanTodayHtml = await cleanToday.text();
     check(!cleanTodayHtml.includes('/cards/'), 'pending dates must have no public day image');
-    const robots = mode.preview ? 'content="noindex,follow"' : 'content="index,follow"';
+    const robots = mode.preview ? 'content="noindex,follow"' : 'content="index,follow,max-image-preview:large"';
     check(cleanTodayHtml.includes(robots), 'today robots must match the build mode');
     check(cleanTodayHtml.includes('rel="canonical"') === !mode.preview, 'wrong canonical policy');
     if (mode.origin) check(website.url === mode.origin + '/', 'wrong Worker origin');
