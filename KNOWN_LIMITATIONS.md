@@ -1,5 +1,13 @@
 # Known limitations
 
+## Favorites and calendar subscriptions · 17 December 2026 UTC
+
+Kolkata coverage is partial from 27 November 2026 through 20 April 2027. Gaps are intentional. Sunrise tithi alone cannot establish fasting, ritual or muhurat dates. Calendar apps control refresh timing and downloaded files are snapshots.
+
+Google's publisher script loads on every shared layout, including calculators with GA4 excluded and referrers suppressed. Third-party scripts can read page content. Local tests checked the markup and used an inert publisher script for measurement checks. Google rendering and external calendar imports remain unverified. The network proxy blocked the three live comparisons with HTTP 403.
+
+The historical search inventory predates the MCP page and Discover directive. A supplemental local check accounting for those changes and the MCP page’s English alternate verified the subscription links. It also flagged the existing /mcp-server/ page as lacking an inbound link from an indexable page. This branch leaves the inventory and navigation unchanged.
+
 ## MCP Phase D · local scope
 
 The [Phase D report](docs/mcp-verification.md) supersedes Phase C status. Muse will perform the live cross-check separately. No hosted assistant routing, portal acceptance or live deployment was tested. OpenAI manifests passed the owner's documented fields locally. Independent confirmation against the current OpenAI portal remains blocked. Registry validation passed against the official versioned schema from GitHub.

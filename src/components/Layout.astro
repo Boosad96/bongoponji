@@ -109,6 +109,7 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
+  <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">মূল অংশে যান</a>
@@ -127,6 +128,7 @@ const blocks = [schema, publisher, festivalPage, faqSchema, webApplication, item
       <p>সমর্থিত ব্রাউজারের মেনুতে ইনস্টল বেছে নিন। আইফোনে সাফারির শেয়ার মেনু থেকে হোম স্ক্রিনে যোগ করুন। ব্রাউজার ও ডিভাইস অনুযায়ী সুবিধা বদলায়।</p>
       <p>প্রথমবার অনলাইনে ফাইল সংরক্ষণ হলে অফলাইনে ২০২৭ সালের বাংলাদেশের নাগরিক ক্যালেন্ডার PDF পাবেন। দৈনিক পঞ্জিকা দেখতে সংযোগ লাগে।</p>
     </details>}
+    <div google-favorites-btn data-label="source"></div>
     <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
   </div></footer>
   <script>

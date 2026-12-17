@@ -112,8 +112,12 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   assert.equal((html.match(/data-ga4="G-WYKF4P7K3L"/g) ?? []).length, preview || privateTool ? 0 : 1, path);
   assert.equal(html.includes('name="bongoponji-measurement"'), !preview, path);
   assert.doesNotMatch(html, /googletagmanager\.com|adsbygoogle|doubleclick\.net|data-ad-placement/i, path);
+  const publisher = '<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>';
+  assert.equal(html.split(publisher).length, 2, path);
+  assert.ok(html.indexOf(publisher) < html.indexOf('</head>'), path);
+  assert.match(html, /<div google-favorites-btn data-label="source"><\/div>\s*<a href="mailto:/, path);
   if (privateTool) {
-    assert.doesNotMatch(html, /googletagmanager|google-analytics|dataLayer|<script[^>]+src="https?:/i, path);
+    assert.doesNotMatch(html.replace(publisher, ''), /googletagmanager|google-analytics|dataLayer|<script[^>]+src="https?:/i, path);
     assert.ok(html.includes('name="referrer" content="no-referrer"'), path);
     assert.doesNotMatch(html, /<form(?![^>]*method="dialog")/i, path);
   }
@@ -266,7 +270,11 @@ const ics = await readFile(join(root, 'holidays/west-bengal.ics'), 'utf8');
 for (const date of ['20270211', '20270306', '20270415']) assert.ok(ics.includes(`DTSTART;VALUE=DATE:${date}`), date);
 assert.equal(ics.split('BEGIN:VEVENT').length - 1, 3);
 assert.ok(!ics.includes('20261017') && !/DTSTART:\d{8}T/.test(ics));
-assert.ok(!sitemap.includes('west-bengal.ics') && !sitemap.includes('feed.xml'));
+assert.ok(!sitemap.includes('.ics') && !sitemap.includes('feed.xml'));
+const panjika = await readFile(join(root, 'panjika/kolkata.ics'), 'utf8');
+assert.ok(panjika.startsWith('BEGIN:VCALENDAR\r\n') && panjika.endsWith('END:VCALENDAR\r\n'));
+const routes = JSON.parse(await readFile(join(root, '_routes.json'), 'utf8'));
+assert.ok(routes.exclude.includes('/panjika/kolkata.ics'), 'Serve the static feed outside the daily Worker');
 const feed = await readFile(join(root, 'feed.xml'), 'utf8');
 assert.ok(feed.includes('<feed xmlns="http://www.w3.org/2005/Atom">'));
 assert.ok(feed.includes('সরস্বতী পূজা') && feed.includes('মহাশিবরাত্রি') && feed.includes('পয়লা বৈশাখ'));

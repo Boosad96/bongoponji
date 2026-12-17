@@ -108,7 +108,11 @@ def check(port, preview, rows):
             url = urlsplit(urljoin(APEX + path, href))
             if url.hostname != 'bongoponji.com':
                 continue
-            assert url.scheme == 'https', href
+            subscription = path == '/widgets/' and href in {
+                'webcal://bongoponji.com/panjika/kolkata.ics',
+                'webcal://bongoponji.com/holidays/west-bengal.ics',
+            }
+            assert url.scheme == 'https' or subscription, href
             target = url.path + ('?' + url.query if url.query else '')
             linked = fetch(port, target)
             assert linked.status == 200, (path, href, linked.status)

@@ -1,3 +1,5 @@
+import { dayNumber, isoDay } from './dates';
+import { verifiedKolkataDays } from './verified-day';
 import { festivalChecked, verifiedFestivals } from './verified-festivals';
 
 const encoder = new TextEncoder();
@@ -61,6 +63,43 @@ export function verifiedCalendar(origin?: string) {
     'END:VCALENDAR',
   ];
   return `${lines.map(fold).join('\r\n')}\r\n`;
+}
+
+export function kolkataPanjikaCalendar(origin = 'https://bongoponji.com') {
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Bongoponji//Kolkata sunrise panjika//BN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'REFRESH-INTERVAL;VALUE=DURATION:P1D',
+    'X-PUBLISHED-TTL:P1D',
+    'X-WR-CALNAME:বঙ্গপঞ্জি · কলকাতার সূর্যোদয়ের তিথি',
+    'X-WR-CALDESC:আংশিক তালিকা। শুধু যাচাইকৃত দিনের সূর্যোদয়ের তিথি। এটি উপবাস বা পূজার তারিখ নয়।',
+  ];
+  for (const day of verifiedKolkataDays()) {
+    const page = new URL('/panjika/today/?city=kolkata&region=west-bengal&date=' + day.date, origin).href;
+    const description = [
+      'কলকাতায় সূর্যোদয়ের সময়ের তিথি। এটি উপবাস বা পূজার তারিখ নয়। শুভ মুহূর্ত নির্দেশ করে না।',
+      day.nakshatra && `নক্ষত্র: ${day.nakshatra}`,
+      day.yoga && `যোগ: ${day.yoga}`,
+      day.karana && `করণ: ${day.karana}`,
+      `সূত্র: ${page}`,
+    ].filter(Boolean).join('\n');
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:panjika-kolkata-${day.date}@bongoponji.com`,
+      `DTSTAMP:${stamp(day.checked)}`,
+      `DTSTART;VALUE=DATE:${day.date.replaceAll('-', '')}`,
+      `DTEND;VALUE=DATE:${isoDay(dayNumber(day.date) + 1).replaceAll('-', '')}`,
+      `SUMMARY:${icsText('কলকাতায় সূর্যোদয়ে তিথি: ' + day.tithi)}`,
+      `DESCRIPTION:${icsText(description)}`,
+      `URL:${page}`,
+      'END:VEVENT',
+    );
+  }
+  lines.push('END:VCALENDAR');
+  return lines.map(fold).join('\r\n') + '\r\n';
 }
 
 function escapeXml(value: string) {

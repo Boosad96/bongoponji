@@ -22,6 +22,9 @@ try {
       const response = await context.request.get('http://127.0.0.1:' + port + url.pathname + url.search, {maxRedirects:0});
       return route.fulfill({response});
     }
+    if (url.href === 'https://news.google.com/swg/js/v1/publisher.js') {
+      return route.fulfill({ contentType: 'text/javascript', body: '/* inert Favorites publisher */' });
+    }
     if (url.href === 'https://www.googletagmanager.com/gtag/js?id=' + property) {
       tags.push(request.headers().referer);
       return route.fulfill({contentType:'text/javascript', body:'/* deliberately inert */'});

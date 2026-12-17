@@ -16,6 +16,7 @@ export function pakshaName(paksha: string) {
 
 export type VerifiedDay = {
   date: string;
+  checked: string;
   bengaliDate: string;
   tithi: string;
   nakshatra: string;
@@ -32,6 +33,7 @@ export function verifiedKolkataDay(date: string): VerifiedDay | null {
   const civil = toBengali(date);
   return {
     date,
+    checked: daily.evidence.checked,
     bengaliDate: civil ? bengaliLabel(civil) : '',
     tithi: `${pakshaName(tithi.paksha)} ${tithiName(tithi)}`,
     nakshatra: elements?.value.nakshatra.label ?? '',

@@ -35,5 +35,6 @@ export default withMcp(site, () => import('./mcp.mjs'));
 await writeFile(new URL('_routes.json', client), JSON.stringify({
   version: 1,
   include: ['/', '/today', '/today/', '/panjika/*', '/panchang/*', '/widgets', '/widgets/*', ...mcpPaths],
-  exclude: [],
+  // The subscription is a static file inside the dynamic /panjika/* namespace.
+  exclude: ['/panjika/kolkata.ics'],
 }, null, 2) + '\n');
