@@ -96,3 +96,29 @@ test('an open daily page expires at Kolkata midnight without a navigation', asyn
   await expect(page.locator('aside[data-day]')).toBeVisible();
   await expect(page.locator('.daily-hero')).toHaveCount(0);
 });
+
+test('widget guide keeps both subscriptions copyable and noindexed', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/widgets/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+  await expect(page.locator('footer [google-favorites-btn][data-label="source"] + a[href^="mailto:"]')).toHaveCount(1);
+  await expect(page.locator('head script[async][src="https://news.google.com/swg/js/v1/publisher.js"]')).toHaveCount(1);
+  await expect(page.locator('#subscribe + p')).toContainText('সূর্যোদয়ের তিথি উপবাস বা পূজার তারিখ নয়');
+  const feeds = page.locator('[data-calendar-feed]');
+  await expect(feeds).toHaveCount(2);
+  for (const [index, path] of ['/panjika/kolkata.ics', '/holidays/west-bengal.ics'].entries()) {
+    const feed = feeds.nth(index);
+    const webcal = 'webcal://bongoponji.com' + path;
+    const https = 'https://bongoponji.com' + path;
+    await expect(feed.locator('a[href^="webcal:"]')).toHaveAttribute('href', webcal);
+    await expect(feed.locator('a[href^="https:"]')).toHaveAttribute('href',
+      'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal));
+    await expect(feed.locator('a[download]')).toHaveAttribute('href', path);
+    await expect(feed.locator('input[readonly]')).toHaveValue(https);
+    await feed.locator('button').click();
+    await expect(feed.locator('[role="status"]')).toHaveText('ঠিকানা কপি হয়েছে।');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(https);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

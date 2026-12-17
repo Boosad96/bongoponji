@@ -1,6 +1,10 @@
 ---
 import { verifiedFestivals } from '../lib/verified-festivals';
 const origin = 'https://bongoponji.com';
+const feeds = [
+  { title: 'কলকাতার সূর্যোদয়ের তিথি', path: '/panjika/kolkata.ics' },
+  { title: 'পশ্চিমবঙ্গের যাচাইকৃত উৎসব', path: '/holidays/west-bengal.ics' },
+];
 const options = [
   { label: 'আজকের বাংলা তারিখ', query: '?mode=today', height: 190 },
   { label: 'চলতি মাসের ক্যালেন্ডার', query: '?mode=month', height: 560 },
@@ -26,9 +30,53 @@ const options = [
   <button class="button enhanced" aria-label={label + ' · কোড কপি করুন'}>কোড কপি করুন</button>
   <span role="status"></span>
 </section>)}
-<p>শুধু যাচাইকৃত সারাদিনের উৎসব, পূর্ণ তালিকা বা পূজার সময় নয়। <a href="/holidays/west-bengal.ics">ক্যালেন্ডার (ICS)</a> · <a href="/feed.xml">আপডেট (Atom)</a></p>
+<section class="section" aria-labelledby="subscribe">
+  <h2 id="subscribe">ক্যালেন্ডারে সাবস্ক্রাইব করুন</h2>
+  <p class="notice">দুটি তালিকাই আংশিক। শুধু যাচাইকৃত দিন দেখানো হয়। সূর্যোদয়ের তিথি উপবাস বা পূজার তারিখ নয়।</p>
+  <p>নিচের লিংক থেকে পছন্দের ক্যালেন্ডার যোগ করুন। লিংক না খুললে ঠিকানাটি কপি করে ক্যালেন্ডার অ্যাপে ‘URL থেকে যোগ করুন’ বেছে নিন।</p>
+  <div class="grid">
+    {feeds.map(({ title, path }) => {
+      const https = origin + path;
+      const webcal = https.replace('https:', 'webcal:');
+      return <article class="card" data-calendar-feed>
+        <h3>{title}</h3>
+        <div class="actions">
+          <a href={webcal} aria-label={title + ' · ক্যালেন্ডার অ্যাপে যোগ করুন'}>ক্যালেন্ডার অ্যাপে যোগ করুন</a>
+          <a href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`}
+             aria-label={title + ' · Google Calendar-এ যোগ করুন'}>Google Calendar-এ যোগ করুন</a>
+        </div>
+        <label>সাবস্ক্রিপশনের ঠিকানা
+          <input type="url" readonly value={https} dir="ltr" aria-label={title + ' · সাবস্ক্রিপশনের ঠিকানা'} />
+        </label>
+        <div class="actions">
+          <button class="button enhanced" aria-label={title + ' · ঠিকানা কপি করুন'}>ঠিকানা কপি করুন</button>
+          <a href={path} download>ICS ডাউনলোড</a>
+        </div>
+        <span role="status"></span>
+      </article>;
+    })}
+  </div>
+  <p>ডাউনলোড করা ফাইল নিজে থেকে আপডেট হয় না। <a href="/feed.xml">আপডেট (Atom)</a></p>
+</section>
+<style>
+  [data-calendar-feed] input { width:100%; margin-block:.4rem .8rem; }
+</style>
 <script>
   import { measure } from '../lib/measurement';
+  for (const section of document.querySelectorAll('[data-calendar-feed]')) {
+    const field = section.querySelector('input')!;
+    const status = section.querySelector('[role="status"]')!;
+    section.querySelector('button')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = 'ঠিকানা কপি হয়েছে।';
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent = 'নির্বাচিত ঠিকানাটি কপি করুন।';
+      }
+    });
+  }
   const theme = document.querySelector<HTMLSelectElement>('#widget-theme')!;
   for (const section of document.querySelectorAll('[data-widget]')) {
     const link = section.querySelector('a')!;

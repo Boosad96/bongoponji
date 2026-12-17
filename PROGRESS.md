@@ -1,5 +1,11 @@
 # Project progress
 
+## Favorites and calendar subscriptions · 17 December 2026 UTC
+
+Added Google Favorites to the shared footer. The noindex /widgets/ page offers webcal, Google Calendar, copy and download links for both feeds. The static /panjika/kolkata.ics contains 88 verified all-day sunrise observations with per-record evidence dates. The three-event West Bengal calendar is byte-for-byte unchanged.
+
+Local verification passed 89 unit tests and 46 Chromium tests. Astro reported no diagnostics. Preview and production builds passed static and Worker checks, including 0 and 126 sitemap entries respectively. Mocked measurement checks passed. ICAL.js parsed both feeds served by local Pages. Local page comparisons matched 17 December 2026 (শুক্লপক্ষ অষ্টমী, 06:10), 11 February 2027 (সরস্বতী পূজা) and 15 April 2027 (পয়লা বৈশাখ). Live comparisons remain blocked by proxy HTTP 403 responses.
+
 ## MCP Phase D · 16 December 2026 UTC · Local verification passed
 
 The [verification report](docs/mcp-verification.md) records 86 unit and 45 Chromium passes, zero Astro diagnostics, both build modes, five positive and three negative local SDK cases, package checks and three local page comparisons. The versioned Registry schema passed. Muse will check live values separately. OpenAI portal validation remains unconfirmed.

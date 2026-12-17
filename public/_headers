@@ -17,3 +17,5 @@
   Content-Type: application/atom+xml; charset=utf-8
 /holidays/west-bengal.ics
   Content-Type: text/calendar; charset=utf-8
+/panjika/kolkata.ics
+  Content-Type: text/calendar; charset=utf-8
