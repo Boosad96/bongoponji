@@ -46,8 +46,9 @@ if (preview) {
   assert.equal(locs.length,0,'Review builds must have an empty sitemap.');
   assert.equal(robots,'User-agent: *\nDisallow: /\n','Review builds must block crawling.');
 } else {
-  assert.equal(locs.length, 126);
+  assert.equal(locs.length, 127);
   assert.ok(locs.some(url => url.pathname === '/mcp-server/'));
+  assert.ok(locs.some(url => url.pathname === '/panchang-reddit/'));
   const origin = locs[0].origin;
   if (process.env.SITE_URL) assert.equal(origin, process.env.SITE_URL, 'Wrong static build origin');
   assert.equal(robots,`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
@@ -144,7 +145,7 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   const structuredData = schemaBlocks(html);
   assert.equal(structuredData.length, (html.match(/application\/ld\+json/g) ?? []).length);
   assert.ok(structuredData.every(block => allowedTypes.has(block['@type']) || (mcp && block['@type'] === 'SoftwareApplication')), path);
-  assert.equal(structuredData.filter(block => block['@type'] === 'FAQPage').length, Number(mcp || path === '/methodology/'));
+  assert.equal(structuredData.filter(block => block['@type'] === 'FAQPage').length, Number(mcp || path === '/methodology/' || path === '/panchang-reddit/'));
   const app = structuredData.find(block => block['@type'] === 'WebApplication');
   assert.equal(!!app, !preview && path === '/tools/date-converter/');
   if (app) {

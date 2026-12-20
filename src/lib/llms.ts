@@ -1,11 +1,15 @@
 import listing from '../../metadata/listing.json';
 import { discoveryText } from './mcp-listing';
-import { indexablePaths, pages } from './routes';
+import { indexablePaths, pages, redditExplainerPath } from './routes';
 import { dailyCopy, pageMetadata, type Copy } from './metadata';
 import { verifiedFestivals } from './verified-festivals';
 
 const descriptions = new Map<string, Copy>(Object.entries(dailyCopy));
 descriptions.set(listing.urls.documentation, { title: listing.serverInfo.title, description: listing.oneLiner });
+descriptions.set(redditExplainerPath, {
+  title: 'Bangla Panchang on Reddit · পঞ্জিকা কী, কীভাবে যাচাই হয়',
+  description: 'For Reddit readers asking what a Bangla panchang (panjika) is: tithi, nakshatra and sunrise explained in English and Bengali, and how Bongoponji verifies each day against the IMD Rashtriya Panchang before publishing.',
+});
 for (const page of pages) descriptions.set('/' + page.slug + '/', pageMetadata(page));
 
 function directory(paths: string[], origin: string) {
