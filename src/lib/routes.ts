@@ -112,7 +112,8 @@ export function eligiblePage(page: Page): boolean {
 
 // Standalone static documentation route. Keep this out of the catch-all page generator.
 export const mcpDocumentationPath = '/mcp-server/';
-export const indexablePaths = ['/', ...dynamicIndexablePaths, mcpDocumentationPath, ...pages.filter(eligiblePage).map(page => `/${page.slug}/`)];
+export const redditExplainerPath = '/panchang-reddit/';
+export const indexablePaths = ['/', ...dynamicIndexablePaths, mcpDocumentationPath, redditExplainerPath, ...pages.filter(eligiblePage).map(page => `/${page.slug}/`)];
 const eligiblePaths = new Set(indexablePaths);
 if (eligiblePaths.size !== indexablePaths.length) throw new Error('Duplicate sitemap path');
 export const eligiblePath = (path: string) => eligiblePaths.has(path);
@@ -126,6 +127,7 @@ const revised = new Set([
 export function lastModified(path: string) {
   if (!eligiblePath(path)) throw new Error('No public revision for ' + path);
   if (path === mcpDocumentationPath) return '2026-12-16';
+  if (path === redditExplainerPath) return '2026-12-20';
   const page = pages.find(item => path === '/' + item.slug + '/');
   if (revised.has(path) || page?.festival || (page && page.kind !== 'text')) return '2026-12-14';
   return page?.updated ?? '2026-11-27';

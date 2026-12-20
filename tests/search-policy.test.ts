@@ -10,8 +10,10 @@ const site = new URL('https://bongoponji.com/');
 const copy = { title: 'পঞ্জিকা', description: 'কলকাতার পঞ্জিকা' };
 
 it('requires distinct published intents and keeps all gated pages closed', () => {
-  expect(indexablePaths).toHaveLength(126);
+  expect(indexablePaths).toHaveLength(127);
   expect(indexablePaths).toContain('/mcp-server/');
+  expect(indexablePaths).toContain('/panchang-reddit/');
+  expect(lastModified('/panchang-reddit/')).toBe('2026-12-20');
   expect(indexablePaths).not.toContain('/mcp');
   expect(lastModified('/mcp-server/')).toBe('2026-12-16');
   expect(new Set(indexablePaths).size).toBe(indexablePaths.length);

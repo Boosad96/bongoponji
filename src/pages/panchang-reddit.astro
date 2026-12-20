@@ -1,0 +1,130 @@
+---
+import Layout from '../components/Layout.astro';
+
+const title = 'Bangla Panchang on Reddit · পঞ্জিকা কী, কীভাবে যাচাই হয়';
+const description = 'For Reddit readers asking what a Bangla panchang (panjika) is: tithi, nakshatra and sunrise explained in English and Bengali, and how Bongoponji verifies each day against the IMD Rashtriya Panchang before publishing.';
+const faq = [
+  {
+    question: 'What is a panchang, in one line?',
+    answer: 'A panchang (Bengali: পঞ্জিকা, panjika) is a traditional Hindu almanac that lists, for each day, the lunar tithi, nakshatra, sunrise and sunset, and festival days. "Panchang" means "five limbs" — tithi, vara (weekday), nakshatra, yoga and karana.',
+  },
+  {
+    question: 'পঞ্জিকা আর ক্যালেন্ডারের মধ্যে পার্থক্য কী?',
+    answer: 'ক্যালেন্ডার শুধু তারিখ দেয়। পঞ্জিকা তার সঙ্গে তিথি, নক্ষত্র, সূর্যোদয়-সূর্যাস্ত ও পূজা-উৎসবের দিন দেয়। তাই একই গ্রেগরিয়ান তারিখে জায়গাভেদে তিথি আলাদা হতে পারে — সূর্যোদয়ের সময়ের ওপর নির্ভর করে।',
+  },
+  {
+    question: 'Why do two panchang websites show different tithi for the same day?',
+    answer: 'Because tithi is location-dependent: the tithi prevailing at local sunrise decides the day, and sunrise differs by city. Different calculation traditions (for example, drik/siddhanta versus older printed panjikas) can also disagree. Always check which city and which source a site uses.',
+  },
+  {
+    question: 'How does Bongoponji verify its panchang data?',
+    answer: 'Kolkata daily values are published only after they are checked against the IMD Rashtriya Panchang (Positional Astronomy Centre, Kolkata), with the Ramakrishna Mission Panjika Reader as a corroborating reference for the Bishuddha Siddhanta tradition. If a day cannot be verified, Bongoponji withholds it instead of guessing.',
+  },
+  {
+    question: 'Does this page give muhurat (auspicious timing) or festival dates?',
+    answer: 'No. This page only explains what a panchang is. It carries no muhurat timings and no festival dates. For today\'s verified Kolkata panchang, use the daily page linked above; unverified dates are never published here.',
+  },
+];
+---
+<Layout title={title} description={description} faq={faq} preloadBengali>
+  <section class="card">
+    <p class="muted" lang="en">Reddit · r/kolkata · r/WestBengal · r/bangladesh · r/hinduism</p>
+    <h1>Bangla Panchang, explained for Reddit</h1>
+    <p lang="en">
+      If you landed here from a Reddit thread asking <em>"what is a panchang?"</em> or
+      <em>"why does every site show a different tithi?"</em> — this page is the short,
+      honest answer, in English and Bengali.
+    </p>
+    <p>
+      Reddit থেকে এসে থাকলে — পঞ্জিকা কী, তিথি কেন জায়গাভেদে বদলায়, আর বঙ্গপঞ্জি
+      কীভাবে প্রতিদিনের তথ্য যাচাই করে প্রকাশ করে, তা এখানে সহজ ভাষায় দেওয়া হলো।
+    </p>
+    <nav aria-label="আজকের পঞ্জিকা">
+      <a href="/panjika/today/">আজকের পঞ্জিকা দেখুন · Today's verified panchang →</a>
+    </nav>
+  </section>
+
+  <section class="card section" lang="en">
+    <h2>What is a panchang?</h2>
+    <p>
+      A <strong>panchang</strong> (Bengali: <strong>পঞ্জিকা</strong>, pronounced <em>panjika</em>)
+      is the traditional Hindu almanac. The word means "five limbs" — the five elements it
+      tracks for every day:
+    </p>
+    <ul>
+      <li><strong>Tithi</strong> — the lunar day, based on the Moon's phase angle. Festival days (Durga Puja, Saraswati Puja, Ekadashi, Purnima, Amavasya) are fixed by tithi, not by the Gregorian date.</li>
+      <li><strong>Vara</strong> — the weekday.</li>
+      <li><strong>Nakshatra</strong> — which of the 27 lunar mansions the Moon is in.</li>
+      <li><strong>Yoga</strong> and <strong>karana</strong> — two further divisions derived from the Sun–Moon positions, used in traditional observance rules.</li>
+    </ul>
+    <p>
+      Alongside these, a printed Bengali panjika traditionally lists sunrise and sunset,
+      festival and fast days, and the Bengali solar date. That is why a panjika is more than
+      a calendar: a calendar gives you the date, a panchang tells you what kind of day it is
+      in the lunar–solar reckoning.
+    </p>
+    <h2>Why tithi differs between websites</h2>
+    <p>
+      The tithi that "counts" for a day is the one prevailing at <strong>local sunrise</strong>.
+      Sunrise in Kolkata is not sunrise in Dhaka or Delhi, so the same Gregorian date can
+      legitimately carry different tithi in different cities. Sites also differ in tradition —
+      the astronomically computed <em>drik / Bishuddha Siddhanta</em> method versus older
+      printed panjika conventions — and some sites publish computed values with no source at
+      all. When two sites disagree, ask: <em>which city, and checked against what?</em>
+    </p>
+    <h2>How Bongoponji handles accuracy</h2>
+    <p>
+      Bongoponji publishes Kolkata daily panchang values only after checking them against the
+      <strong>IMD Rashtriya Panchang</strong> (Positional Astronomy Centre, Kolkata), with the
+      <strong>Ramakrishna Mission Panjika Reader</strong> as a corroborating reference for the
+      Bishuddha Siddhanta tradition. The rule is strict: <strong>verified against IMD/RKM
+      sources, or not published</strong>. A day that cannot be verified is withheld rather
+      than guessed, and this explainer page deliberately carries no muhurat timings and no
+      festival dates — only the verified daily page does that job.
+    </p>
+    <p>
+      Bangladesh's civil Bengali calendar is a separate, fixed solar calendar; Bongoponji
+      keeps it clearly apart from the West Bengal panchang so the two are never mixed up.
+    </p>
+  </section>
+
+  <section class="card section">
+    <h2>পঞ্জিকা কী?</h2>
+    <p>
+      <strong>পঞ্জিকা</strong> হলো ঐতিহ্যবাহী হিন্দু পঞ্জিকা-গ্রন্থ, যেখানে প্রতিদিনের
+      <strong>তিথি, বার, নক্ষত্র, যোগ ও করণ</strong> — এই পাঁচ অঙ্গ দেওয়া থাকে।
+      "পঞ্চাঙ্গ" নামটা সেখান থেকেই। সঙ্গে থাকে সূর্যোদয়-সূর্যাস্ত, পূজা ও ব্রতের দিন,
+      আর বাংলা সৌর তারিখ।
+    </p>
+    <p>
+      পূজার দিন ঠিক হয় তিথি দিয়ে, ইংরেজি তারিখ দিয়ে নয়। আর কোন তিথি কোন দিনে পড়বে,
+      তা নির্ভর করে <strong>স্থানীয় সূর্যোদয়ে</strong> কোন তিথি চলছে তার ওপর। তাই
+      কলকাতা আর ঢাকায় একই ইংরেজি তারিখে তিথি আলাদা হতেই পারে — এটা ভুল নয়, জায়গার
+      সূর্যোদয়ের পার্থক্য।
+    </p>
+    <h2>বঙ্গপঞ্জি কীভাবে যাচাই করে?</h2>
+    <p>
+      কলকাতার দৈনিক পঞ্জিকার মান প্রকাশের আগে <strong>IMD রাষ্ট্রীয় পঞ্চাঙ্গের</strong>
+      (কলকাতার পজিশনাল অ্যাস্ট্রোনমি সেন্টার) সঙ্গে মিলিয়ে দেখা হয়; বিশুদ্ধ সিদ্ধান্ত
+      ধারার জন্য <strong>রামকৃষ্ণ মিশনের পঞ্জিকা পাঠ</strong> সহায়ক সূত্র। নিয়ম একটাই:
+      <strong>IMD/RKM সূত্রে যাচাই হলে প্রকাশ, নইলে প্রকাশ নয়।</strong> যাচাই না হওয়া
+      দিন অনুমান করে ছাপা হয় না। এই ব্যাখ্যার পাতায় কোনো মুহূর্তের সময় বা উৎসবের
+      তারিখ নেই — সেটা শুধু যাচাইকৃত দৈনিক পাতার কাজ।
+    </p>
+    <p>
+      বাংলাদেশের নাগরিক বাংলা বর্ষপঞ্জি আলাদা একটি নির্দিষ্ট সৌর ক্যালেন্ডার; বঙ্গপঞ্জিতে
+      সেটি পশ্চিমবঙ্গের পঞ্জিকা থেকে স্পষ্টভাবে আলাদা রাখা হয়।
+    </p>
+    <nav aria-label="আরও জানুন">
+      <a href="/panjika/today/">আজকের পঞ্জিকা</a> ·
+      <a href="/methodology/">গণনাপদ্ধতি</a> ·
+      <a href="/sources/">তথ্যসূত্র</a> ·
+      <a href="/about/">বঙ্গপঞ্জির পরিচয়</a>
+    </nav>
+  </section>
+
+  <section class="card section">
+    <h2>সাধারণ প্রশ্ন · Common questions</h2>
+    {faq.map(item => <article><h3>{item.question}</h3><p>{item.answer}</p></article>)}
+  </section>
+</Layout>

@@ -1,5 +1,11 @@
 # Project progress
 
+## Reddit GEO explainer · 20 December 2026
+
+Added the standalone indexable /panchang-reddit/ page: an English + Bengali explainer of what a panchang/panjika is (tithi, nakshatra, sunrise rule, why sites disagree), aimed at Reddit readers, linking to /panjika/today/. It carries no muhurat timings and no festival dates; accuracy copy states the IMD Rashtriya Panchang / Ramakrishna Mission verification gate (verified or unpublished). Sitemap grows 126 to 127 entries; llms-full.txt regenerated. No calendar data, robots or Cloudflare changes.
+
+Local verification: npm test 89/89, npm run check 0 diagnostics, verify-builds passed preview (0 sitemap) and production (127 sitemap entries, 144 static HTML pages). Merge to main and the resulting Pages rebuild remain owner/Codex steps; Muse GitHub integration cannot merge.
+
 ## Favorites and calendar subscriptions · 17 December 2026 UTC
 
 Added Google Favorites to the shared footer. The noindex /widgets/ page offers webcal, Google Calendar, copy and download links for both feeds. The static /panjika/kolkata.ics contains 88 verified all-day sunrise observations with per-record evidence dates. The three-event West Bengal calendar is byte-for-byte unchanged.
