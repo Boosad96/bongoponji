@@ -1,5 +1,11 @@
 # Project progress
 
+## 3D interactive landing hero · 20 December 2026
+
+Homepage hero rebuilt to the approved 3D mockup: ivory/maroon/saffron, huge আজকের পঞ্জিকা title, pointer-tilt spiral calendar (real current Gregorian month, today marked; Bangladesh civil label kept rule-based, West Bengal date still approval-pending), floating glass cards for sunrise tithi, nakshatra, sunrise, sunset and yoga-karana, next verified festival pill, and four feature cards (calendar, festivals, Ekadashi, marriage). Every value comes from the existing verified daily record; when a day is unsupported/conflict/pending the scene shows the status notice instead of timings. The mockup's illustrative April 2026 dates and shubh-muhurat timing were not copied: muhurat stays gated, so the marriage card states verification is pending and no timing is published. Daily summary/provenance/share extracted to DailySummary.astro unchanged; non-home daily pages keep the previous hero. Also commits the already-live AdSense account meta and public/ads.txt so a Git rebuild cannot drop them. No calendar data, robots or Cloudflare changes.
+
+Local verification: npm test 89/89, npm run check 0 diagnostics, npm run build passed; desktop and mobile screenshots compared against the mockup. Merge/deploy route: branch + PR; Muse GitHub integration merge may be blocked (403), then owner/Codex merges.
+
 ## Reddit GEO explainer · 20 December 2026
 
 Added the standalone indexable /panchang-reddit/ page: an English + Bengali explainer of what a panchang/panjika is (tithi, nakshatra, sunrise rule, why sites disagree), aimed at Reddit readers, linking to /panjika/today/. It carries no muhurat timings and no festival dates; accuracy copy states the IMD Rashtriya Panchang / Ramakrishna Mission verification gate (verified or unpublished). Sitemap grows 126 to 127 entries; llms-full.txt regenerated. No calendar data, robots or Cloudflare changes.
