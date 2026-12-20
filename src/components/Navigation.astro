@@ -18,7 +18,7 @@ const destinations = [
   <a class="brand" href="/"><img src="/favicon.svg" width="40" height="40" alt="" />বঙ্গপঞ্জি</a>
   <nav class="primary" aria-label="প্রধান মেনু">{links.map(([href,label]) =>
     <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}</nav>
-  <div class="controls">
+  <div class="controls"><a class="nav-cta" href="/panjika/today/">আজ দেখুন <span aria-hidden="true">→</span></a>
     <button class="icon-button search-trigger enhanced" data-open="finder" aria-label="খুঁজুন"><Icon name="search" /><span>খুঁজুন</span></button>
     <button class="icon-button theme enhanced" id="theme" aria-label="আলো বা অন্ধকার রং বদলান"><Icon name="moon" /><Icon name="sun" /></button>
     <details class="mobile-menu">

@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import ShareCard from './ShareCard.astro';
+import { bn, bengaliTimeLabel, gregorianLabel } from '../lib/dates';
+import { calendarEvidence, methods } from '../lib/bengali';
+import { pakshaName } from '../lib/verified-day';
+// Props are the already-gated daily record from Daily.astro; this component
+// renders only what the verified record carries and never invents timings.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyRecord = any;
+interface Props {
+  home?: boolean; tomorrow?: boolean; invalid: boolean; status: string;
+  statusLabel: Record<string, string>; daily: AnyRecord; tithi: AnyRecord;
+  tithiLabel: string; tithiEndLabel: string | false | undefined; elements: AnyRecord;
+  city: { id: string; name: string; timezone: string };
+  region: 'west-bengal' | 'bangladesh'; date: string; result: AnyRecord;
+  review: AnyRecord; card: AnyRecord; query: URLSearchParams;
+}
+const { home, tomorrow, invalid, status, statusLabel, daily, tithi, tithiLabel,
+  tithiEndLabel, elements, city, region, date, result, review, card, query } = Astro.props;
+---
+<div class="summary" data-status={status}>
+  <div class="section-head">
+    <h2>দৈনিক পঞ্জিকা</h2>
+    <span class:list={['badge', {verified: daily}]}>{statusLabel[status]}</span>
+  </div>
+  {daily && <p class="muted">কলকাতা · সূর্যোদয়ভিত্তিক দৃক্‌ গণনা · স্থানীয় সময়</p>}
+  {daily ? <>
+    <dl class="solar">
+      <div><Icon name="rise" /><dt>সূর্যোদয়</dt><dd>{bn(daily.value.sunrise)}</dd></div>
+      <div><Icon name="set" /><dt>সূর্যাস্ত</dt><dd>{bn(daily.value.sunset)}</dd></div>
+    </dl>
+    {tithi && <dl class="lunar">
+      <dt>সূর্যোদয়ের তিথি</dt><dd>{pakshaName(tithi.paksha)} · {tithiLabel}</dd>
+      <dt>তিথির শেষ</dt><dd><time datetime={tithi.endsAt}>{tithiEndLabel}</time></dd>
+    </dl>}
+  </> : <p class="notice">{invalid ? 'শহর, বর্ষপঞ্জি ও তারিখ মিলিয়ে আবার নির্বাচন করুন।'
+    : status === 'UNSUPPORTED'
+    ? 'এই শহর ও বর্ষপঞ্জির জন্য স্থানীয় পঞ্জিকা সমর্থিত নয়। অন্য শহরের সময় এখানে দেখানো হয় না।'
+    : status === 'CONFLICT'
+      ? 'সূর্যোদয়ের তিথি নিয়ে অমিল থাকায় এই দিনের পঞ্জিকা প্রকাশ করা হয়নি।'
+      : 'এই দিনের পঞ্জিকার তথ্য যাচাই করা হচ্ছে।'}</p>}
+  {status === 'UNSUPPORTED' && <nav aria-label="অন্য পদ্ধতি">
+    <a href="/tools/date-converter/">বাংলাদেশের নাগরিক তারিখ</a>
+    {!invalid && <a href={`/panjika/today/?city=kolkata&region=west-bengal&date=${date}`}>কলকাতার পঞ্জিকা</a>}
+  </nav>}
+  {elements && <dl class="elements">{([
+      ['নক্ষত্র', elements.value.nakshatra],
+      ['যোগ', elements.value.yoga],
+      ['করণ', elements.value.karana],
+    ] as const).map(([label,event]) => <div>
+      <dt>সূর্যোদয়ের {label}</dt><dd>{event.label}<small>শেষ <time datetime={event.endsAt}>{bengaliTimeLabel(new Date(event.endsAt), city.timezone)}</time></small></dd>
+    </div>)}</dl>}
+  <details class="provenance">
+    <summary>গণনাপদ্ধতি ও তথ্যসূত্র</summary>
+    {elements ? <p>নক্ষত্র ও যোগে লাহিড়ী অয়নাংশ · <a href={elements.evidence.source}>রাষ্ট্রীয় পঞ্চাঙ্গের সঙ্গে মেলানো</a> · {gregorianLabel(elements.evidence.checked)}। শুভ সময় বাছাইয়ে এসবের ব্যবহার প্রথাগত বিশ্বাসের অংশ।</p> : daily && <p>নক্ষত্র, যোগ ও করণের যাচাই চলছে।</p>}
+    {daily && <p>সংক্রান্তির সময় যাচাই চলছে।</p>}
+  <dl><dt>স্থান</dt><dd>{city.name}</dd>
+    <dt>বর্ষপঞ্জি</dt><dd>{methods[region]}</dd><dt>পঞ্জিকার পদ্ধতি</dt><dd>{daily ? (daily.method.endsWith('-v2') ? 'সূর্যোদয়ভিত্তিক দৃক্‌ গণনা · সংস্করণ ২' : 'সূর্যোদয়ভিত্তিক দৃক্‌ গণনা · সংস্করণ ১') : 'দৃক্‌ গণনা · যাচাই অপেক্ষমাণ'}</dd>
+    <dt>তথ্যসূত্র</dt><dd><a href={daily?.evidence?.source ?? "/sources/"}>{daily ? 'রাষ্ট্রীয় পঞ্চাঙ্গ' : 'তথ্যসূত্র দেখুন'}</a>
+    {daily?.evidence?.horizonSource && <> · <a href={daily.evidence.horizonSource}>উদয় ও অস্তের সারণি</a></>}</dd>
+    <dt>যাচাইয়ের অবস্থা</dt><dd>{daily ? (tithi ? "সূর্যোদয়, সূর্যাস্ত ও সূর্যোদয়ের তিথি যাচাইকৃত" : "সূর্যোদয় ও সূর্যাস্ত যাচাইকৃত") : "যাচাই সম্পূর্ণ হয়নি"}</dd><dt>শেষ যাচাই</dt><dd>{daily?.evidence ? gregorianLabel(daily.evidence.checked) : "প্রযোজ্য নয়"}</dd>
+    {review?.provenance && <><dt>তুলনার সূত্র</dt><dd>{review.provenance.referenceId}</dd></>}
+    {result && <><dt>নাগরিক বর্ষপঞ্জির সূত্র</dt><dd><a href={calendarEvidence.bangladesh.source}>সংশোধনের নিয়ম</a></dd><dt>সূত্র পর্যালোচনা</dt><dd>{gregorianLabel(calendarEvidence.bangladesh.checked)}</dd></>}
+  </dl>
+  <nav><a href="/sources/#coverage">কোন দিন যাচাই হয়েছে</a><a href="/methodology/#verification">যাচাইয়ের নিয়ম</a><a href="/corrections/">সংশোধন নথি</a></nav>
+  </details>
+  {card && <div class="actions"><ShareCard {card} /></div>}
+  {!home && <nav class="daily-links" aria-label="পঞ্জিকার লিংক"><a href={`/panjika/${tomorrow ? 'today' : 'tomorrow'}/?${query}`}>{tomorrow ? 'আজকের পঞ্জিকা' : 'আগামীকালের পঞ্জিকা'}</a>
+    <a href="/calendar/">অন্য মাস</a>
+    <a href="/corrections/">সংশোধন জানান</a></nav>}
+</div>
