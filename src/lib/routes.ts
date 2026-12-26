@@ -113,7 +113,17 @@ export function eligiblePage(page: Page): boolean {
 // Standalone static documentation route. Keep this out of the catch-all page generator.
 export const mcpDocumentationPath = '/mcp-server/';
 export const redditExplainerPath = '/panchang-reddit/';
-export const indexablePaths = ['/', ...dynamicIndexablePaths, mcpDocumentationPath, redditExplainerPath, ...pages.filter(eligiblePage).map(page => `/${page.slug}/`)];
+// Editorial guides (AdSense content-depth fix, 26 Dec 2026): original
+// explanations only, no festival dates or muhurat claims.
+export const guidePages = [
+  { path: '/guides/', title: 'পঞ্জিকা গাইড · তিথি, নক্ষত্র ও বাংলা বর্ষপঞ্জি বোঝার সহজ পাঠ | বঙ্গপঞ্জি', description: 'তিথি কী, নক্ষত্র কী, পশ্চিমবঙ্গ ও বাংলাদেশের বাংলা তারিখ কেন আলাদা, আর বঙ্গপঞ্জি কীভাবে IMD রাষ্ট্রীয় পঞ্চাঙ্গের সঙ্গে মিলিয়ে যাচাই করে — মূল ধারণাগুলির সহজ বাংলা ব্যাখ্যা।' },
+  { path: '/guides/tithi/', title: 'তিথি কী, কীভাবে ঠিক হয় · শুক্লপক্ষ, কৃষ্ণপক্ষ ও সূর্যোদয়ের নিয়ম | বঙ্গপঞ্জি', description: 'তিথি হলো সূর্য ও চাঁদের কৌণিক দূরত্বের ১২ ডিগ্রির ধাপ। ৩০ তিথি, দুই পক্ষ, সূর্যোদয়ে তিথি ধরার নিয়ম এবং সাইটভেদে অমিলের কারণ সহজ ভাষায়।' },
+  { path: '/guides/nakshatra/', title: 'নক্ষত্র কী · ২৭ নক্ষত্র, চাঁদের অবস্থান ও অয়নাংশের হিসাব | বঙ্গপঞ্জি', description: 'নক্ষত্র হলো রাশিচক্রের ২৭টি সমান ভাগের একটি, যেখানে চাঁদ অবস্থান করে। প্রতিটি নক্ষত্র ১৩ ডিগ্রি ২০ মিনিট, লাহিড়ী অয়নাংশের ভূমিকা ও দৈনিক পঞ্জিকায় নক্ষত্র পড়ার উপায়।' },
+  { path: '/guides/bengali-calendar-systems/', title: 'দুই বাংলা বর্ষপঞ্জি · পশ্চিমবঙ্গের সৌর পঞ্জিকা ও বাংলাদেশের নাগরিক ক্যালেন্ডার | বঙ্গপঞ্জি', description: 'পশ্চিমবঙ্গের বাংলা তারিখ সংক্রান্তিভিত্তিক সৌর পঞ্জিকা অনুসরণ করে, বাংলাদেশের নাগরিক বর্ষপঞ্জি নির্দিষ্ট নিয়মে চলে। তাই একই দিনে দুই জায়গায় বাংলা তারিখ আলাদা হতে পারে — কারণ ও প্রযোজ্যতা ব্যাখ্যা।' },
+  { path: '/guides/how-to-read-panjika/', title: 'পঞ্জিকা কীভাবে পড়বেন · দৈনিক পাতার প্রতিটি ঘরের মানে ও যাচাই পদ্ধতি | বঙ্গপঞ্জি', description: 'দৈনিক পঞ্জিকার সূর্যোদয়, তিথি, নক্ষত্র, যোগ, করণ ঘরগুলো কী বোঝায়, বঙ্গপঞ্জি কীভাবে IMD রাষ্ট্রীয় পঞ্চাঙ্গের সঙ্গে মিলিয়ে যাচাই করে, এবং যাচাই না হলে কেন প্রকাশ বন্ধ থাকে।' },
+];
+export const guidePaths = guidePages.map(page => page.path);
+export const indexablePaths = ['/', ...dynamicIndexablePaths, mcpDocumentationPath, redditExplainerPath, ...guidePaths, ...pages.filter(eligiblePage).map(page => `/${page.slug}/`)];
 const eligiblePaths = new Set(indexablePaths);
 if (eligiblePaths.size !== indexablePaths.length) throw new Error('Duplicate sitemap path');
 export const eligiblePath = (path: string) => eligiblePaths.has(path);
@@ -128,6 +138,7 @@ export function lastModified(path: string) {
   if (!eligiblePath(path)) throw new Error('No public revision for ' + path);
   if (path === mcpDocumentationPath) return '2026-12-16';
   if (path === redditExplainerPath) return '2026-12-20';
+  if (guidePaths.includes(path)) return '2026-12-26';
   const page = pages.find(item => path === '/' + item.slug + '/');
   if (revised.has(path) || page?.festival || (page && page.kind !== 'text')) return '2026-12-14';
   return page?.updated ?? '2026-11-27';

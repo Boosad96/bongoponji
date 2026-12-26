@@ -1,6 +1,6 @@
 import listing from '../../metadata/listing.json';
 import { discoveryText } from './mcp-listing';
-import { indexablePaths, pages, redditExplainerPath } from './routes';
+import { guidePages, indexablePaths, pages, redditExplainerPath } from './routes';
 import { dailyCopy, pageMetadata, type Copy } from './metadata';
 import { verifiedFestivals } from './verified-festivals';
 
@@ -11,6 +11,7 @@ descriptions.set(redditExplainerPath, {
   description: 'For Reddit readers asking what a Bangla panchang (panjika) is: tithi, nakshatra and sunrise explained in English and Bengali, and how Bongoponji verifies each day against the IMD Rashtriya Panchang before publishing.',
 });
 for (const page of pages) descriptions.set('/' + page.slug + '/', pageMetadata(page));
+for (const guide of guidePages) descriptions.set(guide.path, { title: guide.title, description: guide.description });
 
 function directory(paths: string[], origin: string) {
   return paths.map(path => {
@@ -31,7 +32,7 @@ export function llmsShort(origin = 'https://bongoponji.com') {
     '', '## Tools', ...links(['/tools/date-converter/', '/tools/bengali-birthday/', '/tools/age-calculator/']),
     '', '## Verified observances',
     ...links(['/festivals/', ...verifiedFestivals.map(event => `/festivals/${event.slug}/${event.date.slice(0,4)}/`)]),
-    '', '## Methods and publisher', ...links(['/methodology/', '/sources/', '/about/', '/contact/', '/privacy/', '/terms/']),
+    '', '## Methods and publisher', ...links(['/guides/', '/guides/tithi/', '/guides/nakshatra/', '/guides/bengali-calendar-systems/', '/guides/how-to-read-panjika/', '/methodology/', '/sources/', '/about/', '/contact/', '/privacy/', '/terms/']),
     '',
   ].join('\n');
 }

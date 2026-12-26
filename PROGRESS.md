@@ -1,5 +1,11 @@
 # Project progress
 
+## AdSense content-depth guides · 26 December 2026
+
+AdSense rejected the site for low value content. Audit (docs/adsense-low-value-audit-2026-12-26.md): 105 of 127 sitemap URLs are templated calendar pages; editorial depth was concentrated in methodology/sources. Added /guides/ hub plus four original Bengali guides (tithi, nakshatra, Bengali calendar systems, how to read and verify the panjika), each with FAQ, no festival dates and no muhurat claims. Guides wired into sitemap routes (132 entries), llms.txt, primary nav and footer. No calendar data, robots or Cloudflare changes. AdSense review deliberately NOT re-requested: deploy, index, add more guides and grow traffic first.
+
+Local verification: npm test 89/89, npm run check 0 diagnostics, npm run build complete; guide pages render 353-587 visible words.
+
 ## 3D interactive landing hero · 20 December 2026
 
 Homepage hero rebuilt to the approved 3D mockup: ivory/maroon/saffron, huge আজকের পঞ্জিকা title, pointer-tilt spiral calendar (real current Gregorian month, today marked; Bangladesh civil label kept rule-based, West Bengal date still approval-pending), floating glass cards for sunrise tithi, nakshatra, sunrise, sunset and yoga-karana, next verified festival pill, and four feature cards (calendar, festivals, Ekadashi, marriage). Every value comes from the existing verified daily record; when a day is unsupported/conflict/pending the scene shows the status notice instead of timings. The mockup's illustrative April 2026 dates and shubh-muhurat timing were not copied: muhurat stays gated, so the marriage card states verification is pending and no timing is published. Daily summary/provenance/share extracted to DailySummary.astro unchanged; non-home daily pages keep the previous hero. Also commits the already-live AdSense account meta and public/ads.txt so a Git rebuild cannot drop them. No calendar data, robots or Cloudflare changes.
