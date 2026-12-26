@@ -38,6 +38,10 @@ const hasEventType = value => {
 };
 const schemaBlocks = html => [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
   .map(([, contents]) => JSON.parse(contents));
+const guideFaqPaths = new Set([
+  '/guides/tithi/', '/guides/nakshatra/',
+  '/guides/bengali-calendar-systems/', '/guides/how-to-read-panjika/',
+]);
 const preview = process.argv.includes('--preview');
 const robots = await readFile(join(root,'robots.txt'),'utf8');
 const sitemap = await readFile(join(root,'sitemap.xml'),'utf8');
@@ -46,9 +50,13 @@ if (preview) {
   assert.equal(locs.length,0,'Review builds must have an empty sitemap.');
   assert.equal(robots,'User-agent: *\nDisallow: /\n','Review builds must block crawling.');
 } else {
-  assert.equal(locs.length, 127);
+  assert.equal(locs.length, 132);
   assert.ok(locs.some(url => url.pathname === '/mcp-server/'));
   assert.ok(locs.some(url => url.pathname === '/panchang-reddit/'));
+  assert.ok(locs.some(url => url.pathname === '/guides/'));
+  for (const guidePath of guideFaqPaths) {
+    assert.ok(locs.some(url => url.pathname === guidePath), `${guidePath} missing from sitemap`);
+  }
   const origin = locs[0].origin;
   if (process.env.SITE_URL) assert.equal(origin, process.env.SITE_URL, 'Wrong static build origin');
   assert.equal(robots,`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
@@ -145,7 +153,7 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
   const structuredData = schemaBlocks(html);
   assert.equal(structuredData.length, (html.match(/application\/ld\+json/g) ?? []).length);
   assert.ok(structuredData.every(block => allowedTypes.has(block['@type']) || (mcp && block['@type'] === 'SoftwareApplication')), path);
-  assert.equal(structuredData.filter(block => block['@type'] === 'FAQPage').length, Number(mcp || path === '/methodology/' || path === '/panchang-reddit/'));
+  assert.equal(structuredData.filter(block => block['@type'] === 'FAQPage').length, Number(mcp || path === '/methodology/' || path === '/panchang-reddit/' || guideFaqPaths.has(path)));
   const app = structuredData.find(block => block['@type'] === 'WebApplication');
   assert.equal(!!app, !preview && path === '/tools/date-converter/');
   if (app) {
@@ -202,9 +210,9 @@ for (const file of files.filter(file=>file.endsWith('/index.html'))) {
     assert.deepEqual(software[0].keywords, Object.values(listing.keywords).flat());
     assert.ok(html.includes('gemini mcp add --transport http bongoponji https://bongoponji.com/mcp'));
   }
-  if (mcp || path === '/methodology/') {
+  if (mcp || path === '/methodology/' || guideFaqPaths.has(path)) {
     const faq = structuredData.find(block => block['@type'] === 'FAQPage');
-    assert.ok(faq?.mainEntity?.length >= 4, path + ' needs a visible FAQ');
+    assert.ok(faq?.mainEntity?.length >= (guideFaqPaths.has(path) ? 3 : 4), path + ' needs a visible FAQ');
     const content = html.replace(/ data-astro-cid-[a-z0-9]+/g, '');
     for (const question of faq.mainEntity) {
       assert.equal(question['@type'], 'Question');
